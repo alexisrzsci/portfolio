@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ctrl + Fire — NASA Space Apps Challenge Murcia 2026 — Alexis Rodríguez</title>
+    <meta name="description" content="First prize at NASA Space Apps Challenge Murcia 2026: Ctrl + Fire harmonises twenty years of MODIS and VIIRS fire hotspots. Alexis Rodríguez co-designed the harmonisation method.">
+    <link rel="canonical" href="https://alexisrzsci.github.io/portfolio/space-apps.html">
+    <meta name="theme-color" content="#1D3938">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Ctrl + Fire — first prize, NASA Space Apps Challenge Murcia 2026">
+    <meta property="og:description" content="One fire record from two satellite sensors: harmonised MODIS and VIIRS hotspots since 2002.">
+    <meta property="og:url" content="https://alexisrzsci.github.io/portfolio/space-apps.html">
+    <meta property="og:image" content="https://alexisrzsci.github.io/portfolio/assets/img/projects/space-apps/atlas.webp">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D3938'/%3E%3Cpath d='M5 22c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23F7F4ED' stroke-width='2'/%3E%3Cpath d='M5 14c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23718479' stroke-width='2'/%3E%3Ccircle cx='22' cy='9' r='2.6' fill='%23A14F35'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/tokens.css?v=9">
+    <link rel="stylesheet" href="css/site.css?v=9">
+</head>
+
+<body data-page="case">
+
+    <div data-render="header"></div>
+
+    <main id="main">
+        <header class="container case-head" data-edit>
+            <a class="back mono" href="index.html#work">← All work</a>
+            <span class="kicker">Hackathon · NASA Space Apps Challenge Murcia · November 2026</span>
+            <h1>Ctrl + Fire: one fire record from two satellite sensors</h1>
+            <p class="lead">
+                Our team, Paparajote Lunar, won first prize at the Murcia event of the NASA Space Apps
+                Challenge 2026 with an open tool that puts twenty years of NASA fire hotspots from two
+                sensors on one scale. I co-designed the harmonisation method.
+            </p>
+        </header>
+
+        <figure class="container case-hero">
+            <img src="assets/img/projects/space-apps/atlas.webp" width="1917" height="865"
+                 alt="Ctrl + Fire atlas: world map of satellite fire hotspots per grid cell, with a monthly time series since 2002 and a ranking of countries above normal" fetchpriority="high" decoding="async" data-zoom>
+            <figcaption class="caption"><span class="mono">Fig. 1</span>The Ctrl + Fire atlas: every satellite hotspot since 2002, MODIS and VIIRS on one scale, at <a href="https://paparajotelunar.com" target="_blank" rel="noopener noreferrer">paparajotelunar.com</a>.</figcaption>
+        </figure>
+
+        <div class="container">
+            <div class="grid case-layout">
+
+                <aside class="case-aside" data-edit>
+                    <dl class="fact-list">
+                        <div><dt>Result</dt><dd>First prize, NASA Space Apps Challenge Murcia 2026 (Fundación Innspire; over 100 participants, 21 projects)</dd></div>
+                        <div><dt>Challenge</dt><dd>Harmonization of MODIS and VIIRS Hot Spots</dd></div>
+                        <div><dt>My role</dt><dd>Co-designed the harmonisation method with Basma Barhel, starting from our Python proof of concept</dd></div>
+                        <div><dt>Team</dt><dd>Alexis Rodríguez, Maia Prieto, Pablo Ruiz Inglés, Basma Barhel Aousser, Mikael Krüppel Pinto</dd></div>
+                        <div><dt>Data</dt><dd>NASA FIRMS active fires: MODIS (Aqua) and VIIRS 375 m (Suomi NPP, NOAA-20)</dd></div>
+                        <div><dt>Built with</dt><dd>Python (prototype) · Go, PostgreSQL · React, TypeScript</dd></div>
+                        <div><dt>Links</dt><dd><a href="https://paparajotelunar.com" target="_blank" rel="noopener noreferrer">Web app</a> · <a href="https://github.com/alexisrzsci/ctrl-fire-alexis" target="_blank" rel="noopener noreferrer">Code</a> · <a href="https://www.youtube.com/watch?v=RCGzMXal8-M" target="_blank" rel="noopener noreferrer">Video</a></dd></div>
+                    </dl>
+                    <nav class="contents" data-render="contents" aria-label="On this page"></nav>
+                </aside>
+
+                <article class="case-article" data-edit>
+
+                    <section id="problem" class="prose">
+                        <h2>The problem</h2>
+                        <p>
+                            NASA's record of active fires is split between two sensors. MODIS has observed since
+                            2002 at 1 km; VIIRS, its successor, since 2012 at 375 m. Because VIIRS detects far more
+                            and smaller hotspots, simply joining the two series creates a false jump in 2012, of
+                            roughly four to six times depending on the country, with no real increase in fire.
+                        </p>
+                        <p>
+                            Fire managers and scientists are left without a consistent history of when and where
+                            fires happened. The challenge asked for a harmonised series and a "burning activity
+                            calendar" showing how any month compares with the historical record.
+                        </p>
+                    </section>
+
+                    <section id="method" class="prose">
+                        <h2>How the harmonisation works</h2>
+                        <ul>
+                            <li>FIRMS hotspots from MODIS Aqua and VIIRS (vegetation fires only) are summed per 0.25° cell and month, from 2002 to today.</li>
+                            <li>For each country, models learn how many VIIRS hotspots correspond to one MODIS hotspot on the overlap years 2012–2017.</li>
+                            <li>Seven candidate models are graded on 2018 to mid-2021, years they never saw, and the best one is kept.</li>
+                            <li>The 2002–2012 record is then rebuilt on the VIIRS scale. Countries with too little fire use a model pooled with their neighbours.</li>
+                        </ul>
+                        <p>
+                            The production backend in Go was checked value by value against the Python proof of concept.
+                        </p>
+                    </section>
+
+                    <section id="results">
+                        <h2>Results</h2>
+                        <dl class="result-list">
+                            <div><dt>Blind test</dt><dd>Monthly R² of 0.87 in Spain and 0.96 in Portugal, with a bias of −9.3% and +2.2%, on 2018 to mid-2021.</dd></div>
+                            <div><dt>2012 jump</dt><dd>In Spain the step at the sensor change goes from ×5.43 in the raw data to ×0.94 after harmonisation, against ×1.04 measured by Aqua alone (mean 2012–14 ÷ 2009–11).</dd></div>
+                            <div><dt>Web app</dt><dd>A fire calendar for any area, anomalies against the historical median, a ranking of years, area comparison, CSV downloads and updates every six hours.</dd></div>
+                        </dl>
+                        <figure class="figure">
+                            <div class="embed">
+                                <iframe src="https://www.youtube-nocookie.com/embed/RCGzMXal8-M" title="Ctrl + Fire — NASA Space Apps Challenge 2026 (video)"
+                                        loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="aspect-ratio:16/9;height:auto"></iframe>
+                            </div>
+                            <figcaption class="caption"><span class="mono">Fig. 2</span>Project video submitted to NASA Space Apps.</figcaption>
+                        </figure>
+                    </section>
+
+                    <section id="role" class="prose">
+                        <h2>What I did</h2>
+                        <ul>
+                            <li>Co-designed the harmonisation method with Basma Barhel: the per-country calibration on the overlap years and the blind evaluation on unseen years.</li>
+                            <li>Built, with her, the Python proof of concept that the final backend reproduces.</li>
+                        </ul>
+                        <p class="note">
+                            Mikael Krüppel built the web app and the backend. We used AI assistants (Claude) during
+                            development; the team designed the method and checked the results against NASA data.
+                        </p>
+                    </section>
+
+                    <section id="limits" class="prose">
+                        <h2>Limitations</h2>
+                        <ul>
+                            <li>Hotspot counts measure detected thermal anomalies, not burned area or fire intensity.</li>
+                            <li>The correction is statistical and works on monthly totals per country; it cannot recover individual small fires that MODIS never detected.</li>
+                            <li>Accuracy varies by country: the blind-test figures above are for Spain and Portugal, and countries with little fire rely on pooled models.</li>
+                        </ul>
+                    </section>
+
+                </article>
+            </div>
+
+            <div data-render="pager" data-current="space-apps"></div>
+        </div>
+    </main>
+
+    <div data-render="footer"></div>
+
+    <script src="data/portfolio.js?v=9"></script>
+    <script src="js/site.js?v=9"></script>
+    <script src="js/editor.js?v=9"></script>
+</body>
+</html>

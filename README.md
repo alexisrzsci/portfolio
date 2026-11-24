@@ -9,8 +9,11 @@ Live at <https://alexisrzsci.github.io/portfolio/>.
 portfolio/
 ├── index.html                    Home: who/what/why · case studies · GIS · experience
 ├── maps.html                     Map atlas (all maps, one plate each)
-├── collaborative-research.html   ┐
-├── ecuador.html                  ├ Case studies (URLs kept stable on purpose)
+├── space-apps.html               ┐
+├── alcantarilla.html             │
+├── collaborative-research.html   ├ Case studies (older URLs kept stable on purpose)
+├── hackabloom.html               │
+├── ecuador.html                  │
 ├── hermit-crab.html              ┘
 ├── project-template.html         Copy to start a new case study (noindex)
 │
@@ -100,7 +103,7 @@ Edit `cv/CV-Alexis-Rodriguez.html`, open it in Chrome or Edge → Ctrl+P → Sav
 ## Cache
 
 Browsers keep CSS/JS for a while. After changing files in `css/`, `js/` or `data/`,
-raise the `?v=` number in the `<link>`/`<script>` tags of every page (currently `v=8`).
+raise the `?v=` number in the `<link>`/`<script>` tags of every page (currently `v=9`).
 
 ## Publishing
 

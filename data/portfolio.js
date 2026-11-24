@@ -31,16 +31,42 @@ window.PORTFOLIO = {
 
   "facts": [
     { "label": "Now", "title": "Internal student", "text": "Department of Ecology and Hydrology, Universidad de Murcia · Collaboration Grant 2026–27" },
-    { "label": "Field research", "title": "Research assistant", "text": "Robert J. Bernard Field Station, Pomona College, California · 2026" },
-    { "label": "Output", "title": "Conference poster", "text": "Co-author · Southern California Academy of Sciences Annual Meeting, April 2026" },
+    { "label": "Award", "title": "First prize, NASA Space Apps Murcia", "text": "Ctrl + Fire: one harmonised MODIS–VIIRS fire record · November 2026" },
+    { "label": "Field research", "title": "Research assistant, poster co-author", "text": "Robert J. Bernard Field Station, Pomona College · SCAS Annual Meeting 2026" },
     { "label": "Next", "title": "Copernicus Master in Digital Earth", "text": "Applying, with an interest in Earth observation for ecology" }
   ],
 
   "projects": [
     {
-      "id": "beetles",
+      "id": "space-apps",
       "status": "published",
       "weight": "lead",
+      "title": "Ctrl + Fire: one fire record from two satellite sensors",
+      "kicker": "First prize · NASA Space Apps Challenge Murcia · 2026",
+      "url": "space-apps.html",
+      "image": "assets/img/projects/space-apps/atlas.webp",
+      "imageAlt": "Ctrl + Fire atlas: world map of satellite fire hotspots per grid cell",
+      "width": 1917, "height": 865,
+      "dek": "An open tool that harmonises twenty years of NASA fire hotspots from MODIS and VIIRS, removing a false jump of four to six times at the 2012 sensor change.",
+      "facts": [["My part", "Co-designed the harmonisation method; Python proof of concept"], ["Data", "NASA FIRMS · MODIS Aqua · VIIRS 375 m"]]
+    },
+    {
+      "id": "alcantarilla",
+      "status": "published",
+      "weight": "standard",
+      "title": "Flood exposure in Alcantarilla",
+      "kicker": "Technical report · Universidad de Murcia · 2026",
+      "url": "alcantarilla.html",
+      "image": "assets/img/projects/alcantarilla/return-periods.webp",
+      "imageAlt": "Map of Alcantarilla with flood zones by return period over the urban core",
+      "width": 2400, "height": 1349,
+      "dek": "Population, buildings and land use in the official flood zones of a town in the Segura valley, mapped in QGIS, with planning recommendations.",
+      "facts": [["Scope", "Exposure, from SNCZI flood maps; no hydraulic model"], ["Tools", "QGIS · R · Catastro · Corine"]]
+    },
+    {
+      "id": "beetles",
+      "status": "published",
+      "weight": "standard",
       "title": "Ten years of change in beetle assemblages",
       "kicker": "Research assistant · Bernard Field Station · 2026",
       "url": "collaborative-research.html",
@@ -51,17 +77,30 @@ window.PORTFOLIO = {
       "facts": [["Role", "Research assistant, about four months"], ["Output", "Poster, SCAS Annual Meeting 2026"]]
     },
     {
+      "id": "hackabloom",
+      "status": "published",
+      "weight": "compact",
+      "title": "BloomPass: a flower passport for Cehegín",
+      "kicker": "4th place · HackABloom, Cehegín · 2026",
+      "url": "hackabloom.html",
+      "image": "assets/img/projects/hackabloom/route-1-map.webp",
+      "imageAlt": "Map of the old town of Cehegín with the eleven stops of Route I",
+      "width": 1600, "height": 1968,
+      "dek": "A walking route, stamp by stamp, linking the flower growers, heritage and shops of Cehegín. I designed the routes and drew the map on OpenStreetMap data.",
+      "facts": [["My part", "Routes, cartography, app prototype, part of the pitch"]]
+    },
+    {
       "id": "ecuador",
       "status": "published",
-      "weight": "standard",
+      "weight": "compact",
       "title": "Food sovereignty in Ecuador",
       "kicker": "Team project · Pitzer College · 2026",
       "url": "ecuador.html",
       "image": "assets/img/research/ecuador/andes-landscape.png",
       "imageAlt": "Terraced fields and scattered houses on Andean slopes under low cloud",
       "width": 1300, "height": 867,
-      "dek": "An ArcGIS StoryMap on land, resource extraction and Indigenous food systems in Ecuador, written by a team of four.",
-      "facts": [["My part", "Two chapters: colonization and resource extraction; Indigenous food systems today"], ["Output", "StoryMap and programme proposal"]]
+      "dek": "An ArcGIS StoryMap on land, resource extraction and Indigenous food systems in Ecuador, written by a team of four. I wrote two of its chapters.",
+      "facts": [["Output", "StoryMap and programme proposal"]]
     },
     {
       "id": "hermit-crab",
@@ -74,21 +113,36 @@ window.PORTFOLIO = {
       "imageAlt": "A blue-banded hermit crab held between two fingers above a rocky shore",
       "width": 736, "height": 1600,
       "dek": "I analysed and presented the results of a three-treatment experiment with 21 crabs. The patterns were visible but not statistically significant, and the case study explains why.",
-      "facts": [["Role", "Results, figures and statistics"], ["Tools", "R · Kruskal–Wallis · Fisher · Spearman"]]
-    },
-
-    { "id": "space-apps", "status": "draft", "weight": "standard",
-      "title": "NASA Space Apps Challenge — Paparajote Lunar",
-      "note": "Waiting for: exact scope of the award, challenge statement, what was built, Alexis's role, photos. See docs/CONTENT-NEEDED.md" },
-    { "id": "hackabloom", "status": "draft", "weight": "compact",
-      "title": "HackABloom — Cehegín (4th place)",
-      "note": "Waiting for: date, problem, proposal vs prototype, Alexis's role, photos. See docs/CONTENT-NEEDED.md" },
-    { "id": "alcantarilla", "status": "draft", "weight": "standard",
-      "title": "Flooding and climate change in Alcantarilla",
-      "note": "Waiting for: question, data sources, QGIS operations, exported maps. See docs/CONTENT-NEEDED.md" }
+      "facts": [["Tools", "R · Kruskal–Wallis · Fisher · Spearman"]]
+    }
   ],
 
   "maps": [
+    {
+      "id": "alcantarilla-flood",
+      "featured": true,
+      "title": "Flood exposure in Alcantarilla",
+      "context": "Climate Change, Adaptation and Mitigation coursework · Universidad de Murcia · 2026",
+      "coursework": true,
+      "url": "alcantarilla.html",
+      "image": "assets/img/projects/alcantarilla/preferential-flow.webp",
+      "alt": "Map of the preferential-flow zone in Alcantarilla with urban land inside it in red, legend, scale bar, north arrow and sources",
+      "width": 2400, "height": 1349,
+      "summary": "People, buildings and land use in the official flood zones of Alcantarilla, from a technical report with four map plates.",
+      "text": [
+        "SNCZI flood zones (preferential flow, 10, 100 and 500 years) intersected with the urban core, Catastro buildings and Corine Land Cover 2018, and checked against the orthophoto.",
+        "An exposure analysis: the hazard comes from the official maps and no hydraulic model was run."
+      ],
+      "tool": "QGIS 3.44 · R",
+      "analysis": "Flood exposure: overlay and selection by location",
+      "area": "Alcantarilla, Región de Murcia",
+      "gallery": [
+        { "src": "assets/img/projects/alcantarilla/preferential-flow.webp", "caption": "Plate 2 · Preferential-flow zone and the urban land inside it", "width": 2400, "height": 1349 },
+        { "src": "assets/img/projects/alcantarilla/return-periods.webp", "caption": "Plate 3 · Flood zones by return period", "width": 2400, "height": 1349 },
+        { "src": "assets/img/projects/alcantarilla/buildings-channel.webp", "caption": "Plate 1 · Buildings along the public channel", "width": 2400, "height": 1349 },
+        { "src": "assets/img/projects/alcantarilla/land-use-t100.webp", "caption": "Plate 4 · Land use in the 100-year flood zone", "width": 2400, "height": 1349 }
+      ]
+    },
     {
       "id": "climathon",
       "title": "Renaturalising the Río Segura",
@@ -197,6 +251,14 @@ window.PORTFOLIO = {
   "experience": [
     { "when": "2026 –", "group": "Research", "title": "Internal student, Department of Ecology and Hydrology",
       "org": "Universidad de Murcia", "detail": "Collaboration Grant (Beca de Colaboración) holder, 2026–27." },
+    { "when": "Nov 2026", "group": "Award", "title": "First prize, NASA Space Apps Challenge Murcia",
+      "org": "Team Paparajote Lunar · Fundación Innspire",
+      "detail": "Ctrl + Fire, a harmonised MODIS–VIIRS fire record; I co-designed the harmonisation method.",
+      "link": { "href": "space-apps.html", "label": "Case study" } },
+    { "when": "Nov 2026", "group": "Competition", "title": "HackABloom, 4th place",
+      "org": "Cehegín, Región de Murcia",
+      "detail": "BloomPass, a flower passport and walking routes; I designed the routes and the map.",
+      "link": { "href": "hackabloom.html", "label": "Case study" } },
     { "when": "2026 – 27", "group": "Education", "title": "Undergraduate thesis (TFG)",
       "org": "Universidad de Murcia", "detail": "" },
     { "when": "Apr 2026", "group": "Output", "title": "Conference poster, SCAS Annual Meeting",

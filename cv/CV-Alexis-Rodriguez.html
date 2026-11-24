@@ -9,12 +9,12 @@
 <meta charset="UTF-8">
 <title>CV — Alexis Daniel Rodríguez Zambrano</title>
 <style>
-    @page { size: A4; margin: 11mm 13mm 10mm; }
+    @page { size: A4; margin: 9mm 13mm 8mm; }
     :root { --navy: #1f4e79; --ink: #1b1b1b; --muted: #444; --accent: #2e75b6; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
         font-family: "DejaVu Serif", Georgia, "Times New Roman", serif;
-        font-size: 8.85pt; line-height: 1.28; color: var(--muted);
+        font-size: 8.8pt; line-height: 1.25; color: var(--muted);
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
     header { border-bottom: 1.3pt solid var(--navy); padding-bottom: 6pt; margin-bottom: 9pt; }
@@ -23,7 +23,7 @@
     .contact span + span::before { content: "·"; margin: 0 6pt; }
     h2 {
         font-size: 9.8pt; letter-spacing: 1pt; text-transform: uppercase; color: var(--navy);
-        border-bottom: .7pt solid var(--navy); padding-bottom: 1.5pt; margin: 8pt 0 4.5pt;
+        border-bottom: .7pt solid var(--navy); padding-bottom: 1.5pt; margin: 7pt 0 4pt;
     }
     section:first-child h2 { margin-top: 0; }
     .profile { margin-bottom: 5pt; }
@@ -62,10 +62,11 @@
 <section>
     <h2>Profile</h2>
     <p class="profile">
-        Final-year Environmental Sciences student combining GIS and spatial analysis with field ecology,
-        with research experience in Spain and the United States and a co-authored conference poster.
-        Focused on using spatial data to address environmental problems such as biodiversity loss,
-        habitat fragmentation and land-use change; applying to the Copernicus Master in Digital Earth.
+        Final-year Environmental Sciences student combining GIS and spatial analysis with field ecology:
+        research experience in Spain and the United States, a co-authored conference poster and first prize
+        at NASA Space Apps Challenge Murcia 2026. Focused on using spatial and Earth-observation data for
+        environmental problems such as biodiversity loss, flood risk and land-use change; applying to the
+        Copernicus Master in Digital Earth.
     </p>
 </section>
 
@@ -103,8 +104,7 @@
                 <p class="where">Pomona College, Claremont, California</p>
                 <ul>
                     <li>Processed, pinned and inventoried pitfall-trap beetle specimens for a ten-year assemblage study (2013–14 vs. 2023–24, 32 sites)</li>
-                    <li>Family-level identification from morphological characters; consistent records across both decades</li>
-                    <li>Co-authored the resulting poster, presented at the SCAS 2026 Annual Meeting</li>
+                    <li>Family-level identification from morphology; co-author of the resulting poster (below)</li>
                 </ul>
             </div>
             <div class="item">
@@ -129,19 +129,27 @@
         <section>
             <h2>Selected projects</h2>
             <div class="item">
-                <div class="head"><h3>Renaturalising the Río Segura</h3> <span class="date">2025</span></div>
-                <p class="where">Climathon Murcia (CETENMA)</p>
-                <ul><li>Multi-criteria distance analysis in QGIS to identify river stretches suitable for renaturalisation</li></ul>
+                <div class="head"><h3>Ctrl + Fire — NASA Space Apps Challenge</h3> <span class="date">Nov 2026</span></div>
+                <p class="where">First prize, Murcia local event · team Paparajote Lunar (5)</p>
+                <ul><li>Co-designed the harmonisation of NASA FIRMS hotspots from MODIS and VIIRS (per-country models, blind test on unseen years); Python proof of concept</li></ul>
+            </div>
+            <div class="item">
+                <div class="head"><h3>Flood exposure in Alcantarilla</h3> <span class="date">Nov 2026</span></div>
+                <p class="where">Technical report · Climate Change, Adaptation and Mitigation</p>
+                <ul><li>QGIS analysis of population, buildings and land use in SNCZI flood zones (Catastro, Corine); planning recommendations</li></ul>
+            </div>
+            <div class="item">
+                <div class="head"><h3>BloomPass — HackABloom, Cehegín</h3> <span class="date">Nov 2026</span></div>
+                <p class="where">4th place · team of four</p>
+                <ul><li>Designed the walking routes and mapped Route I on OpenStreetMap data; coordinated the app prototype</li></ul>
             </div>
             <div class="item">
                 <div class="head"><h3>Food Sovereignty in Ecuador (StoryMap)</h3> <span class="date">2026</span></div>
-                <p class="where">Pitzer College · team of four</p>
-                <ul><li>Researched and wrote the chapters <em>Impacts of Colonization &amp; Resource Extraction</em> and <em>Indigenous Food Systems Today</em></li></ul>
+                <p class="where">Pitzer College · team of four · wrote two chapters (colonization and extraction; Indigenous food systems)</p>
             </div>
             <div class="item">
                 <div class="head"><h3>Microplastics and Hermit Crab Behaviour</h3> <span class="date">2026</span></div>
-                <p class="where">Scripps College</p>
-                <ul><li>Responsible for the results of a 3-treatment, 21-individual experiment: figures and statistical tests in R</li></ul>
+                <p class="where">Scripps College · results, figures and statistical tests in R (3 treatments, 21 individuals)</p>
             </div>
         </section>
     </div>
@@ -184,6 +192,7 @@
         <section>
             <h2>Certificates &amp; training</h2>
             <ul>
+                <li>Climathon Murcia 2025 (CETENMA): multi-criteria river analysis in QGIS</li>
                 <li>EUniWell Intensive Programme (3 ECTS), University of Florence</li>
                 <li>II BAS Workshop – Biology, Water and Sustainability (26.25 h)</li>
                 <li>CONAMA 2024 — National Environment Congress, Madrid</li>

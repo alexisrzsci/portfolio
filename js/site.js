@@ -166,35 +166,45 @@
 
     /* ---------- home: featured map + index of coursework maps ---------- */
 
+    /* the map marked "featured" (or the first non-coursework one) is shown large */
+    function featuredMap() {
+        var maps = D.maps || [];
+        return maps.filter(function (x) { return x.featured; })[0] || maps.filter(function (x) { return !x.coursework; })[0] || maps[0];
+    }
+
     function renderGisFeature() {
-        var m = (D.maps || []).filter(function (x) { return !x.coursework; })[0];
+        var m = featuredMap();
         slots("gis-feature").forEach(function (slot) {
             if (!m) { slot.innerHTML = ""; return; }
+            var link = m.url
+                ? '<a class="more" href="' + esc(m.url) + '">Read the case study <span aria-hidden="true">→</span></a>'
+                : '<a class="more" href="maps.html#' + esc(m.id) + '">Open in the map atlas <span aria-hidden="true">→</span></a>';
             slot.innerHTML =
                 '<div class="grid plate-feature" data-kind="maps" data-id="' + esc(m.id) + '">' +
                 '<figure><div class="map-mat"><img src="' + esc(m.image) + '" alt="' + esc(m.alt) + '"' + attrSize(m) + ' loading="lazy" decoding="async" data-zoom></div>' +
-                '<figcaption class="caption"><span class="mono">' + esc(m.context) + "</span>" + esc(m.summary) + "</figcaption></figure>" +
-                '<div class="plate-feature__text"><span class="kicker">Competition project</span>' +
+                '<figcaption class="caption">' + esc(m.summary) + "</figcaption></figure>" +
+                '<div class="plate-feature__text"><span class="kicker">' + esc(m.context) + "</span>" +
                 '<h3 style="margin-top:var(--s-3)">' + esc(m.title) + "</h3>" +
                 (m.text || []).map(function (t) { return '<p class="small" style="margin-top:var(--s-3)">' + esc(t) + "</p>"; }).join("") +
                 factList([["Tool", m.tool], ["Analysis", m.analysis], ["Area", m.area]]) +
-                '<p style="margin-top:var(--s-5)"><a class="more" href="maps.html#' + esc(m.id) + '">Open in the map atlas <span aria-hidden="true">→</span></a></p>' +
+                '<p style="margin-top:var(--s-5)">' + link + "</p>" +
                 "</div></div>";
         });
     }
 
     function renderMapIndex() {
-        var course = (D.maps || []).filter(function (x) { return x.coursework; });
+        var f = featuredMap();
+        var rest = (D.maps || []).filter(function (x) { return x !== f; });
         slots("map-index").forEach(function (slot) {
-            if (!course.length) { slot.innerHTML = ""; return; }
+            if (!rest.length) { slot.innerHTML = ""; return; }
             slot.innerHTML =
-                '<div class="map-index"><div class="map-index__head"><span class="kicker">GIS I coursework · Universidad de Murcia</span>' +
-                '<a class="more" href="maps.html">All maps <span aria-hidden="true">→</span></a></div><ol>' +
-                course.map(function (m) {
+                '<div class="map-index"><div class="map-index__head"><span class="kicker">More maps</span>' +
+                '<a class="more" href="maps.html">Map atlas <span aria-hidden="true">→</span></a></div><ol>' +
+                rest.map(function (m) {
                     return '<li data-kind="maps" data-id="' + esc(m.id) + '"><a href="maps.html#' + esc(m.id) + '">' +
                         '<img src="' + esc(m.image) + '" alt="" loading="lazy" decoding="async" width="88" height="68">' +
                         "<div><h3>" + esc(m.title) + "</h3><p>" + esc(m.summary) + "</p></div>" +
-                        '<span class="meta">' + esc(m.tool) + "</span></a></li>";
+                        '<span class="meta">' + esc(m.context.split(" · ")[0]) + "</span></a></li>";
                 }).join("") + "</ol></div>";
         });
     }
@@ -263,7 +273,9 @@
                     '<div class="grid plate__body"><div class="plate__figure">' + plateFigure(m) + "</div>" +
                     '<div class="plate__text"><p><strong>' + esc(m.summary) + "</strong></p>" +
                     (m.text || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
-                    factList([["Tool", m.tool], ["Analysis", m.analysis], ["Area", m.area]]) + "</div></div></article>";
+                    factList([["Tool", m.tool], ["Analysis", m.analysis], ["Area", m.area]]) +
+                    (m.url ? '<p style="margin-top:var(--s-5)"><a class="more" href="' + esc(m.url) + '">Read the case study <span aria-hidden="true">→</span></a></p>' : "") +
+                    "</div></div></article>";
             }).join("");
         });
     }
