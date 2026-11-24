@@ -1,0 +1,10 @@
+{
+  "name": "alexis-rodriguez-portfolio",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Static portfolio (HTML, CSS, vanilla JS) for GitHub Pages. No build step.",
+  "scripts": {
+    "check": "node scripts/check-site.mjs",
+    "serve": "python -m http.server 8765"
+  }
+}

@@ -1,195 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Marine ecology experiment on behavioural responses of Pagurus samuelis to nominal microplastic exposure — results, figures and statistical interpretation.">
-    <title>Hermit Crabs &amp; Microplastics | Alexis Rodríguez</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Microplastics and hermit crab behaviour — Alexis Rodríguez</title>
+    <meta name="description" content="Behavioural responses of Pagurus samuelis to nominal microplastic exposure. Alexis Rodríguez analysed the results in R; patterns were visible but not statistically significant.">
+    <link rel="canonical" href="https://alexisrzsci.github.io/portfolio/hermit-crab.html">
+    <meta name="theme-color" content="#1D3938">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Microplastics and hermit crab behaviour">
+    <meta property="og:description" content="Three treatments, 21 crabs, analysed in R. An honest account of a non-significant result.">
+    <meta property="og:url" content="https://alexisrzsci.github.io/portfolio/hermit-crab.html">
+    <meta property="og:image" content="https://alexisrzsci.github.io/portfolio/assets/img/research/hermit-crab/trial-dishes.webp">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23315f4c'/%3E%3Cpath d='M6 21c4-6 8-6 10-3s6 3 10-3' fill='none' stroke='%23f0c5af' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M6 13c4-6 8-6 10-3s6 3 10-3' fill='none' stroke='%23fffdfa' stroke-width='2.4' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D3938'/%3E%3Cpath d='M5 22c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23F7F4ED' stroke-width='2'/%3E%3Cpath d='M5 14c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23718479' stroke-width='2'/%3E%3Ccircle cx='22' cy='9' r='2.6' fill='%23A14F35'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/tokens.css?v=8">
+    <link rel="stylesheet" href="css/site.css?v=8">
 </head>
 
-<body data-page="project">
+<body data-page="case">
 
-    <div data-render="topbar"></div>
+    <div data-render="header"></div>
 
-    <!-- ================= HERO ================= -->
-    <header class="p-hero" data-edit>
-        <div class="wrap p-hero__grid">
-            <div>
-                <div class="eyebrow">Marine Ecology · Scripps College · 2026</div>
-                <h1>Hermit Crabs<br><em>&amp; Microplastics</em></h1>
-                <p class="p-hero__subtitle">
-                    Do increasing microplastic concentrations change how
-                    <em>Pagurus samuelis</em> moves, feeds and keeps its balance?
-                </p>
-                <div class="tags">
-                    <span class="tag">Experimental Design</span>
-                    <span class="tag">Behavioural Analysis</span>
-                    <span class="tag">R / RStudio</span>
-                    <span class="tag">Statistics</span>
-                </div>
+    <main id="main">
+        <header class="container case-head" data-edit>
+            <a class="back mono" href="index.html#work">← All work</a>
+            <span class="kicker">Marine ecology experiment · Scripps College · 2026</span>
+            <h1>Microplastics and hermit crab behaviour</h1>
+            <p class="lead">
+                Does exposure to microplastics change how <em>Pagurus samuelis</em> moves, feeds and keeps
+                its balance? I was responsible for the results: the figures, the statistical tests and
+                how far the evidence could be pushed.
+            </p>
+        </header>
+
+        <figure class="container case-hero">
+            <img src="assets/img/research/hermit-crab/trial-dishes.webp" width="1658" height="924"
+                 alt="Two glass trial dishes, each with one hermit crab and a piece of food on the opposite side" fetchpriority="high" decoding="async" data-zoom>
+            <figcaption class="caption"><span class="mono">Fig. 1</span>Trial dishes: each crab was observed alone for up to five minutes, with food placed on the opposite side.</figcaption>
+        </figure>
+
+        <div class="container">
+            <div class="grid case-layout">
+
+                <aside class="case-aside" data-edit>
+                    <dl class="fact-list">
+                        <div><dt>Question</dt><dd>Does microplastic exposure affect hermit crab behaviour?</dd></div>
+                        <div><dt>My role</dt><dd>Results: data interpretation, figures, statistics and presentation</dd></div>
+                        <div><dt>Design</dt><dd>0, 5 and 10 g/L (nominal) × 7 crabs per treatment</dd></div>
+                        <div><dt>Result</dt><dd>Directional patterns; no test reached p &lt; 0.05 (closest p = 0.057)</dd></div>
+                        <div><dt>Tools</dt><dd>R · Kruskal–Wallis · Fisher’s exact test · Spearman correlation</dd></div>
+                    </dl>
+                    <nav class="contents" data-render="contents" aria-label="On this page"></nav>
+                </aside>
+
+                <article class="case-article" data-edit>
+
+                    <section id="design" class="prose">
+                        <h2>Design</h2>
+                        <p>
+                            Three 37.85 L seawater tanks held the control, 5 g/L and 10 g/L treatments, with
+                            polypropylene nurdles in perforated bags for about a week. Seven crabs per treatment
+                            were acclimated, then observed one at a time for up to five minutes in a 15 cm dish
+                            with food placed on the opposite side.
+                        </p>
+                        <p>We recorded activity (time inactive), food response (time to first attempt, contact, feeding) and coordination (flipping, erratic movement).</p>
+                        <div class="figure-pair">
+                            <figure>
+                                <img src="assets/img/research/hermit-crab/control-tank.webp" width="1200" height="1600" loading="lazy" decoding="async" data-zoom alt="Control seawater tank without nurdles">
+                                <figcaption class="caption"><span class="mono">Fig. 2</span>Control tank.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="assets/img/research/hermit-crab/exposure-tank.webp" width="1200" height="1600" loading="lazy" decoding="async" data-zoom alt="Seawater tank with a perforated bag of polypropylene nurdles">
+                                <figcaption class="caption"><span class="mono">Fig. 3</span>5 g/L tank with one nurdle bag; the 10 g/L tank used two.</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section id="role" class="prose">
+                        <h2>My role</h2>
+                        <p>
+                            I organised and interpreted the behavioural observations, developed and read the
+                            figures, evaluated the statistical outputs and presented the findings. The main task
+                            was to keep visible trends separate from results that reached statistical significance.
+                        </p>
+                    </section>
+
+                    <section id="results">
+                        <h2>Results</h2>
+                        <p class="prose">Exposed crabs tended to be more inactive, more erratic and to flip more often. With seven crabs per treatment, none of these differences reached p &lt; 0.05.</p>
+
+                        <div class="tabs" data-tabs style="margin-top:var(--s-5)">
+                            <div class="tabs__list">
+                                <button>Inactivity</button>
+                                <button>Behaviour classes</button>
+                                <button>Dose–response</button>
+                                <button>Tests</button>
+                            </div>
+                            <figure class="tabs__panel">
+                                <img src="assets/img/research/hermit-crab/fig1-inactivity-boxplots.png" width="735" height="497" loading="lazy" decoding="async" data-zoom alt="Boxplots of inactivity time and time to food attempt by treatment">
+                                <figcaption><p><span class="mono">Fig. 4</span> Inactivity was lowest and most consistent in the control group and more variable in the exposed groups (Kruskal–Wallis, p = 0.057). Time to food attempt showed no progressive pattern.</p></figcaption>
+                            </figure>
+                            <figure class="tabs__panel">
+                                <img src="assets/img/research/hermit-crab/fig2-behaviour-classes.png" width="1296" height="600" loading="lazy" decoding="async" data-zoom alt="Share of crabs in each behaviour class by treatment">
+                                <figcaption><p><span class="mono">Fig. 5</span> Calm or retreating responses dominated the control; behaviour was mixed at 5 g/L, and 5 of 7 crabs were classed as erratic at 10 g/L. Descriptive, not a significant effect.</p></figcaption>
+                            </figure>
+                            <figure class="tabs__panel">
+                                <img src="assets/img/research/hermit-crab/fig3-spearman.png" width="539" height="472" loading="lazy" decoding="async" data-zoom alt="Spearman correlations between behaviours and nominal concentration">
+                                <figcaption><p><span class="mono">Fig. 6</span> Spearman correlations across 0, 5 and 10 g/L were weak and non-significant; time not moving and flipping both showed rho ≈ 0.26.</p></figcaption>
+                            </figure>
+                            <figure class="tabs__panel">
+                                <img src="assets/img/research/hermit-crab/stats-summary-table.png" width="1012" height="275" loading="lazy" decoding="async" data-zoom alt="Summary table of Kruskal–Wallis and Fisher's exact test results">
+                                <figcaption><p><span class="mono">Fig. 7</span> Kruskal–Wallis for continuous variables; Fisher’s exact test for binary behaviours (feeding, contact with food, flipping), suited to the small sample.</p></figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section id="limits" class="prose">
+                        <h2>Limitations</h2>
+                        <ul>
+                            <li>Seven crabs per treatment gave little statistical power, so individual variation dominates.</li>
+                            <li>The nurdles did not fully disperse, so 5 and 10 g/L are nominal concentrations, not measured exposure.</li>
+                            <li>The results support further work, not a conclusion that microplastics change behaviour.</li>
+                        </ul>
+                    </section>
+
+                    <section id="next" class="prose">
+                        <h2>What I would change</h2>
+                        <p>
+                            A larger sample per treatment, measured concentrations in the water rather than nominal
+                            ones, and additional behaviours such as shell selection or predator response.
+                        </p>
+                    </section>
+
+                </article>
             </div>
-            <figure class="framed">
-                <img src="assets/hermit-crab-photo.jpeg" alt="Blue-banded hermit crab used in the marine ecology study">
-                <figcaption><strong>Study organism</strong>Blue-banded hermit crab (<em>Pagurus samuelis</em>)</figcaption>
-            </figure>
+
+            <div data-render="pager" data-current="hermit-crab"></div>
         </div>
-    </header>
-
-    <main>
-
-        <!-- ================= AT A GLANCE ================= -->
-        <div class="wrap" data-edit>
-            <dl class="glance">
-                <div><dt>Question</dt><dd>Does microplastic exposure affect hermit crab behaviour?</dd></div>
-                <div><dt>My role</dt><dd><strong>Results stage:</strong> data interpretation, figures, statistics and presentation of findings</dd></div>
-                <div><dt>Design</dt><dd>0 · 5 · 10 g/L (nominal) × 7 crabs, 5-minute trials</dd></div>
-                <div><dt>Result</dt><dd>Clear directional patterns, but no test reached p &lt; 0.05 (closest: p = 0.057)</dd></div>
-                <div><dt>Tools</dt><dd>R / RStudio · Kruskal–Wallis · Fisher's exact · Spearman</dd></div>
-            </dl>
-        </div>
-
-        <!-- ================= 01 MY ROLE ================= -->
-        <section class="section" id="role" data-index="My role">
-            <div class="wrap" data-edit>
-                <div class="label">01 · My role</div>
-                <h2>From raw observations to a careful conclusion.</h2>
-                <div class="grid-3">
-                    <div class="box"><span class="num">01</span><h3>Results analysis</h3><p>Worked with the behavioural dataset to find the patterns across the three treatments that best explained the outcome.</p></div>
-                    <div class="box"><span class="num">02</span><h3>Data visualisation</h3><p>Developed and interpreted the figures on inactivity, food response, behaviour classes and dose-response trends.</p></div>
-                    <div class="box"><span class="num">03</span><h3>Scientific communication</h3><p>Presented the findings, separating visible trends from results that reached statistical significance.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= 02 DESIGN ================= -->
-        <section class="section section--tint" id="design" data-index="Design">
-            <div class="wrap" data-edit>
-                <div class="label">02 · Experimental design</div>
-                <h2>Exposure, acclimation, observation.</h2>
-                <p class="lead">
-                    Three 37.85 L seawater tanks held the control, 5 g/L and 10 g/L treatments,
-                    with polypropylene nurdles in perforated bags for about a week. Seven crabs per
-                    treatment were acclimated, then observed one by one for up to five minutes in a
-                    15 cm dish with food placed on the opposite side. We recorded
-                    <strong>activity</strong>, <strong>food response</strong> and
-                    <strong>coordination</strong> (flipping, erratic movement).
-                </p>
-
-                <div class="grid-4 mt">
-                    <figure class="media">
-                        <div class="media__frame"><img src="assets/tank-experiment.webp" alt="Control seawater tank"></div>
-                        <figcaption class="media__caption"><strong>Control tank</strong><p>No added nurdles.</p></figcaption>
-                    </figure>
-                    <figure class="media">
-                        <div class="media__frame"><img src="assets/tanks.webp" alt="Microplastic exposure treatment tank"></div>
-                        <figcaption class="media__caption"><strong>Exposure tank</strong><p>One nurdle bag for 5 g/L; two for 10 g/L.</p></figcaption>
-                    </figure>
-                    <figure class="media">
-                        <div class="media__frame"><img src="assets/trial-dishes.webp" alt="Behavioural trial dishes"></div>
-                        <figcaption class="media__caption"><strong>Trial dishes</strong><p>Same procedure for every crab.</p></figcaption>
-                    </figure>
-                    <figure class="media">
-                        <div class="media__frame"><iframe src="https://drive.google.com/file/d/12T3Zp8J0jHTw4dym-gjIENkSXNrbvlgd/preview" title="Behavioural observation video" allow="autoplay" allowfullscreen loading="lazy"></iframe></div>
-                        <figcaption class="media__caption"><strong>A trial on video</strong><p>How movement and food response were classified.</p></figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= 03 RESULTS (tabs) ================= -->
-        <section class="section" id="results" data-index="Results">
-            <div class="wrap" data-edit>
-                <div class="label">03 · Results</div>
-                <h2>Patterns visible, evidence not conclusive.</h2>
-                <p class="lead" style="margin-bottom:28px">
-                    Exposed crabs tended to be more inactive, more erratic and to flip more often.
-                    With seven crabs per treatment, none of these differences reached p &lt; 0.05.
-                </p>
-
-                <div data-tabs>
-                    <div class="tabs__nav" role="tablist">
-                        <button>Inactivity &amp; food</button>
-                        <button>Behaviour classes</button>
-                        <button>Dose–response</button>
-                        <button>Statistics</button>
-                    </div>
-
-                    <figure class="tabs__panel">
-                        <img src="assets/figure-1-boxplots.png" alt="Boxplots showing inactivity time and time to food attempt">
-                        <figcaption>
-                            <h3>Inactivity and time to food attempt</h3>
-                            <p>Inactivity was lowest and most consistent in the control group and more variable in the exposed groups (Kruskal–Wallis, p = 0.057).</p>
-                            <p>Time to food attempt showed no clear progressive pattern.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="tabs__panel">
-                        <img src="assets/figure-2-behavior.png" alt="Behavioural patterns by microplastic concentration">
-                        <figcaption>
-                            <h3>Behaviour classes by treatment</h3>
-                            <p>Calm or retreating responses dominated the control; behaviour was mixed at 5 g/L, and 5 of 7 crabs were classed as erratic at 10 g/L.</p>
-                            <p>A descriptive pattern, not a significant effect.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="tabs__panel">
-                        <img src="assets/figure-3-spearman.png" alt="Spearman correlations between behaviour and microplastic concentration">
-                        <figcaption>
-                            <h3>Behaviour vs. concentration</h3>
-                            <p>Spearman correlations across 0, 5 and 10 g/L were weak and non-significant. Time not moving and flipping both showed rho ≈ 0.26.</p>
-                            <p>Weak directional trends, not a demonstrated dose–response.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="tabs__panel">
-                        <img src="assets/statistical-summary-table.png" alt="Statistical summary showing Kruskal-Wallis and Fisher's Exact Test results">
-                        <figcaption>
-                            <h3>Tests used</h3>
-                            <p>Kruskal–Wallis for continuous variables (inactivity, time to food attempt) and Fisher's exact test for binary behaviours (feeding, contact with food, flipping), suited to the small sample.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= 04 WHAT IT MEANS ================= -->
-        <section class="section section--dark" id="meaning" data-index="What it means">
-            <div class="wrap" data-edit>
-                <div class="label">04 · What it means</div>
-                <h2>A preliminary signal worth testing properly.</h2>
-                <div class="grid-3 mt">
-                    <div class="box">
-                        <span class="num">Interpretation</span>
-                        <p>Behaviour may be affected at higher exposure, but the evidence is not enough to reject the null hypothesis.</p>
-                    </div>
-                    <div class="box">
-                        <span class="num">Limitations</span>
-                        <p>Only 7 crabs per treatment, and the nurdles did not fully disperse, so 5 and 10 g/L are nominal, not measured, concentrations.</p>
-                    </div>
-                    <div class="box">
-                        <span class="num">Next steps</span>
-                        <p>Larger samples, measured exposure concentrations and further behaviours such as shell selection or predator response.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="section" style="padding-top:56px">
-            <div class="wrap" data-render="pager" data-current="hermit-crab"></div>
-        </div>
-
     </main>
 
     <div data-render="footer"></div>
 
-    <script src="js/data.js?v=7"></script>
-    <script src="js/main.js?v=7"></script>
-    <script src="js/editor.js?v=7"></script>
+    <script src="data/portfolio.js?v=8"></script>
+    <script src="js/site.js?v=8"></script>
+    <script src="js/editor.js?v=8"></script>
 </body>
 </html>

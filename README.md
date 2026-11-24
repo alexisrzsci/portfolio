@@ -1,79 +1,107 @@
-# Portfolio — how it is organised
+# Alexis Rodríguez — portfolio
+
+Static website for GitHub Pages: plain HTML, CSS and JavaScript, no build step and no framework.
+Live at <https://alexisrzsci.github.io/portfolio/>.
+
+## Structure
 
 ```
 portfolio/
-├── index.html                  Home: About me → Maps → Projects → Research → Contact
-├── maps.html                   Interactive overview map + every map in detail
-├── ecuador.html                ┐
-├── hermit-crab.html            ├ Project pages
-├── collaborative-research.html ┘
-├── project-template.html       Copy this to start a new project page
-├── css/style.css               ONE stylesheet for every page
-├── js/data.js                  ONE list of projects, maps and contact details
-├── js/main.js                  Top bar, side index, footer, cards, maps, lightbox
-├── js/editor.js                The "✎ Edit" mode
-├── data/                       GeoJSON layers for interactive maps
-└── assets/                     All images
+├── index.html                    Home: who/what/why · case studies · GIS · experience
+├── maps.html                     Map atlas (all maps, one plate each)
+├── collaborative-research.html   ┐
+├── ecuador.html                  ├ Case studies (URLs kept stable on purpose)
+├── hermit-crab.html              ┘
+├── project-template.html         Copy to start a new case study (noindex)
+│
+├── data/
+│   ├── portfolio.js              SINGLE SOURCE OF TRUTH: contact, projects, maps, experience
+│   └── geo/                      GeoJSON layers for interactive maps
+├── css/
+│   ├── tokens.css                Design variables: colour, type, spacing (edit here only)
+│   └── site.css                  Layout, components and page styles
+├── js/
+│   ├── site.js                   Header, footer, rendering from data, tabs, gallery, lightbox
+│   └── editor.js                 In-page editor (only on your computer or with ?edit)
+├── assets/
+│   ├── CV-Alexis-Rodriguez.pdf   Kept at this path so links already sent still work
+│   └── img/
+│       ├── profile/              Portrait
+│       ├── social/               Link-preview image (og:image)
+│       ├── maps/                 Map exports (climathon-*, gis1-*)
+│       ├── research/<project>/   Photos and figures per project
+│       └── projects/<project>/   New projects (Space Apps, HackABloom, Alcantarilla)
+├── cv/CV-Alexis-Rodriguez.html   CV source (export to PDF, see below)
+├── docs/
+│   ├── AUDIT.md                  Critical review and decisions (November 2026)
+│   └── CONTENT-NEEDED.md         Material still needed for the new projects
+├── scripts/check-site.mjs        Automated checks
+├── robots.txt · sitemap.xml
+└── package.json                  npm run check · npm run serve
 ```
 
-## Rules that avoid the old problems
+### How the pages are built
 
-* The top bar, side index and footer are written **once** (in `js/main.js`) and
-  drawn on every page, so they can never get out of sync between pages.
-* Every card is **one** link that covers the whole card (image, title, text).
-  There are no links inside links, so a click always goes where you expect.
-* Anything with an `id` stops below the top bar, so headings are never hidden.
-* Every file starts with `<!DOCTYPE html>`. (The old files had the word
-  `Portfolio` before it and a stray ```` ``` ```` at the end; that switches the
-  browser into "quirks mode" and can break the layout.)
+Each page contains its own long-form text. Anything shared between pages comes from
+`data/portfolio.js` and is drawn by `js/site.js` into placeholders such as
+`<div data-render="work"></div>`. To add a project, a map or a line of experience, edit only
+`data/portfolio.js`; the home page, the map atlas and the previous/next links update automatically.
 
-## After changing css/ or js/ files
+| Field | Meaning |
+|---|---|
+| `projects[].status` | `published` or `draft` (drafts never appear) |
+| `projects[].weight` | `lead`, `standard` or `compact`: visual weight on the home page |
+| `maps[].coursework` | `true` groups the map under "GIS I coursework" |
+| `width`, `height` | real pixel size of the image; prevents layout jumps |
 
-Browsers keep old CSS/JS for a while. In every `.html`, raise the number in
-`style.css?v=3`, `main.js?v=3`, etc. (e.g. to `?v=4`) so visitors get the new
-version straight away.
+## Design system
+
+*Contemporary scientific editorial*: petrol and ivory with terracotta as an accent only.
+
+- **Alegreya**: headings and project titles (selective italics)
+- **Public Sans**: body text, navigation, buttons
+- **IBM Plex Mono**: dates, tools, figure numbers, metadata
+
+All values live in `css/tokens.css`. Text colours meet WCAG AA contrast; the check script measures them.
+Sage (`--secondary`) is for rules and graphics only, never for text.
+
+## Working locally
+
+```bash
+npm run serve
+```
+then open <http://localhost:8765>. Opening the files by double-click also works, except GeoJSON layers.
+
+```bash
+npm run check
+```
+validates every page (doctype, language, title, description, one `<h1>`, alt text, image sizes),
+every local link and image, the content file (unique ids, existing files, pager ids) and colour contrast.
 
 ## Editing from the page
 
-1. Open `index.html` on your computer (double-click) and press **✎ Edit**
-   (bottom-left). Online, add `?edit` to the address to see the button.
-2. **Text** in dashed areas: just type. Click an image to change its file,
-   Ctrl+click a link to change its address.
-3. **Projects / maps**: click a card (or **+ Project / + Map**) to edit, delete or
-   reorder. Images must be copied into `assets/`.
-4. Make it permanent:
-   * **Download data.js** → replace `js/data.js` (projects, maps, contact).
-   * **Download this page** → replace that `.html` file (text on the page).
-5. Commit and push to GitHub as usual.
+Open the site locally (or add `?edit` to the URL) and press **Edit** (bottom left).
+Text in dashed areas can be typed over; select a project or map to edit its fields.
+To keep changes: **Download portfolio.js** → replace `data/portfolio.js`;
+**Download this page** → replace that `.html` file.
+
+## Adding a case study
+
+1. Copy `project-template.html` to e.g. `space-apps.html`.
+2. Put images in `assets/img/projects/<id>/` (1600–2400 px wide, WebP or JPG).
+3. In `data/portfolio.js`, set the project's `status` to `published` and fill `url`, `image`, `width`, `height`, `dek`, `facts`.
+4. Set `data-current="<id>"` on the page's pager, add the page to `sitemap.xml`, run `npm run check`.
 
 ## Updating the CV
 
-The CV is written in `cv/CV-Alexis-Rodriguez.html` (English, one A4 page).
+Edit `cv/CV-Alexis-Rodriguez.html`, open it in Chrome or Edge → Ctrl+P → Save as PDF
+(A4, default margins, no headers/footers) → save as `assets/CV-Alexis-Rodriguez.pdf`.
 
-1. Edit the text in that file.
-2. Open it in Chrome or Edge → **Ctrl+P** → *Save as PDF*, paper **A4**,
-   margins **Default**, **untick "Headers and footers"**.
-3. Save it as `assets/CV-Alexis-Rodriguez.pdf` (replace the old one).
+## Cache
 
-The "Download CV" button uses the path in `"cv"` in `js/data.js`
-(or **Contact details → CV file** in the editor). Empty = button hidden.
+Browsers keep CSS/JS for a while. After changing files in `css/`, `js/` or `data/`,
+raise the `?v=` number in the `<link>`/`<script>` tags of every page (currently `v=8`).
 
-## Exporting a map properly from QGIS
+## Publishing
 
-A GIS portfolio is judged on cartography. For each map:
-
-1. **Project → New Print Layout**, add the map.
-2. Add **title, legend, scale bar, north arrow, source/CRS note** (EPSG:25830).
-3. **Layout → Export as Image** (PNG, 200–300 dpi), save into `assets/`.
-4. In the editor, click the map card and change **Image**.
-
-## Adding an interactive map
-
-* In the editor, a map has three options: an image, a **GeoJSON** file
-  (QGIS → right-click layer → Export → Save Features As → GeoJSON, CRS
-  **EPSG:4326**, save into `data/`), or an **embed** URL (qgis2web export
-  published online, ArcGIS Online web map, Felt…).
-* Its `coords` place a point on the overview map in `maps.html`.
-* GeoJSON files load when the site is online (GitHub Pages). Browsers block
-  them when you open the file by double-clicking — use the online site or
-  VS Code's "Live Server" to preview them.
+`main` is published by GitHub Pages. Work on a branch, check locally, then merge into `main`.

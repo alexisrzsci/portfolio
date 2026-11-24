@@ -1,0 +1,65 @@
+/* =========================================================
+   DESIGN TOKENS — the only place colours, fonts, type sizes
+   and spacing are defined. Every other rule uses these.
+   Identity: "Contemporary scientific editorial" —
+   geographic atlas meets independent magazine.
+   ========================================================= */
+
+:root {
+    /* ---------- colour ----------
+       Petrol and ivory dominate; terracotta is an accent only.
+       Contrast (WCAG 2.1, measured by scripts/check-site.mjs) on --bg:
+         --text    12.2:1   --primary 11.3:1
+         --muted    5.7:1   --accent   5.2:1   (4.7:1 on --surface)
+       --secondary (sage) is 3.7:1 → graphics/rules only, never body text. */
+    --bg:          #F7F4ED;   /* ivory page */
+    --surface:     #EEE9DF;   /* limestone bands, figure mats */
+    --paper:       #FBF9F4;   /* lightest panel */
+    --primary:     #1D3938;   /* petrol: headings, dark bands, primary button */
+    --primary-ink: #F7F4ED;   /* text on petrol */
+    --text:        #26312E;   /* ink: body text */
+    --muted:       #55645C;   /* secondary text (AA on bg and surface) */
+    --accent:      #A14F35;   /* terracotta: kickers, links on hover, small marks */
+    --accent-dark: #86402A;
+    --secondary:   #718479;   /* sage: rules, map markers, decorative lines */
+    --border:      #D9D7CB;
+    --focus:       #A14F35;
+
+    /* ---------- type ---------- */
+    --font-display: "Alegreya", Georgia, "Times New Roman", serif;
+    --font-body:    "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-mono:    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+    /* modular scale ≈ 1.25, fluid between 375 px and 1440 px */
+    --fs-mono:  0.8125rem;                               /* 13 px  metadata, dates, tools */
+    --fs-small: 0.9375rem;                               /* 15 px  captions, notes */
+    --fs-base:  1.0625rem;                               /* 17 px  body */
+    --fs-lead:  clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    --fs-h3:    clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
+    --fs-h2:    clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+    --fs-h1:    clamp(2.25rem, 1.65rem + 2.6vw, 3.75rem);
+
+    --lh-tight: 1.1;
+    --lh-head:  1.2;
+    --lh-body:  1.62;
+    --track-mono: 0.04em;
+
+    /* ---------- space (4 px base) ---------- */
+    --s-1: 0.25rem;  --s-2: 0.5rem;  --s-3: 0.75rem; --s-4: 1rem;
+    --s-5: 1.5rem;   --s-6: 2rem;    --s-7: 3rem;    --s-8: 4rem;
+    --s-9: 6rem;     --s-10: 8rem;
+    --section: clamp(3.5rem, 2.4rem + 4.5vw, 7rem);   /* vertical rhythm between sections */
+
+    /* ---------- layout ---------- */
+    --max:     1200px;   /* page grid */
+    --measure: 66ch;     /* readable line length */
+    --gutter:  clamp(1.25rem, 0.6rem + 3vw, 3rem);
+    --col-gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    --header-h: 4rem;
+
+    /* ---------- details ---------- */
+    --radius: 2px;
+    --rule: 1px solid var(--border);
+    --rule-strong: 2px solid var(--primary);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+}

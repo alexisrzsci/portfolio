@@ -11,7 +11,7 @@
      Ctrl/Cmd + click a link there to change where it goes.
    • Click a project or map card to edit / delete / reorder it.
    • Nothing is uploaded anywhere. To make changes permanent:
-       - "Download data.js"   → replace js/data.js
+       - "Download portfolio.js" → replace data/portfolio.js
        - "Download this page" → replace the .html file
    ========================================================= */
 
@@ -52,7 +52,7 @@
             banner = document.createElement("div");
             banner.className = "draft-banner";
             banner.setAttribute("data-ui", "");
-            banner.textContent = "Draft: projects/maps changed on this computer only — press “Download data.js” to keep them.";
+            banner.textContent = "Draft: projects/maps changed on this computer only — press “Download portfolio.js” to keep them.";
             document.body.appendChild(banner);
         }
         banner.style.display = on ? "block" : "none";
@@ -106,12 +106,12 @@
         bar = document.createElement("div");
         bar.className = "editbar";
         bar.setAttribute("data-ui", "");
-        var hasCards = $('[data-render="projects"], [data-render="map-list"], [data-render="map-carousel"]');
+        var hasCards = $('[data-render="work"], [data-render="atlas"], [data-render="map-index"]');
         bar.innerHTML =
             "<strong>Edit mode</strong>" +
             (hasCards ? '<button type="button" data-act="add-project">+ Project</button><button type="button" data-act="add-map">+ Map</button>' : "") +
             '<button type="button" data-act="site">Contact details</button>' +
-            '<button type="button" class="primary" data-act="download-data">Download data.js</button>' +
+            '<button type="button" class="primary" data-act="download-data">Download portfolio.js</button>' +
             '<button type="button" class="primary" data-act="download-page">Download this page</button>' +
             '<button type="button" data-act="discard">Discard draft</button>' +
             '<button type="button" data-act="exit">Exit</button>' +
@@ -128,7 +128,7 @@
             if (act === "download-data") downloadData();
             if (act === "download-page") downloadPage();
             if (act === "discard") {
-                if (confirm("Discard the projects/maps draft and go back to js/data.js?")) {
+                if (confirm("Discard the projects/maps draft and go back to data/portfolio.js?")) {
                     clearDraft(); P.setData(clone(window.PORTFOLIO)); showBanner(false);
                 }
             }
@@ -186,27 +186,28 @@
     var FIELDS = {
         projects: [
             ["title", "Title"],
-            ["meta", "Small line above the title", "e.g. Marine Ecology · 2026"],
-            ["category", "Category (used by the filter buttons)"],
-            ["image", "Card image", "", "image"],
-            ["summary", "Short description", "You can use <em>italic</em>.", "textarea"],
-            ["tags", "Tags", "Separate with commas"],
-            ["url", "Project page", "e.g. my-project.html — copy project-template.html to create it"],
+            ["kicker", "Small line above the title", "e.g. Experiment · Scripps College · 2026"],
+            ["dek", "One- or two-sentence summary", "Say what you did and what came out of it. <em>italic</em> allowed.", "textarea"],
+            ["facts", "Key facts", "One per line:  Role | Research assistant", "textarea"],
+            ["image", "Image", "", "image"],
+            ["imageAlt", "Image description (alt text)"],
+            ["url", "Case-study page", "e.g. my-project.html — copy project-template.html to create it"],
+            ["weight", "Visual weight on the home page", "lead · standard · compact"],
+            ["status", "Status", "published · draft (drafts are hidden)"],
             ["id", "Id (no spaces)", "Leave empty to create it from the title"]
         ],
         maps: [
             ["title", "Title"],
-            ["meta", "Small line above the title", "e.g. SIG I · Universidad de Murcia"],
-            ["image", "Image (card + map page)", "", "image"],
-            ["short", "Short description (card)", "", "textarea"],
-            ["text", "Long description (map page)", "Leave an empty line between paragraphs", "textarea"],
-            ["tool", "Tool"], ["type", "Type of analysis"], ["area", "Area"],
-            ["tags", "Tags", "Separate with commas"],
-            ["coords", "Location on the overview map", "latitude, longitude — e.g. 37.99, -1.13"],
-            ["coursework", "Coursework?", "Write yes to show a “Coursework” label, leave empty if not"],
-            ["gallery", "Extra figures (optional)", "One per line:  assets/file.png | caption", "textarea"],
-            ["embed", "Interactive web map URL (optional)", "qgis2web / ArcGIS Online / Felt link — shown instead of the image"],
-            ["geojson", "GeoJSON layer (optional)", "e.g. data/my-layer.geojson (exported from QGIS in EPSG:4326)"],
+            ["context", "Context", "e.g. GIS I coursework · Universidad de Murcia"],
+            ["coursework", "Coursework?", "Write yes for class exercises, leave empty otherwise"],
+            ["image", "Map image", "", "image"],
+            ["alt", "Map description (alt text)"],
+            ["summary", "One-sentence summary", "", "textarea"],
+            ["text", "Method", "Leave an empty line between paragraphs", "textarea"],
+            ["tool", "Tool"], ["analysis", "Type of analysis"], ["area", "Area"],
+            ["gallery", "Extra figures (optional)", "One per line:  assets/img/maps/file.png | caption", "textarea"],
+            ["embed", "Interactive web map URL (optional)", "qgis2web / ArcGIS Online link — shown instead of the image"],
+            ["geojson", "GeoJSON layer (optional)", "e.g. data/geo/my-layer.geojson (EPSG:4326)"],
             ["id", "Id (no spaces)", "Leave empty to create it from the title"]
         ]
     };
@@ -216,8 +217,8 @@
         if (v == null) return "";
         if (key === "tags") return v.join(", ");
         if (key === "text") return v.join("\n\n");
-        if (key === "coords") return v.join(", ");
         if (key === "coursework") return v ? "yes" : "";
+        if (key === "facts") return v.map(function (f) { return f[0] + " | " + f[1]; }).join("\n");
         if (key === "gallery") return v.map(function (g) { return g.src + " | " + g.caption; }).join("\n");
         return v;
     }
@@ -227,9 +228,12 @@
         if (key === "coursework") return /^(yes|sí|si|true|1)$/i.test(raw) ? true : undefined;
         if (key === "tags") return raw ? raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean) : [];
         if (key === "text") return raw ? raw.split(/\n\s*\n/).map(function (s) { return s.replace(/\s+/g, " ").trim(); }) : [];
-        if (key === "coords") {
-            var c = raw.split(",").map(Number);
-            return c.length === 2 && !isNaN(c[0]) && !isNaN(c[1]) ? c : undefined;
+        if (key === "facts") {
+            var f = raw.split("\n").map(function (l) {
+                var parts = l.split("|");
+                return [parts[0].trim(), (parts[1] || "").trim()];
+            }).filter(function (x) { return x[0] && x[1]; });
+            return f.length ? f : undefined;
         }
         if (key === "gallery") {
             var g = raw.split("\n").map(function (l) {
@@ -265,7 +269,7 @@
 
         var html =
             "<h3>" + (isNew ? "New " : "Edit ") + (kind === "projects" ? "project" : "map") + "</h3>" +
-            "<p>Changes appear immediately as a draft on this computer. Press “Download data.js” to keep them.</p>" +
+            "<p>Changes appear immediately as a draft on this computer. Press “Download portfolio.js” to keep them.</p>" +
             FIELDS[kind].map(function (f) {
                 var key = f[0], val = esc(toField(kind, key, item));
                 var input = f[3] === "textarea"
@@ -273,17 +277,17 @@
                     : '<input name="' + key + '" value="' + val + '">';
                 if (f[3] === "image") {
                     input += '<input type="file" accept="image/*" data-file-for="' + key + '">' +
-                        '<small>Choosing a file fills in assets/&lt;name&gt; — remember to copy that file into the assets folder.</small>' +
+                        '<small>Choosing a file fills in assets/img/&lt;name&gt; — copy the file into that folder (or a subfolder) and adjust the path.</small>' +
                         (item[key] ? '<img class="modal__preview" src="' + val + '" alt="">' : "");
                 }
                 return '<div class="field"><label>' + f[1] + "</label>" + input + (f[2] ? "<small>" + esc(f[2]) + "</small>" : "") + "</div>";
             }).join("") +
             '<div class="modal__actions">' +
             '<button class="btn" data-act="save">Save</button>' +
-            (isNew ? "" : '<button class="btn btn--ghost" data-act="up">↑ Move up</button><button class="btn btn--ghost" data-act="down">↓ Move down</button>') +
+            (isNew ? "" : '<button class="btn btn--quiet" data-act="up">↑ Move up</button><button class="btn btn--quiet" data-act="down">↓ Move down</button>') +
             '<span class="spacer"></span>' +
             (isNew ? "" : '<button class="btn btn--danger" data-act="delete">Delete</button>') +
-            '<button class="btn btn--ghost" data-act="cancel">Cancel</button></div>';
+            '<button class="btn btn--quiet" data-act="cancel">Cancel</button></div>';
 
         var m = modal(html);
 
@@ -292,7 +296,7 @@
                 var file = fi.files[0];
                 if (!file) return;
                 var key = fi.getAttribute("data-file-for");
-                $('[name="' + key + '"]', m).value = "assets/" + file.name;
+                $('[name="' + key + '"]', m).value = "assets/img/" + file.name;
                 var prev = $(".modal__preview", fi.parentNode);
                 if (!prev) { prev = document.createElement("img"); prev.className = "modal__preview"; fi.parentNode.appendChild(prev); }
                 prev.src = URL.createObjectURL(file);
@@ -314,16 +318,17 @@
                 if (to < 0 || to >= list.length) return;
                 list.splice(to, 0, list.splice(index, 1)[0]);
             } else if (act === "save") {
-                var next = {};
+                var next = clone(item);              /* keep fields the form doesn't show */
                 FIELDS[kind].forEach(function (f) {
                     var v = fromField(f[0], $('[name="' + f[0] + '"]', m).value);
-                    if (v !== undefined) next[f[0]] = v;
+                    if (v !== undefined) next[f[0]] = v; else delete next[f[0]];
                 });
+                if (next.image !== item.image) { delete next.width; delete next.height; }
                 if (!next.title) { alert("Please add a title."); return; }
                 if (!next.id) next.id = slug(next.title);
                 var clash = list.some(function (x, k) { return x.id === next.id && k !== index; });
                 if (clash) { alert("Another item already uses the id “" + next.id + "”."); return; }
-                /* keep the id first for readability in data.js */
+                /* keep the id first for readability in portfolio.js */
                 var ordered = { id: next.id };
                 Object.keys(next).forEach(function (k) { if (k !== "id") ordered[k] = next[k]; });
                 if (isNew) list.push(ordered); else list[index] = ordered;
@@ -336,14 +341,15 @@
     function openSiteForm() {
         var data = clone(P.data());
         var s = data.site;
-        var keys = [["name", "Full name"], ["short", "Name in the top bar"], ["tagline", "Tagline"],
+        var keys = [["name", "Full name"], ["shortName", "Name in the header"], ["role", "Role line in the header"],
+            ["location", "Location"], ["updated", "Last updated (shown in the footer)"],
             ["email", "Email"], ["linkedin", "LinkedIn URL"], ["github", "GitHub URL (empty = hidden)"],
             ["cv", "CV file, e.g. assets/CV-Alexis.pdf (empty = button hidden)"]];
         var m = modal("<h3>Contact details</h3><p>Used in the top bar and footer of every page.</p>" +
             keys.map(function (k) {
                 return '<div class="field"><label>' + k[1] + '</label><input name="' + k[0] + '" value="' + esc(s[k[0]] || "") + '"></div>';
             }).join("") +
-            '<div class="modal__actions"><button class="btn" data-act="save">Save</button><span class="spacer"></span><button class="btn btn--ghost" data-act="cancel">Cancel</button></div>');
+            '<div class="modal__actions"><button class="btn" data-act="save">Save</button><span class="spacer"></span><button class="btn btn--quiet" data-act="cancel">Cancel</button></div>');
         m.addEventListener("click", function (e) {
             var b = e.target.closest("button[data-act]");
             if (!b) return;
@@ -374,8 +380,8 @@
             "   The ONLY file where projects and maps are listed.\n" +
             "   See README.md for the meaning of each field.\n" +
             "   ========================================================= */\n\n";
-        download("data.js", header + "window.PORTFOLIO = " + JSON.stringify(P.data(), null, 2) + ";\n", "text/javascript");
-        alert("Replace js/data.js with the downloaded file. Then press “Discard draft” (the file now contains your changes).");
+        download("portfolio.js", header + "window.PORTFOLIO = " + JSON.stringify(P.data(), null, 2) + ";\n", "text/javascript");
+        alert("Replace data/portfolio.js with the downloaded file. Then press “Discard draft” (the file now contains your changes).");
     }
 
     function downloadPage() {

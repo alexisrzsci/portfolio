@@ -1,76 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Maps & Spatial Visualisation — Alexis Daniel Rodríguez Zambrano">
-    <title>Maps &amp; Spatial Visualisation | Alexis Rodríguez</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Map atlas — Alexis Rodríguez</title>
+    <meta name="description" content="GIS work by Alexis Rodríguez: a Climathon multi-criteria analysis of the Río Segura and GIS I coursework from the Universidad de Murcia, with methods and tools.">
+    <link rel="canonical" href="https://alexisrzsci.github.io/portfolio/maps.html">
+    <meta name="theme-color" content="#1D3938">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Map atlas — Alexis Rodríguez">
+    <meta property="og:description" content="Multi-criteria suitability, least-cost routing, connectivity and spatial SQL in the Region of Murcia.">
+    <meta property="og:url" content="https://alexisrzsci.github.io/portfolio/maps.html">
+    <meta property="og:image" content="https://alexisrzsci.github.io/portfolio/assets/img/social/og-image.jpg">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23315f4c'/%3E%3Cpath d='M6 21c4-6 8-6 10-3s6 3 10-3' fill='none' stroke='%23f0c5af' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M6 13c4-6 8-6 10-3s6 3 10-3' fill='none' stroke='%23fffdfa' stroke-width='2.4' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D3938'/%3E%3Cpath d='M5 22c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23F7F4ED' stroke-width='2'/%3E%3Cpath d='M5 14c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23718479' stroke-width='2'/%3E%3Ccircle cx='22' cy='9' r='2.6' fill='%23A14F35'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-
-    <!-- Leaflet: the library that draws the interactive maps -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/tokens.css?v=8">
+    <link rel="stylesheet" href="css/site.css?v=8">
 </head>
 
 <body data-page="maps">
 
-    <div data-render="topbar"></div>
+    <div data-render="header"></div>
 
-    <header class="p-hero" data-edit>
-        <div class="wrap">
-            <div class="eyebrow">Spatial work</div>
-            <h1>Maps &amp; Spatial Visualisation</h1>
-            <p class="p-hero__subtitle">
-                A growing collection of maps, spatial visualisations and geographic
-                analyses developed through GIS and environmental research.
+    <main id="main">
+        <header class="container case-head" data-edit>
+            <a class="back mono" href="index.html#maps">← Home</a>
+            <span class="kicker">Map atlas</span>
+            <h1>Maps &amp; spatial analysis</h1>
+            <p class="lead">
+                Six analyses of the Region of Murcia. The first comes from Climathon Murcia 2025;
+                the other five are exercises from the GIS I course at the University of Murcia.
+                Each plate gives the method and the tools used. Select a map to enlarge it.
             </p>
-        </div>
-    </header>
+        </header>
 
-    <main>
-
-        <!-- Interactive overview: one point per map in js/data.js ("coords") -->
-        <section class="section" id="overview" data-index="Overview">
-            <div class="wrap">
-                <div data-edit>
-                    <div class="label">Interactive map</div>
-                    <h2>Where the work happens</h2>
-                    <p class="lead" style="margin-bottom:26px">
-                        Each point marks the study area of one analysis. Click a point to
-                        jump to that map. Click inside the map to zoom with the mouse wheel.
-                    </p>
-                </div>
-                <div data-render="overview-map"></div>
-                <p class="webmap-note">Point locations are approximate study-area centres.</p>
-            </div>
-        </section>
-
-        <!-- Map entries: built from js/data.js ("maps") -->
-        <section class="section section--light" id="gallery">
-            <div class="wrap">
-                <div data-render="map-list"></div>
-
-                <div class="coming-next" data-edit>
-                    <div class="num">Coming next</div>
-                    <h3>More maps on the way</h3>
-                    <p>Additional cartographic projects and spatial analyses will be added here as the portfolio develops.</p>
-                </div>
-
-                <p style="margin-top:28px"><a class="link-arrow" href="index.html#maps">← Back to home</a></p>
-            </div>
-        </section>
-
+        <!-- plates: built from data/portfolio.js → maps -->
+        <div class="container" data-render="atlas"></div>
     </main>
 
     <div data-render="footer"></div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-    <script src="js/data.js?v=7"></script>
-    <script src="js/main.js?v=7"></script>
-    <script src="js/editor.js?v=7"></script>
+    <script src="data/portfolio.js?v=8"></script>
+    <script src="js/site.js?v=8"></script>
+    <script src="js/editor.js?v=8"></script>
 </body>
 </html>
