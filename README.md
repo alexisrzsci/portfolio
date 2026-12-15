@@ -11,6 +11,7 @@ portfolio/
 ├── maps.html                     Map atlas (all maps, one plate each)
 ├── space-apps.html               ┐
 ├── alcantarilla.html             │
+├── earth-observation.html        │
 ├── collaborative-research.html   ├ Case studies (older URLs kept stable on purpose)
 ├── hackabloom.html               │
 ├── ecuador.html                  │

@@ -384,6 +384,17 @@
         return wire;
     }
 
+    /* before/after slider: <div class="compare" data-compare> two images + <input type="range"> */
+    function initCompare() {
+        $all("[data-compare]").forEach(function (box) {
+            if (box.__ready) return; box.__ready = true;
+            var range = $(".compare__range", box);
+            function set() { box.style.setProperty("--pos", range.value + "%"); }
+            range.addEventListener("input", set);
+            set();
+        });
+    }
+
     function renderCv() {
         $all("[data-cv]").forEach(function (a) {
             if (D.site.cv) { a.setAttribute("href", D.site.cv); a.hidden = false; } else a.hidden = true;
@@ -432,6 +443,7 @@
     renderContents();
     renderCv();
     initTabs();
+    initCompare();
     wireZoom = initLightbox();
 
     /* Arriving with #anchor: jump after generated content exists and again once images load */

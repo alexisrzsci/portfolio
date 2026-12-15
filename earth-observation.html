@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What a satellite sees of a protected area — Alexis Rodríguez</title>
+    <meta name="description" content="Google Earth Engine, Landsat and Sentinel-2 applied to designating, monitoring and managing protected areas: Region of Murcia, Mar Menor 2006–2026 and the 2022 Sierra de la Culebra fire, each checked against official data.">
+    <link rel="canonical" href="https://alexisrzsci.github.io/portfolio/earth-observation.html">
+    <meta name="theme-color" content="#1D3938">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="What a satellite sees of a protected area">
+    <meta property="og:description" content="Free satellite data in Google Earth Engine: Mar Menor 2006–2026 and the Sierra de la Culebra fire.">
+    <meta property="og:url" content="https://alexisrzsci.github.io/portfolio/earth-observation.html">
+    <meta property="og:image" content="https://alexisrzsci.github.io/portfolio/assets/img/projects/earth-observation/culebra-severity.webp">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D3938'/%3E%3Cpath d='M5 22c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23F7F4ED' stroke-width='2'/%3E%3Cpath d='M5 14c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23718479' stroke-width='2'/%3E%3Ccircle cx='22' cy='9' r='2.6' fill='%23A14F35'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/tokens.css?v=10">
+    <link rel="stylesheet" href="css/site.css?v=10">
+</head>
+
+<body data-page="case">
+
+    <div data-render="header"></div>
+
+    <main id="main">
+        <header class="container case-head" data-edit>
+            <a class="back mono" href="index.html#work">← All work</a>
+            <span class="kicker">Course project · Protected Areas Management · Universidad de Murcia · 2026–27</span>
+            <h1>What a satellite sees of a protected area</h1>
+            <p class="lead">
+                With free Landsat and Sentinel-2 data in Google Earth Engine, I tested how far remote sensing goes in
+                the three phases of a protected area’s life: designating it, monitoring it and managing it. Each case
+                follows three steps: what I see, what I would infer, and what official data say.
+            </p>
+        </header>
+
+        <figure class="container case-hero">
+            <img src="assets/img/projects/earth-observation/culebra-severity.webp" width="1999" height="1116"
+                 alt="Burn severity of the 2022 Sierra de la Culebra fire in yellow, orange and brown over a grey satellite image, with protected-area boundaries in yellow" fetchpriority="high" decoding="async" data-zoom>
+            <figcaption class="caption">
+                <span class="mono">Fig. 1</span>Burn severity (dNBR) of the June 2022 Sierra de la Culebra fire, Zamora, over the post-fire Sentinel-2 image; protected areas outlined in yellow.
+                <span class="legend">
+                    <span><i style="background:#f7dc8c"></i>Low</span>
+                    <span><i style="background:#f29a3b"></i>Moderate-low</span>
+                    <span><i style="background:#d2551a"></i>Moderate-high</span>
+                    <span><i style="background:#7b2b0b"></i>High</span>
+                </span>
+            </figcaption>
+        </figure>
+
+        <div class="container">
+            <div class="grid case-layout">
+
+                <aside class="case-aside" data-edit>
+                    <dl class="fact-list">
+                        <div><dt>Type</dt><dd>Individual course project; class presentation in February 2027</dd></div>
+                        <div><dt>Cases</dt><dd>Region of Murcia · Mar Menor 2006–2026 · Sierra de la Culebra fire, 2022</dd></div>
+                        <div><dt>Data</dt><dd>Landsat 5–9 (USGS/NASA) · Sentinel-2 (ESA Copernicus) · MODIS burned area · WDPA</dd></div>
+                        <div><dt>Indices</dt><dd>NDVI · dNBR · chlorophyll index (B3+B5)/(B3+B4)</dd></div>
+                        <div><dt>Tools</dt><dd>Google Earth Engine · R</dd></div>
+                    </dl>
+                    <nav class="contents" data-render="contents" aria-label="On this page"></nav>
+                </aside>
+
+                <article class="case-article" data-edit>
+
+                    <section id="method" class="prose">
+                        <h2>Method</h2>
+                        <p>
+                            All processing ran in Google Earth Engine: filtering by area and date, masking clouds and
+                            shadows with the quality band, converting to surface reflectance, harmonising Landsat 5/7
+                            with Landsat 8/9 (Roy et al., 2016), computing indices, building one composite per year
+                            (median or 90th percentile), separating land from water and exporting to R.
+                        </p>
+                        <p>
+                            I checked the harmonisation on 13,958 pixels seen by Landsat 7 and 8 on the same dates:
+                            the NDVI bias fell from −0.043 to −0.019 and the RMSE from 0.062 to 0.051. That error sets
+                            the ±0.05 threshold used to call a change real.
+                        </p>
+                    </section>
+
+                    <section id="designate" class="prose">
+                        <h2>Designating: Region of Murcia</h2>
+                        <p>
+                            24.8% of the region’s land lies inside a protected area (WDPA, own calculation). On a 2026
+                            Sentinel-2 NDVI map, protected areas match the greenest mountain ranges. That raises the
+                            question a gap analysis asks: are the valuable places that do not look green, such as
+                            steppes, <em>ramblas</em> and salt marshes, protected too?
+                        </p>
+                        <figure class="figure" style="max-width:34rem">
+                            <img src="assets/img/projects/earth-observation/murcia-ndvi-2026.webp" width="1400" height="1475" loading="lazy" decoding="async" data-zoom
+                                 alt="NDVI of the Region of Murcia in summer 2026, brown for bare soil or dry vegetation and blue-green for active vegetation, with protected areas outlined in yellow">
+                            <figcaption class="caption"><span class="mono">Fig. 2</span>NDVI, summer 2026: brown is bare soil or dry vegetation, blue-green active vegetation. Protected areas in yellow, regional boundary in white. Sentinel-2, ESA Copernicus.</figcaption>
+                        </figure>
+                    </section>
+
+                    <section id="monitor" class="prose">
+                        <h2>Monitoring: Mar Menor, 2006–2026</h2>
+                        <p>
+                            The Mar Menor lagoon is a Ramsar wetland, a Natura 2000 site and a Specially Protected Area of
+                            Mediterranean Importance, but the main pressure comes from the irrigated farmland of the Campo
+                            de Cartagena around it.
+                        </p>
+                        <figure class="figure figure--wide">
+                            <video class="video" controls muted loop playsinline preload="none" width="1280" height="930"
+                                   poster="assets/img/projects/earth-observation/timelapse-poster.webp" aria-label="Timelapse of summer Landsat composites of the Mar Menor from 2006 to 2026">
+                                <source src="assets/video/marmenor-timelapse-2006-2026.mp4" type="video/mp4">
+                            </video>
+                            <figcaption class="caption"><span class="mono">Fig. 3</span>One summer Landsat composite per year, 2006–2026. Landsat 5–9, USGS/NASA; processed in Google Earth Engine.</figcaption>
+                        </figure>
+
+                        <figure class="figure figure--wide">
+                            <div class="compare" data-compare>
+                                <img src="assets/img/projects/earth-observation/marmenor-2026.webp" width="1732" height="1260" loading="lazy" decoding="async"
+                                     alt="Mar Menor and Campo de Cartagena, summer 2026 Landsat composite">
+                                <img class="compare__top" src="assets/img/projects/earth-observation/marmenor-2006.webp" width="1732" height="1260" loading="lazy" decoding="async"
+                                     alt="Mar Menor and Campo de Cartagena, summer 2006 Landsat composite">
+                                <span class="compare__line" aria-hidden="true"></span>
+                                <span class="compare__label compare__label--left">2006</span>
+                                <span class="compare__label compare__label--right">2026</span>
+                                <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Move to compare 2006 (left) and 2026 (right)">
+                            </div>
+                            <figcaption class="caption"><span class="mono">Fig. 4</span>Drag (or use the arrow keys) to compare summer 2006 and 2026. Terrestrial protected areas in yellow, marine ones in cyan.</figcaption>
+                        </figure>
+
+                        <figure class="figure figure--wide">
+                            <img src="assets/img/projects/earth-observation/marmenor-ndvi-change.webp" width="1732" height="1260" loading="lazy" decoding="async" data-zoom
+                                 alt="Map of NDVI change between 2006–2008 and 2024–2026 around the Mar Menor: blue-green gains, brown losses, grey no detectable change">
+                            <figcaption class="caption">
+                                <span class="mono">Fig. 5</span>NDVI change, 2024–2026 against 2006–2008, threshold ±0.05.
+                                <span class="legend">
+                                    <span><i style="background:#1f8a7a"></i>Gains vegetation</span>
+                                    <span><i style="background:#a5652a"></i>Loses vegetation</span>
+                                    <span><i style="background:#8c8c8c"></i>No detectable change</span>
+                                </span>
+                            </figcaption>
+                        </figure>
+                        <p>
+                            About 47,300 ha gained vegetation and 27,400 ha lost it. With thresholds of 0.03 or 0.10 the
+                            pattern holds (56,962 / 35,387 ha and 29,116 / 15,025 ha).
+                        </p>
+                    </section>
+
+                    <section id="misleads" class="prose">
+                        <h2>When the satellite misleads</h2>
+                        <p>
+                            Cropland in active growth (annual 90th-percentile NDVI above 0.5) fell from 53,232 ha in 2022
+                            to 29,907 ha in 2024. Read alone, that looks like the 2020 Mar Menor recovery law working. But
+                            in 2026 it reached 65,105 ha, the highest in the series, and NDVI inside the protected areas
+                            rose and fell in the same years. The driver is the weather of each year, mainly rainfall, not
+                            the law: without context, the image tells the wrong story.
+                        </p>
+                        <figure class="figure figure--chart">
+                            <img src="assets/img/projects/earth-observation/chart-active-cropland.webp" width="1800" height="1000" loading="lazy" decoding="async" data-zoom
+                                 alt="Bar chart of hectares of active cropland in the Campo de Cartagena, 2006–2026, with Law 3/2020 marked; values fall in 2024 and peak in 2026">
+                            <figcaption class="caption"><span class="mono">Fig. 6</span>Active cropland in the Campo de Cartagena, 2006–2026 (labels in Spanish).</figcaption>
+                        </figure>
+                        <p>
+                            In the water, a Sentinel-2 chlorophyll index shows November 2019 far above normal for that
+                            month (+0.058), matching the September 2019 storm (DANA) and the October 2019 anoxia and fish
+                            die-off. It is a relative index, not chlorophyll in mg/m³, which would need water samples to calibrate.
+                        </p>
+                        <figure class="figure figure--chart">
+                            <img src="assets/img/projects/earth-observation/chart-chlorophyll-anomaly.webp" width="1800" height="900" loading="lazy" decoding="async" data-zoom
+                                 alt="Monthly anomaly of the chlorophyll index of the Mar Menor, 2017–2026, with a peak in autumn 2019 labelled DANA and anoxia">
+                            <figcaption class="caption"><span class="mono">Fig. 7</span>Monthly chlorophyll-index anomaly against the mean for the same month, 448 Sentinel-2 images, 2017–2026 (labels in Spanish).</figcaption>
+                        </figure>
+                    </section>
+
+                    <section id="manage" class="prose">
+                        <h2>Managing: the Sierra de la Culebra fire</h2>
+                        <p>
+                            The June 2022 fire burned a Natura 2000 site inside the Meseta Ibérica transboundary biosphere
+                            reserve. Burn severity from the difference in Normalised Burn Ratio (dNBR, Key and Benson, 2006)
+                            shows where to restore first.
+                        </p>
+                        <figure class="figure figure--wide">
+                            <div class="compare" data-compare>
+                                <img src="assets/img/projects/earth-observation/culebra-after-falsecolour.webp" width="1999" height="1116" loading="lazy" decoding="async"
+                                     alt="Sierra de la Culebra after the fire, Sentinel-2 false colour, burned area in red-brown">
+                                <img class="compare__top" src="assets/img/projects/earth-observation/culebra-before-falsecolour.webp" width="1999" height="1116" loading="lazy" decoding="async"
+                                     alt="Sierra de la Culebra before the fire, Sentinel-2 false colour">
+                                <span class="compare__line" aria-hidden="true"></span>
+                                <span class="compare__label compare__label--left">May–June 2022</span>
+                                <span class="compare__label compare__label--right">July 2022</span>
+                                <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Move to compare before (left) and after (right) the fire">
+                            </div>
+                            <figcaption class="caption"><span class="mono">Fig. 8</span>Before and after the fire, Sentinel-2 false colour (SWIR2, NIR, red): burned ground appears red-brown.</figcaption>
+                        </figure>
+                        <dl class="result-list">
+                            <div><dt>Moderate or high</dt><dd>25,741 ha by satellite against 24,737 ha in the official figure (MITECO and Junta de Castilla y León): a 4% difference, from free data.</dd></div>
+                            <div><dt>Protected areas</dt><dd>65% of that area (16,694 ha) lay inside protected areas, and high severity concentrated there: 9,330 ha inside against 3,037 ha outside.</dd></div>
+                            <div><dt>Recovery</dt><dd>Summer NDVI of the burned area against an unburned control went from about 1.1 before the fire to 0.42 in 2022 and 0.89 in 2026: four years later it has not recovered.</dd></div>
+                        </dl>
+                        <figure class="figure figure--chart">
+                            <img src="assets/img/projects/earth-observation/chart-culebra-recovery.webp" width="1800" height="1000" loading="lazy" decoding="async" data-zoom
+                                 alt="Line chart of summer NDVI 2019–2026 for the burned area and an unburned control; the burned area drops in 2022 and has not yet returned to the control level">
+                            <figcaption class="caption"><span class="mono">Fig. 9</span>Summer NDVI of the burned area and an unburned control, 2019–2026 (labels in Spanish). The control also drops in 2022, a drought year, which is why a control is needed.</figcaption>
+                        </figure>
+                    </section>
+
+                    <section id="limits" class="prose">
+                        <h2>What the satellite does not say</h2>
+                        <ul>
+                            <li>Resolution: 30 m (Landsat) or 10–20 m (Sentinel-2) misses a pond or the rock crevice where an endemic species lives.</li>
+                            <li>NDVI is greenness, not biodiversity: my first “pine forest” test point fell on a golf course. The green returning after the fire is mostly grass, scrub and resprouting, not forest.</li>
+                            <li>Clouds and sensor changes have to be masked, harmonised and validated.</li>
+                            <li>Indices are relative; the water index is not chlorophyll in mg/m³ without field samples.</li>
+                            <li>Context: without the weather of each year, irrigation seemed to fall because of the law.</li>
+                        </ul>
+                        <p>
+                            The satellite answers what, where and when very well. Why, and what to do about it, still need
+                            ecology, management and fieldwork.
+                        </p>
+                    </section>
+
+                </article>
+            </div>
+
+            <div data-render="pager" data-current="earth-observation"></div>
+        </div>
+    </main>
+
+    <div data-render="footer"></div>
+
+    <script src="data/portfolio.js?v=10"></script>
+    <script src="js/site.js?v=10"></script>
+    <script src="js/editor.js?v=10"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@ window.PORTFOLIO = {
     "github": "",
     "cv": "assets/CV-Alexis-Rodriguez.pdf",
     "url": "https://alexisrzsci.github.io/portfolio/",
-    "updated": "November 2026"
+    "updated": "December 2026"
   },
 
   "facts": [
@@ -62,6 +62,19 @@ window.PORTFOLIO = {
       "width": 2400, "height": 1349,
       "dek": "Population, buildings and land use in the official flood zones of a town in the Segura valley, mapped in QGIS, with planning recommendations.",
       "facts": [["Scope", "Exposure, from SNCZI flood maps; no hydraulic model"], ["Tools", "QGIS · R · Catastro · Corine"]]
+    },
+    {
+      "id": "earth-observation",
+      "status": "published",
+      "weight": "standard",
+      "title": "What a satellite sees of a protected area",
+      "kicker": "Course project · Google Earth Engine · 2026–27",
+      "url": "earth-observation.html",
+      "image": "assets/img/projects/earth-observation/culebra-severity.webp",
+      "imageAlt": "Burn severity of the 2022 Sierra de la Culebra fire in orange and brown over a grey satellite image",
+      "width": 1999, "height": 1116,
+      "dek": "Twenty years of Landsat and Sentinel-2 over the Mar Menor and the 2022 Sierra de la Culebra fire, each result checked against official data, including where the satellite misleads.",
+      "facts": [["Data", "Landsat 5–9 · Sentinel-2 · NDVI · dNBR"], ["Tools", "Google Earth Engine · R"]]
     },
     {
       "id": "beetles",
@@ -141,6 +154,49 @@ window.PORTFOLIO = {
         { "src": "assets/img/projects/alcantarilla/return-periods.webp", "caption": "Plate 3 · Flood zones by return period", "width": 2400, "height": 1349 },
         { "src": "assets/img/projects/alcantarilla/buildings-channel.webp", "caption": "Plate 1 · Buildings along the public channel", "width": 2400, "height": 1349 },
         { "src": "assets/img/projects/alcantarilla/land-use-t100.webp", "caption": "Plate 4 · Land use in the 100-year flood zone", "width": 2400, "height": 1349 }
+      ]
+    },
+    {
+      "id": "culebra-fire",
+      "title": "Burn severity, Sierra de la Culebra 2022",
+      "context": "Protected Areas Management coursework · Universidad de Murcia · 2026–27",
+      "coursework": true,
+      "url": "earth-observation.html",
+      "image": "assets/img/projects/earth-observation/culebra-severity.webp",
+      "alt": "Burn severity of the 2022 Sierra de la Culebra fire in yellow, orange and brown over a grey Sentinel-2 image, with protected-area boundaries",
+      "width": 1999, "height": 1116,
+      "summary": "dNBR burn severity from Sentinel-2: 25,741 ha of moderate or high severity, 4% from the official figure.",
+      "text": [
+        "Pre- and post-fire Sentinel-2 composites, Normalised Burn Ratio difference classified after Key and Benson (2006), intersected with protected areas."
+      ],
+      "tool": "Google Earth Engine · R",
+      "analysis": "Burn severity (dNBR) · recovery against a control",
+      "area": "Sierra de la Culebra, Zamora",
+      "gallery": [
+        { "src": "assets/img/projects/earth-observation/culebra-severity.webp", "caption": "Burn severity over the post-fire image", "width": 1999, "height": 1116 },
+        { "src": "assets/img/projects/earth-observation/culebra-after-falsecolour.webp", "caption": "After the fire, false colour (SWIR2, NIR, red)", "width": 1999, "height": 1116 }
+      ]
+    },
+    {
+      "id": "marmenor-ndvi",
+      "title": "Twenty years of vegetation change around the Mar Menor",
+      "context": "Protected Areas Management coursework · Universidad de Murcia · 2026–27",
+      "coursework": true,
+      "url": "earth-observation.html",
+      "image": "assets/img/projects/earth-observation/marmenor-ndvi-change.webp",
+      "alt": "NDVI change map around the Mar Menor, gains in blue-green and losses in brown, protected areas outlined in yellow",
+      "width": 1732, "height": 1260,
+      "summary": "Harmonised Landsat NDVI, 2024–2026 against 2006–2008: about 47,300 ha gained and 27,400 ha lost vegetation.",
+      "text": [
+        "Landsat 5/7 harmonised to Landsat 8/9 and checked on 13,958 paired pixels; the residual error sets the ±0.05 change threshold."
+      ],
+      "tool": "Google Earth Engine · R",
+      "analysis": "Multi-temporal NDVI change detection",
+      "area": "Mar Menor and Campo de Cartagena, Región de Murcia",
+      "gallery": [
+        { "src": "assets/img/projects/earth-observation/marmenor-ndvi-change.webp", "caption": "NDVI change, 2024–2026 against 2006–2008", "width": 1732, "height": 1260 },
+        { "src": "assets/img/projects/earth-observation/marmenor-2006.webp", "caption": "Summer composite, 2006", "width": 1732, "height": 1260 },
+        { "src": "assets/img/projects/earth-observation/marmenor-2026.webp", "caption": "Summer composite, 2026", "width": 1732, "height": 1260 }
       ]
     },
     {
