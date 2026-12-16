@@ -52,6 +52,20 @@
     /* ---------- value grids ----------
        8-bit grayscale PNG + JSON: value = (pixel - offset) * scale; pixel == nodata → null.
        Decoded without colour management so the bytes are the data. */
+    /* bytes of an 8-bit grayscale PNG: {width, height, at(col, row)} */
+    function decodePng(url) {
+        return fetch(url).then(function (r) { return r.blob(); })
+            .then(function (b) { return createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" }); })
+            .then(function (bmp) {
+                var c = document.createElement("canvas");
+                c.width = bmp.width; c.height = bmp.height;
+                var g = c.getContext("2d", { willReadFrequently: true });
+                g.drawImage(bmp, 0, 0);
+                var px = g.getImageData(0, 0, bmp.width, bmp.height).data;
+                return { width: bmp.width, height: bmp.height, at: function (col, row) { return px[(row * bmp.width + col) * 4]; } };
+            });
+    }
+
     function loadGrid(jsonUrl) {
         return fetch(jsonUrl).then(function (r) { return r.json(); }).then(function (meta) {
             var url = new URL(meta.file, new URL(jsonUrl, document.baseURI)).href;
@@ -202,6 +216,7 @@
     window.WebMap = {
         define: function (id, spec) { specs[id] = spec; },
         loadGrid: loadGrid,
+        decodePng: decodePng,
         mercX: mercX,
         mercY: mercY,
         fmt: function (v, d) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 2 : d); },

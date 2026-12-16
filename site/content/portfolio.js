@@ -127,6 +127,19 @@ window.PORTFOLIO = {
       "width": 736, "height": 1600,
       "dek": "I analysed and presented the results of a three-treatment experiment with 21 crabs. The patterns were visible but not statistically significant, and the case study explains why.",
       "facts": [["Tools", "R · Kruskal–Wallis · Fisher · Spearman"]]
+    },
+    {
+      "id": "fire-weather",
+      "status": "published",
+      "weight": "compact",
+      "title": "Extreme fire weather, 1979–2024",
+      "kicker": "Coursework · Universidad de Murcia · 2026",
+      "url": "projects/fire-weather/",
+      "image": "projects/fire-weather/img/fwi-trend-poster.webp",
+      "imageAlt": "World map of the trend in extreme fire-weather days, red where they increase and blue where they decrease",
+      "width": 1600, "height": 900,
+      "dek": "I ran Prof. Marco Turco’s notebooks on ERA5 fire weather and read the trends: in 837 of 867 cells with a significant trend, extreme fire-weather days are increasing.",
+      "facts": [["Tools", "Python · ERA5 · Mann–Kendall"]]
     }
   ],
 

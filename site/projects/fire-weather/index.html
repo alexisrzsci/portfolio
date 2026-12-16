@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Extreme fire weather, 1979–2024 — Alexis Rodríguez</title>
+    <meta name="description" content="Coursework: trends in days of extreme fire weather worldwide from ERA5, running Prof. Marco Turco’s notebooks.">
+    <link rel="canonical" href="https://alexisrzsci.github.io/portfolio/projects/fire-weather/">
+    <meta name="theme-color" content="#1D3938">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Extreme fire weather, 1979–2024">
+    <meta property="og:description" content="Trends in days of extreme fire weather worldwide, from ERA5.">
+    <meta property="og:url" content="https://alexisrzsci.github.io/portfolio/projects/fire-weather/">
+    <meta property="og:image" content="https://alexisrzsci.github.io/portfolio/projects/fire-weather/img/fwi-trend-poster.webp">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D3938'/%3E%3Cpath d='M5 22c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23F7F4ED' stroke-width='2'/%3E%3Cpath d='M5 14c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23718479' stroke-width='2'/%3E%3Ccircle cx='22' cy='9' r='2.6' fill='%23A14F35'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../shared/css/tokens.css?v=10">
+    <link rel="stylesheet" href="../../shared/css/site.css?v=10">
+</head>
+
+<body data-root="../../" data-page="case">
+
+    <div data-render="header"></div>
+
+    <main id="main">
+        <header class="container case-head" data-edit>
+            <a class="back mono" href="../../#work">← All work</a>
+            <span class="kicker">Coursework · Climate Change, Adaptation and Mitigation · Universidad de Murcia · 2026</span>
+            <h1>Is fire weather getting more extreme?</h1>
+            <p class="lead">
+                In a class practical I ran notebooks written by Prof. Marco Turco on ERA5 reanalysis: how many days
+                each fire season the Fire Weather Index goes above its local 95th percentile, and whether that number
+                has changed since 1979. The code is his; running it, checking the output and reading the results was my part.
+            </p>
+        </header>
+
+        <div class="container">
+            <div class="grid case-layout">
+
+                <aside class="case-aside" data-edit>
+                    <dl class="fact-list">
+                        <div><dt>Type</dt><dd>Class practical (2.2), run in Google Colab</dd></div>
+                        <div><dt>Code</dt><dd>Notebooks by Prof. Marco Turco, course instructor</dd></div>
+                        <div><dt>Data</dt><dd>ERA5 Fire Weather Index, days above the 95th percentile per season (March–February), 1979–2024</dd></div>
+                        <div><dt>Methods</dt><dd>Sen’s slope · Mann–Kendall test · false discovery rate (Benjamini–Hochberg)</dd></div>
+                        <div><dt>Tools</dt><dd>Python (NumPy, pandas, SciPy, Matplotlib) · Google Colab</dd></div>
+                    </dl>
+                    <nav class="contents" data-render="contents" aria-label="On this page"></nav>
+                </aside>
+
+                <article class="case-article" data-edit>
+                    <section id="question" class="prose">
+                        <h2>The question</h2>
+                        <p>
+                            The Fire Weather Index combines temperature, humidity, wind and rain into one number for how
+                            easily a fire would start and spread. Counting the days above each place’s own 95th percentile
+                            makes regions comparable: by construction there are about 18 such days in an average season,
+                            so the question is where that count is rising or falling.
+                        </p>
+                    </section>
+
+                    <section id="map">
+                        <h2>Where it is changing</h2>
+                        <figure class="webmap" data-webmap="fwi" aria-labelledby="fwi-title">
+                            <div class="webmap__stage">
+                                <img class="webmap__poster" src="img/fwi-trend-poster.webp" width="1600" height="900" loading="lazy" decoding="async"
+                                     alt="World map of the trend in extreme fire-weather days, 1979–2024: red where they increase, mostly in the Americas, the Mediterranean, Africa and Siberia; blue where they decrease">
+                            </div>
+                            <div class="webmap__panel">
+                                <div class="webmap__controls">
+                                    <fieldset>
+                                        <legend>Show</legend>
+                                        <span class="webmap__seg">
+                                            <label><input type="radio" name="fwi-mode" value="trend" checked><span>Trend 1979–2024</span></label>
+                                            <label><input type="radio" name="fwi-mode" value="days"><span>One season</span></label>
+                                        </span>
+                                    </fieldset>
+                                    <div class="webmap__range">
+                                        <label for="fwi-season" class="webmap__label">Season</label>
+                                        <input type="range" id="fwi-season" min="1979" max="2024" step="1" value="2024" disabled>
+                                        <output for="fwi-season">2024–25</output>
+                                    </div>
+                                </div>
+                                <div class="webmap__legend">
+                                    <div data-legend="trend">
+                                        <p>Trend, days per decade (dot: significant)</p>
+                                        <ul class="webmap__keys">
+                                            <li><i style="background:#2166ac"></i>below −4</li>
+                                            <li><i style="background:#67a9cf"></i>−4 to −2</li>
+                                            <li><i style="background:#d1e5f0"></i>−2 to −0.5</li>
+                                            <li><i style="background:#f7f7f7"></i>about 0</li>
+                                            <li><i style="background:#fddbc7"></i>0.5 to 2</li>
+                                            <li><i style="background:#ef8a62"></i>2 to 4</li>
+                                            <li><i style="background:#b2182b"></i>above 4</li>
+                                        </ul>
+                                    </div>
+                                    <div data-legend="days" hidden>
+                                        <p>Days above the local 95th percentile in the season</p>
+                                        <ul class="webmap__keys">
+                                            <li><i style="background:#ffffcc"></i>0–4</li>
+                                            <li><i style="background:#ffeda0"></i>5–9</li>
+                                            <li><i style="background:#fed976"></i>10–17</li>
+                                            <li><i style="background:#feb24c"></i>18–29</li>
+                                            <li><i style="background:#fd8d3c"></i>30–49</li>
+                                            <li><i style="background:#f03b20"></i>50–79</li>
+                                            <li><i style="background:#bd0026"></i>80 or more</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="webmap__readout" aria-live="polite">Point at the map, tap it, or focus it and use the arrow keys to read the values of a cell.</p>
+                            </div>
+                            <figcaption>
+                                <strong id="fwi-title">Days of extreme fire weather per season: trend and single seasons</strong>
+                                Trend is Sen’s slope per 2.5° cell, for cells with at least 35 valid seasons. A dot marks
+                                a trend that stays significant (q &lt; 0.05) after correcting for testing thousands of cells at once.
+                                <dl>
+                                    <dt>Data</dt><dd>ERA5 Fire Weather Index (ECMWF, Copernicus Climate Change Service), file provided for the practical</dd>
+                                    <dt>Grid</dt><dd>2.5° × 2.5°, WGS 84 (EPSG:4326); shown in Web Mercator from 60° S to 85° N</dd>
+                                    <dt>Basemap</dt><dd>OpenFreeMap, © OpenStreetMap contributors</dd>
+                                </dl>
+                            </figcaption>
+                        </figure>
+                    </section>
+
+                    <section id="results">
+                        <h2>Results</h2>
+                        <dl class="result-list">
+                            <div><dt>Global mean</dt><dd>18.24 days per season on average, as expected from a 95th-percentile threshold, rising by 2.45 days per decade (Mann–Kendall p = 1.4 × 10⁻¹³).</dd></div>
+                            <div><dt>Cells</dt><dd>Of 2,670 cells with enough data, 867 have a significant trend after the correction, and 837 of those are increases.</dd></div>
+                        </dl>
+                        <p class="note">
+                            These figures were recomputed for this page with the notebook’s method
+                            (<a href="https://github.com/alexisrzsci/portfolio/tree/main/analysis/fire-weather">script</a>);
+                            the global mean is weighted by cell area.
+                        </p>
+                    </section>
+
+                    <section id="role" class="prose">
+                        <h2>What I did</h2>
+                        <ul>
+                            <li>Ran the notebooks in class on the data provided and checked that each step gave sensible output.</li>
+                            <li>Read the maps and the global series: where extreme fire weather is becoming more frequent, and how strong the evidence is.</li>
+                        </ul>
+                        <p class="note">The notebooks, the method and the data selection are Prof. Marco Turco’s.</p>
+                    </section>
+
+                    <section id="limits" class="prose">
+                        <h2>Limitations</h2>
+                        <ul>
+                            <li>Fire weather is not fire: a rising count means conditions favour fire more often, not that more land burns. That also depends on fuel, ignitions and fire suppression.</li>
+                            <li>At 2.5° a cell is about 275 km across at the equator, so local contrasts disappear.</li>
+                            <li>The Mann–Kendall test assumes independent years; dry spells lasting several years would make some trends look more certain than they are.</li>
+                            <li>A trend is not attribution: this analysis does not separate climate change from natural variability.</li>
+                        </ul>
+                    </section>
+                </article>
+            </div>
+
+            <div data-render="pager" data-current="fire-weather"></div>
+        </div>
+    </main>
+
+    <div data-render="footer"></div>
+
+    <script src="../../content/portfolio.js?v=10"></script>
+    <script src="../../shared/js/site.js?v=10"></script>
+    <script src="../../shared/js/webmap.js?v=10"></script>
+    <script src="map.js?v=10"></script>
+    <script src="../../shared/js/editor.js?v=10"></script>
+</body>
+</html>
