@@ -165,10 +165,10 @@ window.PORTFOLIO = {
       "analysis": "Flood exposure: overlay and selection by location",
       "area": "Alcantarilla, Región de Murcia",
       "gallery": [
-        { "src": "projects/alcantarilla/img/preferential-flow.webp", "caption": "Plate 2 · Preferential-flow zone and the urban land inside it", "width": 2400, "height": 1349 },
-        { "src": "projects/alcantarilla/img/return-periods.webp", "caption": "Plate 3 · Flood zones by return period", "width": 2400, "height": 1349 },
-        { "src": "projects/alcantarilla/img/buildings-channel.webp", "caption": "Plate 1 · Buildings along the public channel", "width": 2400, "height": 1349 },
-        { "src": "projects/alcantarilla/img/land-use-t100.webp", "caption": "Plate 4 · Land use in the 100-year flood zone", "width": 2400, "height": 1349 }
+        { "src": "projects/alcantarilla/img/preferential-flow.webp", "caption": "Preferential-flow zone and the urban land inside it", "width": 2400, "height": 1349 },
+        { "src": "projects/alcantarilla/img/return-periods.webp", "caption": "Flood zones by return period", "width": 2400, "height": 1349 },
+        { "src": "projects/alcantarilla/img/buildings-channel.webp", "caption": "Buildings along the public channel", "width": 2400, "height": 1349 },
+        { "src": "projects/alcantarilla/img/land-use-t100.webp", "caption": "Land use in the 100-year flood zone", "width": 2400, "height": 1349 }
       ]
     },
     {

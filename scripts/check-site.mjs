@@ -178,7 +178,18 @@ for (const f of files) {
     const html = readFileSync(index, "utf8");
     const used = new Set([index]);
     for (const m of html.matchAll(/<(?:link|script)\b[^>]*(?:href|src)="([^"]+)"/gi)) { const t = target(index, m[1]); if (t && existsSync(t)) used.add(t); }
-    const imgs = [data.site && data.site.portrait, ...data.projects.filter((p) => p.status !== "draft").map((p) => p.image)];
+    /* what site.js puts on the home page: a .thumb.webp next to an image replaces it; maps in the list use .mini.webp */
+    const light = (p, kind) => {
+        const alt = p && p.replace(/(\.thumb)?\.(webp|png|jpe?g)$/i, kind);
+        const t = alt && target(index, alt);
+        return t && existsSync(t) ? alt : p;
+    };
+    const featured = (data.maps || []).find((m) => m.featured) || (data.maps || [])[0];
+    const imgs = [data.site && data.site.portrait,
+        ...data.projects.filter((p) => p.status !== "draft").map((p) => light(p.image, ".thumb.webp")),
+        featured && light(featured.image, ".thumb.webp"),
+        ...(data.maps || []).filter((m) => m !== featured).map((m) => light(m.image, ".mini.webp"))];
+    for (const p of imgs) if (p && p.endsWith(".mini.webp") && !existsSync(target(index, p))) errors.push(`home: missing ${p} (run scripts/make_thumbs.py)`);
     for (const m of html.matchAll(/<img\b[^>]*src="([^"]+)"/gi)) imgs.push(m[1]);
     for (const p of imgs) { const t = target(index, p); if (t && existsSync(t)) used.add(t); }
     const total = [...used].reduce((s, f) => s + statSync(f).size, 0);

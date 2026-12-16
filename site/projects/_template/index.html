@@ -1,9 +1,9 @@
 <!doctype html>
 <!--
-    NEW CASE STUDY — how to use this template
-    1. Copy this file to the site root, e.g. space-apps.html.
-    2. Put images in assets/img/projects/<project-id>/ (WebP or JPG, 1600–2400 px wide).
-    3. Add or publish the project in data/portfolio.js (status: "published", url: "space-apps.html").
+    NEW CASE STUDY · how to use this template
+    1. Copy this folder to site/projects/<project-id>/ (index.html, img/, data/, map.js if it has a map).
+    2. Put images in img/ (WebP or JPG, 1600–2400 px wide).
+    3. Add the project in content/portfolio.js (status: "published", url: "projects/<project-id>/").
        The home-page entry and the previous/next links appear automatically.
     4. Set data-current on the pager below to the project id.
     5. Write each section as: question → what I did → method → result → limitations.
@@ -13,7 +13,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Project title — Alexis Rodríguez</title>
+    <title>Project title · Alexis Rodríguez</title>
     <meta name="description" content="One sentence: what the project was and what Alexis did.">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#1D3938">
@@ -23,8 +23,6 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="../../shared/css/tokens.css?v=10">
     <link rel="stylesheet" href="../../shared/css/site.css?v=10">
-    <!-- Only if the page shows an interactive map (GeoJSON): -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 
 <body data-root="../../" data-page="case">
@@ -41,7 +39,7 @@
 
         <figure class="container case-hero">
             <img src="../../maps/img/climathon-rio-segura.webp" width="804" height="674" alt="Describe the image" decoding="async">
-            <figcaption class="caption"><span class="mono">Fig. 1</span>Caption.</figcaption>
+            <figcaption class="caption">Caption.</figcaption>
         </figure>
 
         <div class="container">
@@ -74,10 +72,10 @@
                         <p>Data, operations and why. Say whether something was built, modelled, or only proposed.</p>
                         <figure class="figure">
                             <div class="map-mat"><img src="../../maps/img/gis1-land-suitability.png" width="425" height="515" alt="Describe the map" loading="lazy" data-zoom></div>
-                            <figcaption class="caption"><span class="mono">Fig. 2</span>Map caption with data sources and CRS.</figcaption>
+                            <figcaption class="caption">Map caption with data sources and CRS.</figcaption>
                         </figure>
-                        <!-- Interactive layer (served online only):
-                        <div class="webmap" data-geojson="data/geo/example.geojson" style="height:420px"></div> -->
+                        <!-- Interactive map: copy a <figure class="webmap" data-webmap="…"> block from
+                             projects/earth-observation/ and define it in map.js with WebMap.define(). -->
                     </section>
 
                     <section id="results">
@@ -100,8 +98,9 @@
 
     <div data-render="footer"></div>
 
-    <!-- Only if the page shows an interactive map: -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <!-- Only if the page shows an interactive map:
+    <script src="../../shared/js/webmap.js?v=10"></script>
+    <script src="map.js?v=10"></script> -->
     <script src="../../content/portfolio.js?v=10"></script>
     <script src="../../shared/js/site.js?v=10"></script>
     <script src="../../shared/js/editor.js?v=10"></script>

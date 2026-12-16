@@ -72,13 +72,13 @@ p { text-wrap: pretty; }
 strong { font-weight: 600; color: var(--primary); }
 
 /* technical labels: dates, tools, metadata */
-.mono, .kicker, .meta, time {
+.mono, .meta, time {
     font-family: var(--font-mono);
     font-size: var(--fs-mono);
     letter-spacing: var(--track-mono);
     font-weight: 400;
 }
-.kicker { color: var(--accent); text-transform: uppercase; font-weight: 500; }
+.kicker { font-family: var(--font-body); font-size: var(--fs-small); color: var(--muted); font-weight: 500; }
 .meta { color: var(--muted); }
 
 .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--text); max-width: var(--measure); }
@@ -128,9 +128,8 @@ strong { font-weight: 600; color: var(--primary); }
 /* The placeholder div is what sticks: a sticky element only sticks inside its parent. */
 [data-render="header"] { position: sticky; top: 0; z-index: 900; }
 .site-header {
-    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    background: var(--bg);
     border-bottom: var(--rule);
-    backdrop-filter: saturate(1.2) blur(6px);
 }
 .site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); height: var(--header-h); }
 
@@ -237,7 +236,7 @@ a { color: inherit; }
 .facts dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .facts dl > div { padding: var(--s-4) var(--s-5) var(--s-4) 0; }
 .facts dl > div + div { padding-left: var(--s-5); border-left: var(--rule); }
-.facts dt { font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: var(--track-mono); color: var(--accent); text-transform: uppercase; margin-bottom: var(--s-2); }
+.facts dt { font-size: var(--fs-small); font-weight: 600; color: var(--muted); margin-bottom: var(--s-2); }
 .facts dd { font-size: var(--fs-small); line-height: 1.5; }
 .facts dd strong { display: block; font-weight: 600; color: var(--primary); font-size: var(--fs-base); }
 
@@ -315,9 +314,9 @@ figcaption.caption .mono { color: var(--text); margin-right: var(--s-2); }
 .timeline .org { font-size: var(--fs-small); color: var(--text); }
 .timeline .detail { font-size: var(--fs-small); color: var(--muted); margin-top: var(--s-1); }
 .timeline .detail a { color: var(--primary); }
-.timeline .group { display: block; margin-bottom: var(--s-1); color: var(--muted); text-transform: uppercase; }
+.timeline .group { display: block; margin-bottom: var(--s-1); color: var(--muted); }
 
-.side-block h3 { font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--accent); font-weight: 500; padding-bottom: var(--s-2); border-bottom: var(--rule-strong); margin-bottom: var(--s-2); }
+.side-block h3 { font-family: var(--font-body); font-size: var(--fs-small); color: var(--text); font-weight: 600; padding-bottom: var(--s-2); border-bottom: var(--rule-strong); margin-bottom: var(--s-2); }
 .side-block li { padding: var(--s-2) 0; border-bottom: var(--rule); font-size: var(--fs-small); line-height: 1.5; }
 .side-block li strong { display: block; font-weight: 600; }
 .side-block li .meta { display: block; }
@@ -341,14 +340,14 @@ figcaption.caption .mono { color: var(--text); margin-right: var(--s-2); }
 
 .fact-list div { padding: var(--s-3) 0; border-top: var(--rule); }
 .fact-list div:last-child { border-bottom: var(--rule); }
-.fact-list dt { font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: var(--track-mono); color: var(--muted); }
+.fact-list dt { font-size: var(--fs-small); font-weight: 600; color: var(--muted); }
 .fact-list dd { font-size: var(--fs-small); line-height: 1.5; margin-top: 2px; }
 
 .contents { margin-top: var(--s-6); }
 .contents .kicker { display: block; margin-bottom: var(--s-2); }
 .contents a { display: block; padding: 0.3rem 0 0.3rem var(--s-3); border-left: 1px solid var(--border); font-size: var(--fs-small); color: var(--muted); text-decoration: none; }
 .contents a:hover { color: var(--primary); }
-.contents a.is-active { color: var(--primary); border-left: 2px solid var(--accent); padding-left: calc(var(--s-3) - 1px); font-weight: 600; }
+.contents a.is-active { color: var(--primary); border-left: 2px solid var(--primary); padding-left: calc(var(--s-3) - 1px); font-weight: 600; }
 
 .case-article > section + section { margin-top: var(--s-8); }
 .case-article h2 { font-size: var(--fs-h2); margin-bottom: var(--s-4); }

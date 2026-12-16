@@ -50,6 +50,12 @@
     var PAGE = document.body.getAttribute("data-page") || "case";
     /* every page declares how far it is from the site root; data paths are root-relative */
     var ROOT = document.body.getAttribute("data-root") || "";
+    /* light versions made by scripts/make_thumbs.py; the full image stays for case pages and the lightbox */
+    var THUMBS = ["projects/alcantarilla/img/return-periods.webp", "projects/alcantarilla/img/preferential-flow.webp",
+        "projects/earth-observation/img/culebra-severity.webp", "projects/beetles/img/specimen-trays.webp",
+        "projects/hackabloom/img/route-1-map.webp", "projects/ecuador/img/andes-landscape.png"];
+    function thumb(p) { return THUMBS.indexOf(p) >= 0 ? p.replace(/\.(webp|png|jpe?g)$/, ".thumb.webp") : p; }
+    function mini(p) { return p ? p.replace(/(\.thumb)?\.(webp|png|jpe?g)$/, ".mini.webp") : p; }
     function u(p) { return !p || /^(https?:|mailto:|data:|#|\/)/.test(p) ? p : ROOT + p; }
     var HOME = PAGE === "home" ? "" : (ROOT || "./");
 
@@ -148,7 +154,7 @@
         return (
             '<article class="case case--' + esc(p.weight || "standard") + '" data-kind="projects" data-id="' + esc(p.id) + '">' +
             '<a class="case__media" href="' + esc(u(p.url)) + '" tabindex="-1" aria-hidden="true">' +
-            '<img src="' + esc(u(p.image)) + '" alt=""' + attrSize(p) + lazy + ' decoding="async"></a>' +
+            '<img src="' + esc(u(thumb(p.image))) + '" alt=""' + attrSize(p) + lazy + ' decoding="async"></a>' +
             '<div class="case__body">' +
             '<span class="kicker case__kicker">' + esc(p.kicker) + "</span>" +
             "<" + h + '><a href="' + esc(u(p.url)) + '">' + esc(p.title) + "</a></" + h + ">" +
@@ -184,7 +190,7 @@
                 : '<a class="more" href="' + ROOT + 'maps/#' + esc(m.id) + '">Open in the map atlas <span aria-hidden="true">→</span></a>';
             slot.innerHTML =
                 '<div class="grid plate-feature" data-kind="maps" data-id="' + esc(m.id) + '">' +
-                '<figure><div class="map-mat"><img src="' + esc(u(m.image)) + '" alt="' + esc(m.alt) + '"' + attrSize(m) + ' loading="lazy" decoding="async" data-zoom></div>' +
+                '<figure><div class="map-mat"><img src="' + esc(u(thumb(m.image))) + '" data-full="' + esc(u(m.image)) + '" alt="' + esc(m.alt) + '"' + attrSize(m) + ' loading="lazy" decoding="async" data-zoom></div>' +
                 '<figcaption class="caption">' + esc(m.summary) + "</figcaption></figure>" +
                 '<div class="plate-feature__text"><span class="kicker">' + esc(m.context) + "</span>" +
                 '<h3 style="margin-top:var(--s-3)">' + esc(m.title) + "</h3>" +
@@ -205,7 +211,7 @@
                 '<a class="more" href="' + ROOT + 'maps/">Map atlas <span aria-hidden="true">→</span></a></div><ol>' +
                 rest.map(function (m) {
                     return '<li data-kind="maps" data-id="' + esc(m.id) + '"><a href="' + ROOT + 'maps/#' + esc(m.id) + '">' +
-                        '<img src="' + esc(u(m.image)) + '" alt="" loading="lazy" decoding="async" width="88" height="68">' +
+                        '<img src="' + esc(u(mini(m.image))) + '" alt="" loading="lazy" decoding="async" width="88" height="68">' +
                         "<div><h3>" + esc(m.title) + "</h3><p>" + esc(m.summary) + "</p></div>" +
                         '<span class="meta">' + esc(m.context.split(" · ")[0]) + "</span></a></li>";
                 }).join("") + "</ol></div>";
@@ -251,7 +257,6 @@
 
     function plateFigure(m) {
         if (m.embed) return '<div class="embed"><iframe src="' + esc(u(m.embed)) + '" title="' + esc(m.title) + '" loading="lazy" allowfullscreen></iframe></div>';
-        if (m.geojson) return '<div class="webmap" data-geojson="' + esc(m.geojson) + '" role="region" aria-label="Interactive map: ' + esc(m.title) + '"></div>';
         if (m.gallery && m.gallery.length > 1) {
             return '<div class="gallery" aria-roledescription="gallery" aria-label="' + esc(m.title) + '">' +
                 m.gallery.map(function (g, i) {
@@ -362,7 +367,7 @@
 
         function open(t) {
             opener = t;
-            img.src = t.currentSrc || t.src; img.alt = t.alt;
+            img.src = t.getAttribute("data-full") || t.currentSrc || t.src; img.alt = t.alt;
             var fig = t.closest("figure"), fc = fig && $("figcaption", fig);
             cap.textContent = fc ? fc.textContent.replace(/\s+/g, " ").trim() : t.alt;
             box.hidden = false; closeBtn.focus();
@@ -402,30 +407,6 @@
         });
     }
 
-    /* Leaflet maps from GeoJSON (used when a map has "geojson"; Leaflet must be loaded on that page) */
-    function initWebmaps() {
-        if (!window.L) return;
-        $all(".webmap[data-geojson]").forEach(function (el) {
-            if (el.__map) return;
-            var map = el.__map = L.map(el, { scrollWheelZoom: false }).setView([38, -1.4], 9);
-            L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-                { attribution: "Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors", maxZoom: 16 }).addTo(map);
-            map.on("click", function () { map.scrollWheelZoom.enable(); });
-            fetch(el.getAttribute("data-geojson")).then(function (r) { return r.json(); }).then(function (gj) {
-                var layer = L.geoJSON(gj, {
-                    style: { color: "#1D3938", weight: 2, fillColor: "#718479", fillOpacity: .35 },
-                    pointToLayer: function (f, ll) { return L.circleMarker(ll, { radius: 6, color: "#F7F4ED", weight: 2, fillColor: "#A14F35", fillOpacity: 1 }); },
-                    onEachFeature: function (f, l) {
-                        var p = f.properties || {}, k = Object.keys(p).slice(0, 6);
-                        if (k.length) l.bindPopup(k.map(function (x) { return "<b>" + esc(x) + ":</b> " + esc(p[x]); }).join("<br>"));
-                    }
-                }).addTo(map);
-                map.fitBounds(layer.getBounds().pad(0.1));
-            }).catch(function () {
-                el.insertAdjacentHTML("afterend", '<p class="note">This layer loads when the site is served online (browsers block local files).</p>');
-            });
-        });
-    }
 
     /* ---------- render ---------- */
 
@@ -434,7 +415,6 @@
         renderTimeline(); renderSide(); renderAtlas(); renderPager();
         initGalleries();
         if (wireZoom) wireZoom(document);
-        initWebmaps();
     }
 
     var wireZoom = null;

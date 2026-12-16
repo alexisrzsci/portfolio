@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://alexisrzsci.github.io/portfolio/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://alexisrzsci.github.io/portfolio/space-apps.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://alexisrzsci.github.io/portfolio/alcantarilla.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://alexisrzsci.github.io/portfolio/earth-observation.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://alexisrzsci.github.io/portfolio/collaborative-research.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://alexisrzsci.github.io/portfolio/hackabloom.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://alexisrzsci.github.io/portfolio/ecuador.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://alexisrzsci.github.io/portfolio/hermit-crab.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://alexisrzsci.github.io/portfolio/maps.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://alexisrzsci.github.io/portfolio/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://alexisrzsci.github.io/portfolio/maps/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://alexisrzsci.github.io/portfolio/projects/space-apps/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://alexisrzsci.github.io/portfolio/projects/alcantarilla/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://alexisrzsci.github.io/portfolio/projects/earth-observation/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://alexisrzsci.github.io/portfolio/projects/fire-weather/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://alexisrzsci.github.io/portfolio/projects/beetles/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://alexisrzsci.github.io/portfolio/projects/hackabloom/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://alexisrzsci.github.io/portfolio/projects/ecuador/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://alexisrzsci.github.io/portfolio/projects/hermit-crab/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

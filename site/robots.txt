@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /project-template.html
 Sitemap: https://alexisrzsci.github.io/portfolio/sitemap.xml
