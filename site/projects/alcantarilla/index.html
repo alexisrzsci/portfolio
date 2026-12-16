@@ -5,29 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Flood exposure in Alcantarilla — Alexis Rodríguez</title>
     <meta name="description" content="QGIS analysis of the population, buildings and land use exposed to river flooding in Alcantarilla (Murcia), using official SNCZI flood maps, with planning recommendations.">
-    <link rel="canonical" href="https://alexisrzsci.github.io/portfolio/alcantarilla.html">
+    <link rel="canonical" href="https://alexisrzsci.github.io/portfolio/projects/alcantarilla/">
     <meta name="theme-color" content="#1D3938">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Flood exposure in Alcantarilla, Murcia">
     <meta property="og:description" content="Population, buildings and land use in the flood zones of a town in the Segura valley. QGIS, SNCZI, Catastro, Corine.">
-    <meta property="og:url" content="https://alexisrzsci.github.io/portfolio/alcantarilla.html">
-    <meta property="og:image" content="https://alexisrzsci.github.io/portfolio/assets/img/projects/alcantarilla/return-periods.webp">
+    <meta property="og:url" content="https://alexisrzsci.github.io/portfolio/projects/alcantarilla/">
+    <meta property="og:image" content="https://alexisrzsci.github.io/portfolio/projects/alcantarilla/img/return-periods.webp">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D3938'/%3E%3Cpath d='M5 22c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23F7F4ED' stroke-width='2'/%3E%3Cpath d='M5 14c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23718479' stroke-width='2'/%3E%3Ccircle cx='22' cy='9' r='2.6' fill='%23A14F35'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="css/tokens.css?v=10">
-    <link rel="stylesheet" href="css/site.css?v=10">
+    <link rel="stylesheet" href="../../shared/css/tokens.css?v=10">
+    <link rel="stylesheet" href="../../shared/css/site.css?v=10">
 </head>
 
-<body data-page="case">
+<body data-root="../../" data-page="case">
 
     <div data-render="header"></div>
 
     <main id="main">
         <header class="container case-head" data-edit>
-            <a class="back mono" href="index.html#work">← All work</a>
+            <a class="back mono" href="../../#work">← All work</a>
             <span class="kicker">Technical report · Climate Change, Adaptation and Mitigation · Universidad de Murcia · 2026</span>
             <h1>Flood exposure in Alcantarilla</h1>
             <p class="lead">
@@ -38,7 +38,7 @@
         </header>
 
         <figure class="container case-hero">
-            <img src="assets/img/projects/alcantarilla/return-periods.webp" width="2400" height="1349"
+            <img src="img/return-periods.webp" width="2400" height="1349"
                  alt="Map of Alcantarilla with flood zones for the 10-, 100- and 500-year floods in three shades of blue and the urban core outlined in red, with legend, scale bar, north arrow and sources" fetchpriority="high" decoding="async" data-zoom>
             <figcaption class="caption"><span class="mono">Plate 3</span>Flood zones by return period (10, 100 and 500 years) over the urban core. SNCZI (MITECO), IGN, INE; ETRS89 / UTM 30N.</figcaption>
         </figure>
@@ -102,25 +102,25 @@
                         </dl>
 
                         <figure class="figure figure--wide">
-                            <img src="assets/img/projects/alcantarilla/buildings-channel.webp" width="2400" height="1349" loading="lazy" decoding="async" data-zoom
+                            <img src="img/buildings-channel.webp" width="2400" height="1349" loading="lazy" decoding="async" data-zoom
                                  alt="Map of buildings by use within the channel, 5 m easement and 100 m control zone of the Rambla de las Zorreras and the Segura, with two buildings in the easement circled in red">
                             <figcaption class="caption"><span class="mono">Plate 1</span>Buildings by use along the public channel, with close-ups of the Rambla de las Zorreras and the Segura. Red circles: the two buildings inside the 5 m easement. Catastro, SNCZI.</figcaption>
                         </figure>
 
                         <figure class="figure figure--wide">
-                            <img src="assets/img/projects/alcantarilla/preferential-flow.webp" width="2400" height="1349" loading="lazy" decoding="async" data-zoom
+                            <img src="img/preferential-flow.webp" width="2400" height="1349" loading="lazy" decoding="async" data-zoom
                                  alt="Map of the preferential-flow zone in blue with urban land inside it in red and industrial streets in grey, with close-ups of the river confluence and the south of the town">
                             <figcaption class="caption"><span class="mono">Plate 2</span>Preferential-flow zone (depth over 1 m or speed over 1 m/s in the 100-year flood) and the urban land inside it. SNCZI, IGN, INE, Catastro.</figcaption>
                         </figure>
 
                         <figure class="figure figure--wide">
-                            <img src="assets/img/projects/alcantarilla/land-use-t100.webp" width="2400" height="1349" loading="lazy" decoding="async" data-zoom
+                            <img src="img/land-use-t100.webp" width="2400" height="1349" loading="lazy" decoding="async" data-zoom
                                  alt="Map of Corine land-use classes within the 100-year flood zone of Alcantarilla on a UTM grid: crop mosaics and orchards near the river, industrial areas in the south">
                             <figcaption class="caption"><span class="mono">Plate 4</span>Land use in the 100-year flood zone, Corine Land Cover 2018, with a UTM grid. IGN, SNCZI.</figcaption>
                         </figure>
 
                         <figure class="figure figure--chart" style="max-width:44rem">
-                            <img src="assets/img/projects/alcantarilla/risk-paradox.webp" width="1600" height="895" loading="lazy" decoding="async" data-zoom
+                            <img src="img/risk-paradox.webp" width="1600" height="895" loading="lazy" decoding="async" data-zoom
                                  alt="Chart: probability of experiencing each flood in 30 years against residents affected; 96% and 33 residents for the 10-year flood, 26% and 1,302 for the 100-year, 6% and 9,765 for the 500-year">
                             <figcaption class="caption"><span class="mono">Fig. 1</span>The risk paradox: the floods people are likely to live through affect few residents; the rare ones affect thousands. Labels in Spanish.</figcaption>
                         </figure>
@@ -178,8 +178,8 @@
 
     <div data-render="footer"></div>
 
-    <script src="data/portfolio.js?v=10"></script>
-    <script src="js/site.js?v=10"></script>
-    <script src="js/editor.js?v=10"></script>
+    <script src="../../content/portfolio.js?v=10"></script>
+    <script src="../../shared/js/site.js?v=10"></script>
+    <script src="../../shared/js/editor.js?v=10"></script>
 </body>
 </html>

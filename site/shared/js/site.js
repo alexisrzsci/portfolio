@@ -48,7 +48,10 @@
     function attrSize(o) { return o && o.width ? ' width="' + o.width + '" height="' + o.height + '"' : ""; }
 
     var PAGE = document.body.getAttribute("data-page") || "case";
-    var HOME = PAGE === "home" ? "" : "index.html";
+    /* every page declares how far it is from the site root; data paths are root-relative */
+    var ROOT = document.body.getAttribute("data-root") || "";
+    function u(p) { return !p || /^(https?:|mailto:|data:|#|\/)/.test(p) ? p : ROOT + p; }
+    var HOME = PAGE === "home" ? "" : (ROOT || "./");
 
     /* the editor needs the untouched placeholders to save clean pages */
     var ORIGINALS = $all("[data-render]").map(function (el) { return el.innerHTML; });
@@ -60,7 +63,7 @@
     function navLinks() {
         return [
             { label: "Work", href: HOME + "#work", current: PAGE === "case" },
-            { label: "Maps", href: "maps.html", current: PAGE === "maps" },
+            { label: "Maps", href: ROOT + "maps/", current: PAGE === "maps" },
             { label: "Experience", href: HOME + "#experience", current: false },
             { label: "Contact", href: "#contact", current: false }
         ];
@@ -69,7 +72,7 @@
     function renderHeader() {
         slots("header").forEach(function (slot) {
             var links = navLinks();
-            var cv = D.site.cv ? '<a href="' + esc(D.site.cv) + '">CV <span class="visually-hidden">(PDF)</span></a>' : "";
+            var cv = D.site.cv ? '<a href="' + esc(u(D.site.cv)) + '">CV <span class="visually-hidden">(PDF)</span></a>' : "";
             slot.innerHTML =
                 '<a class="skip-link" href="#main">Skip to content</a>' +
                 '<header class="site-header"><div class="container site-header__bar">' +
@@ -84,7 +87,7 @@
                 "</div></header>" +
                 '<div class="menu-panel" id="menu-panel" hidden>' +
                 links.map(function (l) { return '<a href="' + l.href + '">' + l.label + "</a>"; }).join("") +
-                (D.site.cv ? '<a href="' + esc(D.site.cv) + '">CV (PDF)</a>' : "") +
+                (D.site.cv ? '<a href="' + esc(u(D.site.cv)) + '">CV (PDF)</a>' : "") +
                 "</div>";
 
             var btn = $(".menu-toggle", slot), panel = $(".menu-panel", slot);
@@ -119,7 +122,7 @@
                 '<div><span class="kicker">Contact</span><h2>Open to research contracts, internships and GIS collaborations.</h2></div>' +
                 '<div class="footer-links">' + rows.map(function (r) {
                     var ext = /^https?:/.test(r[1]) ? ' target="_blank" rel="noopener noreferrer"' : "";
-                    return '<a href="' + esc(r[1]) + '"' + ext + "><span>" + r[0] + "</span><strong>" + esc(r[2]) + "</strong></a>";
+                    return '<a href="' + esc(u(r[1])) + '"' + ext + "><span>" + r[0] + "</span><strong>" + esc(r[2]) + "</strong></a>";
                 }).join("") + "</div></div>" +
                 '<div class="footer-base"><span>' + esc(s.name) + " · " + esc(s.location) + "</span>" +
                 "<span>Updated " + esc(s.updated) + "</span></div>" +
@@ -144,16 +147,16 @@
         var lazy = p.weight === "lead" ? "" : ' loading="lazy"';
         return (
             '<article class="case case--' + esc(p.weight || "standard") + '" data-kind="projects" data-id="' + esc(p.id) + '">' +
-            '<a class="case__media" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' +
-            '<img src="' + esc(p.image) + '" alt=""' + attrSize(p) + lazy + ' decoding="async"></a>' +
+            '<a class="case__media" href="' + esc(u(p.url)) + '" tabindex="-1" aria-hidden="true">' +
+            '<img src="' + esc(u(p.image)) + '" alt=""' + attrSize(p) + lazy + ' decoding="async"></a>' +
             '<div class="case__body">' +
             '<span class="kicker case__kicker">' + esc(p.kicker) + "</span>" +
-            "<" + h + '><a href="' + esc(p.url) + '">' + esc(p.title) + "</a></" + h + ">" +
+            "<" + h + '><a href="' + esc(u(p.url)) + '">' + esc(p.title) + "</a></" + h + ">" +
             '<p class="case__dek">' + (p.dek || "") + "</p>" +
             (p.facts && p.facts.length ? '<dl class="case__facts">' + p.facts.map(function (f) {
                 return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>";
             }).join("") + "</dl>" : "") +
-            '<a class="more" href="' + esc(p.url) + '">Read the case study<span class="visually-hidden">: ' + esc(p.title) + '</span> <span aria-hidden="true">→</span></a>' +
+            '<a class="more" href="' + esc(u(p.url)) + '">Read the case study<span class="visually-hidden">: ' + esc(p.title) + '</span> <span aria-hidden="true">→</span></a>' +
             "</div></article>"
         );
     }
@@ -177,11 +180,11 @@
         slots("gis-feature").forEach(function (slot) {
             if (!m) { slot.innerHTML = ""; return; }
             var link = m.url
-                ? '<a class="more" href="' + esc(m.url) + '">Read the case study <span aria-hidden="true">→</span></a>'
-                : '<a class="more" href="maps.html#' + esc(m.id) + '">Open in the map atlas <span aria-hidden="true">→</span></a>';
+                ? '<a class="more" href="' + esc(u(m.url)) + '">Read the case study <span aria-hidden="true">→</span></a>'
+                : '<a class="more" href="' + ROOT + 'maps/#' + esc(m.id) + '">Open in the map atlas <span aria-hidden="true">→</span></a>';
             slot.innerHTML =
                 '<div class="grid plate-feature" data-kind="maps" data-id="' + esc(m.id) + '">' +
-                '<figure><div class="map-mat"><img src="' + esc(m.image) + '" alt="' + esc(m.alt) + '"' + attrSize(m) + ' loading="lazy" decoding="async" data-zoom></div>' +
+                '<figure><div class="map-mat"><img src="' + esc(u(m.image)) + '" alt="' + esc(m.alt) + '"' + attrSize(m) + ' loading="lazy" decoding="async" data-zoom></div>' +
                 '<figcaption class="caption">' + esc(m.summary) + "</figcaption></figure>" +
                 '<div class="plate-feature__text"><span class="kicker">' + esc(m.context) + "</span>" +
                 '<h3 style="margin-top:var(--s-3)">' + esc(m.title) + "</h3>" +
@@ -199,10 +202,10 @@
             if (!rest.length) { slot.innerHTML = ""; return; }
             slot.innerHTML =
                 '<div class="map-index"><div class="map-index__head"><span class="kicker">More maps</span>' +
-                '<a class="more" href="maps.html">Map atlas <span aria-hidden="true">→</span></a></div><ol>' +
+                '<a class="more" href="' + ROOT + 'maps/">Map atlas <span aria-hidden="true">→</span></a></div><ol>' +
                 rest.map(function (m) {
-                    return '<li data-kind="maps" data-id="' + esc(m.id) + '"><a href="maps.html#' + esc(m.id) + '">' +
-                        '<img src="' + esc(m.image) + '" alt="" loading="lazy" decoding="async" width="88" height="68">' +
+                    return '<li data-kind="maps" data-id="' + esc(m.id) + '"><a href="' + ROOT + 'maps/#' + esc(m.id) + '">' +
+                        '<img src="' + esc(u(m.image)) + '" alt="" loading="lazy" decoding="async" width="88" height="68">' +
                         "<div><h3>" + esc(m.title) + "</h3><p>" + esc(m.summary) + "</p></div>" +
                         '<span class="meta">' + esc(m.context.split(" · ")[0]) + "</span></a></li>";
                 }).join("") + "</ol></div>";
@@ -227,7 +230,7 @@
                     "<h3>" + esc(e.title) + "</h3>" +
                     '<p class="org">' + esc(e.org) + "</p>" +
                     (e.detail ? '<p class="detail">' + esc(e.detail) +
-                        (e.link ? ' <a href="' + esc(e.link.href) + '">' + esc(e.link.label) + ' <span aria-hidden="true">→</span></a>' : "") + "</p>" : "") +
+                        (e.link ? ' <a href="' + esc(u(e.link.href)) + '">' + esc(e.link.label) + ' <span aria-hidden="true">→</span></a>' : "") + "</p>" : "") +
                     "</div></li>";
             }).join("");
         });
@@ -247,19 +250,19 @@
     /* ---------- maps.html: atlas plates ---------- */
 
     function plateFigure(m) {
-        if (m.embed) return '<div class="embed"><iframe src="' + esc(m.embed) + '" title="' + esc(m.title) + '" loading="lazy" allowfullscreen></iframe></div>';
+        if (m.embed) return '<div class="embed"><iframe src="' + esc(u(m.embed)) + '" title="' + esc(m.title) + '" loading="lazy" allowfullscreen></iframe></div>';
         if (m.geojson) return '<div class="webmap" data-geojson="' + esc(m.geojson) + '" role="region" aria-label="Interactive map: ' + esc(m.title) + '"></div>';
         if (m.gallery && m.gallery.length > 1) {
             return '<div class="gallery" aria-roledescription="gallery" aria-label="' + esc(m.title) + '">' +
                 m.gallery.map(function (g, i) {
-                    return "<figure" + (i ? " hidden" : "") + '><div class="map-mat"><img src="' + esc(g.src) + '" alt="' + esc(g.caption) + '"' + attrSize(g) + ' loading="lazy" decoding="async" data-zoom></div>' +
+                    return "<figure" + (i ? " hidden" : "") + '><div class="map-mat"><img src="' + esc(u(g.src)) + '" alt="' + esc(g.caption) + '"' + attrSize(g) + ' loading="lazy" decoding="async" data-zoom></div>' +
                         '<figcaption class="caption">' + esc(g.caption) + "</figcaption></figure>";
                 }).join("") +
                 '<div class="gallery__controls"><button type="button" data-step="-1">← Previous</button>' +
                 '<span class="gallery__count" aria-live="polite">1 / ' + m.gallery.length + "</span>" +
                 '<button type="button" data-step="1">Next →</button></div></div>';
         }
-        return '<div class="map-mat"><img src="' + esc(m.image) + '" alt="' + esc(m.alt) + '"' + attrSize(m) + ' loading="lazy" decoding="async" data-zoom></div>';
+        return '<div class="map-mat"><img src="' + esc(u(m.image)) + '" alt="' + esc(m.alt) + '"' + attrSize(m) + ' loading="lazy" decoding="async" data-zoom></div>';
     }
 
     function renderAtlas() {
@@ -274,7 +277,7 @@
                     '<div class="plate__text"><p><strong>' + esc(m.summary) + "</strong></p>" +
                     (m.text || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
                     factList([["Tool", m.tool], ["Analysis", m.analysis], ["Area", m.area]]) +
-                    (m.url ? '<p style="margin-top:var(--s-5)"><a class="more" href="' + esc(m.url) + '">Read the case study <span aria-hidden="true">→</span></a></p>' : "") +
+                    (m.url ? '<p style="margin-top:var(--s-5)"><a class="more" href="' + esc(u(m.url)) + '">Read the case study <span aria-hidden="true">→</span></a></p>' : "") +
                     "</div></div></article>";
             }).join("");
         });
@@ -307,8 +310,8 @@
             if (i < 0 || list.length < 2) { slot.innerHTML = ""; return; }
             var prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
             slot.innerHTML = '<nav class="pager" aria-label="More case studies">' +
-                '<a href="' + esc(prev.url) + '"><span class="meta">← Previous</span><strong>' + esc(prev.title) + "</strong></a>" +
-                '<a href="' + esc(next.url) + '"><span class="meta">Next →</span><strong>' + esc(next.title) + "</strong></a></nav>";
+                '<a href="' + esc(u(prev.url)) + '"><span class="meta">← Previous</span><strong>' + esc(prev.title) + "</strong></a>" +
+                '<a href="' + esc(u(next.url)) + '"><span class="meta">Next →</span><strong>' + esc(next.title) + "</strong></a></nav>";
         });
     }
 
@@ -397,7 +400,7 @@
 
     function renderCv() {
         $all("[data-cv]").forEach(function (a) {
-            if (D.site.cv) { a.setAttribute("href", D.site.cv); a.hidden = false; } else a.hidden = true;
+            if (D.site.cv) { a.setAttribute("href", u(D.site.cv)); a.hidden = false; } else a.hidden = true;
         });
     }
 

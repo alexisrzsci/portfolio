@@ -1,10 +1,13 @@
 {
   "name": "alexis-rodriguez-portfolio",
   "private": true,
-  "version": "3.0.0",
-  "description": "Static portfolio (HTML, CSS, vanilla JS) for GitHub Pages. No build step.",
+  "version": "4.0.0",
+  "description": "Static portfolio of maps and case studies (HTML, CSS, vanilla JS). site/ is the source, _site/ the published build.",
+  "type": "module",
   "scripts": {
-    "check": "node scripts/check-site.mjs",
-    "serve": "python -m http.server 8765"
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node scripts/check-site.mjs",
+    "serve": "python -m http.server 8765 --directory site",
+    "preview": "node scripts/build.mjs && python -m http.server 8766 --directory _site"
   }
 }
