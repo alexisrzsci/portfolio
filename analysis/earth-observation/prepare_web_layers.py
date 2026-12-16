@@ -53,8 +53,9 @@ def bounds_lnglat(ds):
 
 
 def save_rgb(ds, name, mask=None):
+    """RGB + the warp's alpha band (black source edges are no data, not image)."""
     arr = np.dstack([ds.GetRasterBand(i + 1).ReadAsArray() for i in range(3)]).astype(np.uint8)
-    alpha = np.where((arr.sum(axis=2) == 0), 0, 255).astype(np.uint8)
+    alpha = ds.GetRasterBand(4).ReadAsArray().astype(np.uint8) if ds.RasterCount >= 4 else np.where((arr.sum(axis=2) == 0), 0, 255).astype(np.uint8)
     from PIL import Image
     # QGIS's Pillow has no WebP encoder: write PNG; finish_webp.py converts it
     Image.fromarray(np.dstack([arr, alpha]), "RGBA").save(os.path.join(OUT, name.replace(".webp", ".tmp.png")), "PNG")
@@ -114,7 +115,8 @@ report["culebra_grid"] = save_grid(d, "culebra-dnbr", 0.01, -1.27, 1.27, keep=(k
 SEV = {1: "#fee391", 2: "#fe9929", 3: "#cc4c02", 4: "#662506"}   # YlOrBr, colour-blind safe, ordered
 report["culebra_severity_coords"] = save_classes_png(k, "culebra-severity.png", SEV)
 for when in ("antes", "despues"):
-    r = warp(os.path.join(C, f"Culebra_{when}_rgb.tif"), RES_C, "bilinear", nodata=0)
+    r = gdal.Warp("", os.path.join(C, f"Culebra_{when}_rgb.tif"), dstSRS=MERC, xRes=k.GetGeoTransform()[1], yRes=-k.GetGeoTransform()[5],
+                  outputBounds=bounds_lnglat(k)[1], resampleAlg="bilinear", srcNodata=0, dstAlpha=True, format="MEM")
     save_rgb(r, f"culebra-{'before' if when == 'antes' else 'after'}.webp")
     report[f"culebra_{when}_coords"] = bounds_lnglat(r)[0]
 
@@ -145,8 +147,21 @@ for i, yr in ((1, 2006), (2, 2026)):
     w = gdal.Warp("", one, dstSRS=MERC, xRes=g.GetGeoTransform()[1], yRes=-g.GetGeoTransform()[5], resampleAlg="near",
                   outputBounds=report["marmenor_change_grid"]["bbox3857"], format="MEM", dstNodata=-9999)
     report[f"marmenor_ndvi_{yr}_grid"] = save_grid(w, f"marmenor-ndvi-{yr}", 0.01, -1.27, 1.27)
+# The RGB GeoTIFFs have the protected-area outline burned in. The package's "_limpia" JPEGs are the
+# same 1732 x 1260 grid without it, so they take the GeoTIFF's transform and CRS.
+CLEAN = os.path.join(SRC, "..", "assets", "img")
 for yr in (2006, 2026):
-    r = warp(os.path.join(M, f"MarMenor_{yr}_rgb.tif"), RES_M, "bilinear", nodata=0)
+    ref = gdal.Open(os.path.join(M, f"MarMenor_{yr}_rgb.tif"))
+    jpg = gdal.Open(os.path.join(CLEAN, f"marmenor_{yr}_rgb_limpia.jpg"))
+    assert (jpg.RasterXSize, jpg.RasterYSize) == (ref.RasterXSize, ref.RasterYSize)
+    geo = gdal.Translate("", jpg, format="MEM")
+    geo.SetGeoTransform(ref.GetGeoTransform()); geo.SetProjection(ref.GetProjection())
+    # JPEG noise makes the empty corners almost-black: take no-data from the GeoTIFF instead
+    empty = sum(ref.GetRasterBand(i + 1).ReadAsArray().astype(int) for i in range(3)) == 0
+    for i in range(3):
+        b_ = geo.GetRasterBand(i + 1); a_ = b_.ReadAsArray(); a_[a_ == 0] = 1; a_[empty] = 0; b_.WriteArray(a_)
+    r = gdal.Warp("", geo, dstSRS=MERC, xRes=g30.GetGeoTransform()[1], yRes=-g30.GetGeoTransform()[5],
+                  outputBounds=bounds_lnglat(g30)[1], resampleAlg="bilinear", srcNodata=0, dstAlpha=True, format="MEM")
     save_rgb(r, f"marmenor-{yr}.webp")
     report[f"marmenor_{yr}_coords"] = bounds_lnglat(r)[0]
 

@@ -112,30 +112,46 @@
                             <figcaption class="caption"><span class="mono">Fig. 3</span>One summer Landsat composite per year, 2006–2026. Landsat 5–9, USGS/NASA; processed in Google Earth Engine.</figcaption>
                         </figure>
 
-                        <figure class="figure figure--wide">
-                            <div class="compare" data-compare>
-                                <img src="img/marmenor-2026.webp" width="1732" height="1260" loading="lazy" decoding="async"
-                                     alt="Mar Menor and Campo de Cartagena, summer 2026 Landsat composite">
-                                <img class="compare__top" src="img/marmenor-2006.webp" width="1732" height="1260" loading="lazy" decoding="async"
-                                     alt="Mar Menor and Campo de Cartagena, summer 2006 Landsat composite">
-                                <span class="compare__line" aria-hidden="true"></span>
-                                <span class="compare__label compare__label--left">2006</span>
-                                <span class="compare__label compare__label--right">2026</span>
-                                <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Move to compare 2006 (left) and 2026 (right)">
+                        <figure class="webmap figure--wide" data-webmap="marmenor" aria-labelledby="mm-title">
+                            <div class="webmap__stage">
+                                <img class="webmap__poster" src="img/marmenor-ndvi-change.webp" width="1732" height="1260" loading="lazy" decoding="async"
+                                     alt="NDVI change around the Mar Menor between 2006–08 and 2024–26: gains in blue-green, losses in brown">
                             </div>
-                            <figcaption class="caption"><span class="mono">Fig. 4</span>Drag (or use the arrow keys) to compare summer 2006 and 2026. Terrestrial protected areas in yellow, marine ones in cyan.</figcaption>
-                        </figure>
-
-                        <figure class="figure figure--wide">
-                            <img src="img/marmenor-ndvi-change.webp" width="1732" height="1260" loading="lazy" decoding="async" data-zoom
-                                 alt="Map of NDVI change between 2006–2008 and 2024–2026 around the Mar Menor: blue-green gains, brown losses, grey no detectable change">
-                            <figcaption class="caption">
-                                <span class="mono">Fig. 5</span>NDVI change, 2024–2026 against 2006–2008, threshold ±0.05.
-                                <span class="legend">
-                                    <span><i style="background:#1f8a7a"></i>Gains vegetation</span>
-                                    <span><i style="background:#a5652a"></i>Loses vegetation</span>
-                                    <span><i style="background:#8c8c8c"></i>No detectable change</span>
-                                </span>
+                            <div class="webmap__panel">
+                                <div class="webmap__controls">
+                                    <fieldset>
+                                        <legend>Summer image</legend>
+                                        <span class="webmap__seg">
+                                            <label><input type="radio" name="marmenor-year" value="2006"><span>2006</span></label>
+                                            <label><input type="radio" name="marmenor-year" value="2026" checked><span>2026</span></label>
+                                        </span>
+                                    </fieldset>
+                                    <div class="webmap__range">
+                                        <label for="marmenor-opacity" class="webmap__label">NDVI change layer</label>
+                                        <input type="range" id="marmenor-opacity" min="0" max="100" value="80">
+                                        <output for="marmenor-opacity">80%</output>
+                                    </div>
+                                </div>
+                                <div class="webmap__legend">
+                                    <p>NDVI change, 2024–26 against 2006–08</p>
+                                    <ul class="webmap__keys">
+                                        <li><i style="background:#018571"></i>Gained vegetation (above +0.05)</li>
+                                        <li><i style="background:#a6611a"></i>Lost vegetation (below −0.05)</li>
+                                        <li><i style="background:transparent"></i>No detectable change: no colour</li>
+                                    </ul>
+                                </div>
+                                <p class="webmap__readout" aria-live="polite">Point at the map, tap it, or focus it and use the arrow keys to read the NDVI change.</p>
+                            </div>
+                            <figcaption>
+                                <strong id="mm-title">Where did vegetation change around the Mar Menor?</strong>
+                                The change layer compares the mean summer NDVI (June–September) of 2024–26 with 2006–08; the images
+                                are the summer composites of 2006 and 2026. Water is left out.
+                                <dl>
+                                    <dt>Data</dt><dd>Landsat 5, 7, 8 and 9 surface reflectance (USGS/NASA), harmonised (Roy et al., 2016)</dd>
+                                    <dt>Analysis</dt><dd>Google Earth Engine, 30 m, ETRS89 / UTM 30N (EPSG:25830); shown in Web Mercator. Values under the cursor at 60 m.</dd>
+                                    <dt>Check</dt><dd>Recounting this layer: 47,427 ha gained and 27,404 ha lost, against 47,309 and 27,414 ha computed in Earth Engine (pixel edges are weighted there).</dd>
+                                    <dt>Basemap</dt><dd>OpenFreeMap, © OpenStreetMap contributors</dd>
+                                </dl>
                             </figcaption>
                         </figure>
                         <p>
@@ -177,18 +193,48 @@
                             reserve. Burn severity from the difference in Normalised Burn Ratio (dNBR, Key and Benson, 2006)
                             shows where to restore first.
                         </p>
-                        <figure class="figure figure--wide">
-                            <div class="compare" data-compare>
-                                <img src="img/culebra-after-falsecolour.webp" width="1999" height="1116" loading="lazy" decoding="async"
-                                     alt="Sierra de la Culebra after the fire, Sentinel-2 false colour, burned area in red-brown">
-                                <img class="compare__top" src="img/culebra-before-falsecolour.webp" width="1999" height="1116" loading="lazy" decoding="async"
-                                     alt="Sierra de la Culebra before the fire, Sentinel-2 false colour">
-                                <span class="compare__line" aria-hidden="true"></span>
-                                <span class="compare__label compare__label--left">May–June 2022</span>
-                                <span class="compare__label compare__label--right">July 2022</span>
-                                <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Move to compare before (left) and after (right) the fire">
+                        <figure class="webmap figure--wide" data-webmap="culebra" aria-labelledby="cu-title">
+                            <div class="webmap__stage">
+                                <img class="webmap__poster" src="img/culebra-severity.webp" width="1999" height="1116" loading="lazy" decoding="async"
+                                     alt="Burn severity of the 2022 Sierra de la Culebra fire in yellow to dark brown over a grey satellite image">
                             </div>
-                            <figcaption class="caption"><span class="mono">Fig. 8</span>Before and after the fire, Sentinel-2 false colour (SWIR2, NIR, red): burned ground appears red-brown.</figcaption>
+                            <div class="webmap__panel">
+                                <div class="webmap__controls">
+                                    <fieldset>
+                                        <legend>Sentinel-2 image</legend>
+                                        <span class="webmap__seg">
+                                            <label><input type="radio" name="culebra-image" value="before"><span>Before</span></label>
+                                            <label><input type="radio" name="culebra-image" value="after" checked><span>After</span></label>
+                                        </span>
+                                    </fieldset>
+                                    <div class="webmap__range">
+                                        <label for="culebra-opacity" class="webmap__label">Severity layer</label>
+                                        <input type="range" id="culebra-opacity" min="0" max="100" value="85">
+                                        <output for="culebra-opacity">85%</output>
+                                    </div>
+                                </div>
+                                <div class="webmap__legend">
+                                    <p>Burn severity (dNBR, Key and Benson, 2006)</p>
+                                    <ul class="webmap__keys">
+                                        <li><i style="background:#fee391"></i>Low, 0.10–0.27</li>
+                                        <li><i style="background:#fe9929"></i>Moderate-low, 0.27–0.44</li>
+                                        <li><i style="background:#cc4c02"></i>Moderate-high, 0.44–0.66</li>
+                                        <li><i style="background:#662506"></i>High, above 0.66</li>
+                                    </ul>
+                                </div>
+                                <p class="webmap__readout" aria-live="polite">Point at the map, tap it, or focus it and use the arrow keys to read the severity.</p>
+                            </div>
+                            <figcaption>
+                                <strong id="cu-title">How badly did each part of the Sierra de la Culebra burn?</strong>
+                                dNBR is the drop in the Normalised Burn Ratio between the images before (May–June 2022) and after
+                                (July 2022) the fire. Classes are only assigned inside the burned perimeter from MODIS (MCD64A1).
+                                <dl>
+                                    <dt>Data</dt><dd>Sentinel-2 surface reflectance (ESA Copernicus); MODIS MCD64A1 burned area (NASA)</dd>
+                                    <dt>Analysis</dt><dd>Google Earth Engine, 20 m, ETRS89 / UTM 29N (EPSG:25829); shown in Web Mercator at 40 m</dd>
+                                    <dt>Check</dt><dd>Recounting the exported classes: 25,829 ha from moderate-low to high, against 25,741 ha computed in Earth Engine.</dd>
+                                    <dt>Basemap</dt><dd>OpenFreeMap, © OpenStreetMap contributors</dd>
+                                </dl>
+                            </figcaption>
                         </figure>
                         <dl class="result-list">
                             <div><dt>Moderate or high</dt><dd>25,741 ha by satellite against 24,737 ha in the official figure (MITECO and Junta de Castilla y León): a 4% difference, from free data.</dd></div>
@@ -228,6 +274,8 @@
 
     <script src="../../content/portfolio.js?v=10"></script>
     <script src="../../shared/js/site.js?v=10"></script>
+    <script src="../../shared/js/webmap.js?v=10"></script>
+    <script src="map.js?v=10"></script>
     <script src="../../shared/js/editor.js?v=10"></script>
 </body>
 </html>
