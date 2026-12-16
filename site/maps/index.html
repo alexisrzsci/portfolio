@@ -28,24 +28,62 @@
     <main id="main">
         <header class="container case-head" data-edit>
             <a class="back mono" href="../#maps">← Home</a>
-            <span class="kicker">Map atlas</span>
-            <h1>Maps &amp; spatial analysis</h1>
+            <h1>Maps</h1>
             <p class="lead">
-                Seven analyses of the Region of Murcia: a flood-exposure report for the course Climate
-                Change, Adaptation and Mitigation, a Climathon Murcia 2025 project, and five exercises from
-                the GIS I course at the University of Murcia. Each plate gives the method and the tools used.
-                Select a map to enlarge it.
+                Maps from coursework, a hackathon and the Climathon Murcia 2025. Where I have the data, the map is
+                interactive and reads real values under the cursor; the rest are the original exports.
             </p>
         </header>
 
-        <!-- plates: built from data/portfolio.js → maps -->
-        <div class="container" data-render="atlas"></div>
+        <section class="container maps-section" aria-labelledby="where-title">
+            <h2 id="where-title">Where</h2>
+            <div class="overview">
+                <figure class="webmap overview__map" data-webmap="overview" aria-labelledby="where-title">
+                    <div class="webmap__stage">
+                        <img class="webmap__poster" src="img/overview-poster.webp" width="1200" height="900" loading="lazy" decoding="async"
+                             alt="Outlines of the study areas: the Region of Murcia, Alcantarilla, the Mar Menor, the Sierra de la Culebra and the Iberian Peninsula">
+                    </div>
+                    <div class="webmap__panel">
+                        <p class="webmap__readout" aria-live="polite">Point at an outline or a place in the list. Select an outline to zoom to it.</p>
+                    </div>
+                    <figcaption>
+                        Outlines are real study areas: municipal boundaries from the GIS I course data (Región de Murcia),
+                        or the exact extent of each analysis. Basemap: OpenFreeMap, © OpenStreetMap contributors.
+                    </figcaption>
+                </figure>
+                <ol class="area-list" data-area-list aria-label="Maps by study area"></ol>
+            </div>
+        </section>
+
+        <section class="maps-section" aria-labelledby="strip-title">
+            <div class="container strip-head">
+                <h2 id="strip-title">All maps</h2>
+                <p><button type="button" class="btn btn--small" data-strip-pause aria-pressed="false" >Pause</button>
+                   <a href="#list">View all as a list</a></p>
+            </div>
+            <div class="strip" data-strip>
+                <div class="strip__view"><div class="strip__track"></div></div>
+            </div>
+            <p class="container small muted strip-hint">Drag or use Tab to move through the maps; select one to enlarge it.</p>
+        </section>
+
+        <section id="list" class="container maps-section" aria-labelledby="list-title">
+            <h2 id="list-title">All maps as a list</h2>
+            <div data-render="atlas"></div>
+        </section>
     </main>
+
+    <dialog class="map-dialog" data-map-dialog aria-labelledby="map-dialog-title">
+        <button type="button" class="map-dialog__close" data-close>Close</button>
+        <div data-body></div>
+    </dialog>
 
     <div data-render="footer"></div>
 
     <script src="../content/portfolio.js?v=10"></script>
     <script src="../shared/js/site.js?v=10"></script>
+    <script src="../shared/js/webmap.js?v=10"></script>
+    <script src="atlas.js?v=10"></script>
     <script src="../shared/js/editor.js?v=10"></script>
 </body>
 </html>

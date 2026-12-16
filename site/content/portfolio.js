@@ -146,6 +146,8 @@ window.PORTFOLIO = {
   "maps": [
     {
       "id": "alcantarilla-flood",
+      "interactive": false,
+      "outline": "alcantarilla",
       "featured": true,
       "title": "Flood exposure in Alcantarilla",
       "context": "Climate Change, Adaptation and Mitigation coursework · Universidad de Murcia · 2026",
@@ -171,6 +173,8 @@ window.PORTFOLIO = {
     },
     {
       "id": "culebra-fire",
+      "interactive": true,
+      "outline": "culebra",
       "title": "Burn severity, Sierra de la Culebra 2022",
       "context": "Protected Areas Management coursework · Universidad de Murcia · 2026–27",
       "coursework": true,
@@ -192,6 +196,8 @@ window.PORTFOLIO = {
     },
     {
       "id": "marmenor-ndvi",
+      "interactive": true,
+      "outline": "marmenor",
       "title": "Twenty years of vegetation change around the Mar Menor",
       "context": "Protected Areas Management coursework · Universidad de Murcia · 2026–27",
       "coursework": true,
@@ -213,7 +219,45 @@ window.PORTFOLIO = {
       ]
     },
     {
+      "id": "ctrl-fire-hotspots",
+      "outline": "iberia",
+      "interactive": true,
+      "title": "Harmonised fire hotspots, 2002–2025",
+      "context": "NASA Space Apps Challenge Murcia 2026 · team project",
+      "coursework": false,
+      "url": "projects/space-apps/",
+      "image": "projects/space-apps/img/ctrlfire-map-poster.webp",
+      "alt": "Harmonised fire hotspots per 0.25° cell over the Iberian Peninsula in 2025, darker red where there were more",
+      "width": 1600, "height": 1000,
+      "summary": "Can MODIS and VIIRS fire detections be joined into one record without a jump in 2012?",
+      "text": [
+        "Hotspots from both sensors calibrated per country on the overlap years and tested on years left out; the team's web app serves the harmonised series."
+      ],
+      "tool": "Python · Go · PostgreSQL (team)",
+      "analysis": "Sensor harmonisation · blind validation",
+      "area": "Iberian Peninsula and the world"
+    },
+    {
+      "id": "fire-weather-trend",
+      "interactive": true,
+      "title": "Trend in extreme fire-weather days, 1979–2024",
+      "context": "Climate Change, Adaptation and Mitigation coursework · Universidad de Murcia · 2026",
+      "coursework": true,
+      "url": "projects/fire-weather/",
+      "image": "projects/fire-weather/img/fwi-trend-poster.webp",
+      "alt": "World map of the trend in extreme fire-weather days, red where they increase and blue where they decrease",
+      "width": 1600, "height": 900,
+      "summary": "Where are days of extreme fire weather becoming more frequent?",
+      "text": [
+        "ERA5 Fire Weather Index, days above the local 95th percentile per season; Sen's slope and Mann–Kendall with false-discovery-rate control. Notebooks by Prof. Marco Turco; redrawn for this site from the same data."
+      ],
+      "tool": "Python",
+      "analysis": "Trend analysis",
+      "area": "Global"
+    },
+    {
       "id": "climathon",
+      "outline": "region-murcia",
       "title": "Renaturalising the Río Segura",
       "context": "Climathon Murcia 2025 · CETENMA",
       "coursework": false,
@@ -231,6 +275,7 @@ window.PORTFOLIO = {
     },
     {
       "id": "land-suitability",
+      "outline": "region-murcia",
       "title": "Land suitability with AHP and TOPSIS",
       "context": "GIS I coursework · Universidad de Murcia",
       "coursework": true,
@@ -247,6 +292,7 @@ window.PORTFOLIO = {
     },
     {
       "id": "least-cost-route",
+      "outline": "region-murcia",
       "title": "Least-cost route between Caravaca and Cartagena",
       "context": "GIS I coursework · Universidad de Murcia",
       "coursework": true,
@@ -263,6 +309,7 @@ window.PORTFOLIO = {
     },
     {
       "id": "forest-connectivity",
+      "outline": "region-murcia",
       "title": "Forest fragmentation and connectivity",
       "context": "GIS I coursework · Universidad de Murcia",
       "coursework": true,
@@ -279,6 +326,7 @@ window.PORTFOLIO = {
     },
     {
       "id": "recreation-centre",
+      "outline": "region-murcia",
       "title": "Site selection for a recreational centre",
       "context": "GIS I coursework · Universidad de Murcia",
       "coursework": true,
@@ -291,10 +339,11 @@ window.PORTFOLIO = {
       ],
       "tool": "GRASS GIS · QGIS",
       "analysis": "Boolean map algebra",
-      "area": "Lorca, Bajo Guadalentín, Mazarrón"
+      "area": "Lorca, Bajo Guadalentín and Mazarrón, Región de Murcia"
     },
     {
       "id": "gis-toolkit",
+      "outline": "region-murcia",
       "title": "Spatial SQL and terrain statistics in R",
       "context": "GIS I coursework · Universidad de Murcia",
       "coursework": true,

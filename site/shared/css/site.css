@@ -641,3 +641,50 @@ body.is-editing [data-kind] { cursor: pointer; outline: 1px dashed var(--accent)
 .webmap.figure--wide { margin-right: calc(-1 * (100% / 7 * 1)); }
 @media (max-width: 1023px) { .webmap.figure--wide { margin-right: 0; } }
 .btn--small { min-height: 36px; padding: 4px 14px; font-size: var(--fs-small); margin-right: var(--s-2); }
+
+
+/* ---------- 17 · MAPS PAGE: overview, strip, detail view ---------- */
+
+.maps-section { margin-top: var(--s-8); }
+.maps-section h2 { font-size: var(--fs-h2); margin-bottom: var(--s-4); }
+.overview { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) { .overview { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.overview .webmap { margin: 0; }
+.overview .webmap__stage { height: clamp(360px, 50vw, 620px); }
+.area-list { list-style: none; margin: 0; padding: 0; }
+.area-list > li { padding: var(--s-3) 0 var(--s-3) var(--s-3); border-top: var(--rule); border-left: 3px solid transparent; }
+.area-list > li.is-hot { border-left-color: var(--primary); background: var(--paper); }
+.area-list__place { display: block; font-weight: 600; margin-bottom: var(--s-1); }
+.area-list ul { list-style: none; padding: 0; margin: 0; }
+.area-list ul li { margin: 2px 0; }
+.linklike { background: none; border: 0; padding: 2px 0; font: inherit; color: var(--primary); text-align: left; cursor: pointer;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.linklike:hover { color: var(--accent); }
+.tag { font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--muted); }
+
+.strip-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
+.strip-head p { margin: 0; display: flex; align-items: center; gap: var(--s-3); }
+.strip { --strip-h: 320px; overflow: hidden; border-block: var(--rule); background: var(--surface); }
+@media (max-width: 640px) { .strip { --strip-h: 220px; } }
+.strip__view { padding: var(--s-4) 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.strip__view.is-dragging { cursor: grabbing; }
+.strip__view.is-dragging button { pointer-events: none; }
+.strip__track { display: flex; width: max-content; will-change: transform; }
+.strip__set { display: flex; gap: var(--s-5); list-style: none; margin: 0; padding: 0 var(--s-5) 0 0; }
+.strip__item button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: var(--s-2);
+    height: calc(var(--strip-h) + 2.2em); padding: 0; border: 0; background: none; cursor: inherit; font: inherit; color: var(--text); text-align: left; }
+/* same height for every map, original proportions; small images never above their real size */
+.strip__item img { height: min(var(--strip-h), calc(var(--h) * 1px)); width: auto; max-width: none; display: block; background: #fff; }
+.strip__title { font-size: var(--fs-small); max-width: 28ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strip__item button:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.strip-hint { margin-top: var(--s-2); }
+
+.map-dialog { width: min(1200px, 94vw); max-height: 92vh; padding: var(--s-5); border: 0; background: var(--bg); color: var(--text); }
+.map-dialog::backdrop { background: rgba(20, 28, 26, .7); }
+.map-dialog__close { position: sticky; top: 0; float: right; z-index: 1; padding: 6px 12px; background: var(--paper); border: var(--rule); font: inherit; cursor: pointer; }
+.map-dialog img { max-width: 100%; height: auto; max-height: 64vh; width: auto; display: block; margin: 0 auto var(--s-4); background: #fff; }
+.map-dialog__text { max-width: var(--measure); margin: 0 auto; }
+.map-dialog__text h2 { font-size: var(--fs-h3); margin-bottom: var(--s-3); }
+.map-dialog__text dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-4); margin: 0 0 var(--s-4); font-size: var(--fs-small); }
+.map-dialog__text dt { font-weight: 600; }
+.map-dialog__text dd { margin: 0; }

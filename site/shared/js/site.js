@@ -267,17 +267,15 @@
 
     function renderAtlas() {
         slots("atlas").forEach(function (slot) {
-            var n = 0;
             slot.innerHTML = (D.maps || []).map(function (m) {
-                n += 1;
                 return '<article class="plate" id="' + esc(m.id) + '" data-kind="maps" data-id="' + esc(m.id) + '">' +
-                    '<div class="grid plate__head"><span class="mono">Plate ' + n + "</span><div><h2>" + esc(m.title) + "</h2>" +
+                    '<div class="grid plate__head"><span class="meta">' + (m.coursework ? "Coursework" : "") + "</span><div><h2>" + esc(m.title) + "</h2>" +
                     '<span class="meta">' + esc(m.context) + "</span></div></div>" +
                     '<div class="grid plate__body"><div class="plate__figure">' + plateFigure(m) + "</div>" +
                     '<div class="plate__text"><p><strong>' + esc(m.summary) + "</strong></p>" +
                     (m.text || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
                     factList([["Tool", m.tool], ["Analysis", m.analysis], ["Area", m.area]]) +
-                    (m.url ? '<p style="margin-top:var(--s-5)"><a class="more" href="' + esc(u(m.url)) + '">Read the case study <span aria-hidden="true">→</span></a></p>' : "") +
+                    (m.url ? '<p style="margin-top:var(--s-5)"><a class="more" href="' + esc(u(m.url)) + '">' + (m.interactive ? "Interactive map and case study" : "Read the case study") + ' <span aria-hidden="true">→</span></a></p>' : "") +
                     "</div></div></article>";
             }).join("");
         });
