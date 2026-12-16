@@ -32,8 +32,8 @@ window.PORTFOLIO = {
   "facts": [
     { "label": "Now", "title": "Internal student", "text": "Department of Ecology and Hydrology, Universidad de Murcia · Collaboration Grant 2026–27" },
     { "label": "Award", "title": "First prize, NASA Space Apps Murcia", "text": "Ctrl + Fire: one harmonised MODIS–VIIRS fire record · November 2026" },
-    { "label": "Field research", "title": "Research assistant, poster co-author", "text": "Robert J. Bernard Field Station, Pomona College · SCAS Annual Meeting 2026" },
-    { "label": "Next", "title": "Copernicus Master in Digital Earth", "text": "Applying, with an interest in Earth observation for ecology" }
+    { "label": "Research", "title": "Poster co-author", "text": "Beetle study, Pomona College · SCAS Annual Meeting 2026" },
+    { "label": "Next", "title": "Master’s in remote sensing and GIS", "text": "Looking for a programme in remote sensing and GIS applied to the environment" }
   ],
 
   "projects": [
@@ -81,13 +81,13 @@ window.PORTFOLIO = {
       "status": "published",
       "weight": "standard",
       "title": "Ten years of change in beetle assemblages",
-      "kicker": "Research assistant · Bernard Field Station · 2026",
+      "kicker": "Laboratory work · Pomona College · 2026",
       "url": "collaborative-research.html",
       "image": "assets/img/research/beetles/specimen-trays.webp",
       "imageAlt": "Trays of pinned and labelled darkling beetles from the 2013 field season",
       "width": 1800, "height": 1044,
-      "dek": "Specimen processing and family-level identification for a decadal comparison of beetles in fragmented California sage scrub. I am a co-author of the resulting poster.",
-      "facts": [["Role", "Research assistant, about four months"], ["Output", "Poster, SCAS Annual Meeting 2026"]]
+      "dek": "Sorting, pinning and family-level identification of beetles for a ten-year comparison in fragmented California sage scrub. I am a co-author of the resulting poster.",
+      "facts": [["Role", "Laboratory work, Feb – May 2026"], ["Output", "Poster, SCAS Annual Meeting 2026"]]
     },
     {
       "id": "hackabloom",
@@ -320,16 +320,16 @@ window.PORTFOLIO = {
     { "when": "Apr 2026", "group": "Output", "title": "Conference poster, SCAS Annual Meeting",
       "org": "Southern California Academy of Sciences · Chapman University, Orange, CA",
       "detail": "Co-author: “10 Year Assessment of Changes in Beetle Assemblages at the Robert J. Bernard Field Station”." },
-    { "when": "2026", "group": "Research", "title": "Research assistant, Robert J. Bernard Field Station",
-      "org": "Pomona College, Claremont, California",
-      "detail": "Specimen processing, pinning, inventory and family-level identification for a ten-year beetle study.",
+    { "when": "Feb – May 2026", "group": "Research", "title": "Laboratory work, beetle study",
+      "org": "Seaver Laboratory, Pomona College, Claremont, California",
+      "detail": "Sorted, pinned and identified beetles to family for a ten-year study of samples from the Robert J. Bernard Field Station.",
       "link": { "href": "collaborative-research.html", "label": "Case study" } },
     { "when": "Spring 2026", "group": "Education", "title": "Exchange semester, Pitzer College (ISEP)",
       "org": "The Claremont Colleges, California",
       "detail": "Marine Ecology · Insect Community Ecology · Tropical Ecology." },
     { "when": "2024 – 26", "group": "Research", "title": "Internal student, Department of Zoology and Physical Anthropology",
       "org": "Universidad de Murcia · Sept 2024 – June 2026",
-      "detail": "Field sampling, processing of ecological data and quantitative image analysis in ImageJ." },
+      "detail": "Counted and measured fish from photographs in ImageJ; photographic inventory." },
     { "when": "2025", "group": "Competition", "title": "Climathon Murcia",
       "org": "CETENMA",
       "detail": "Multi-criteria analysis in QGIS to locate stretches of the Río Segura suitable for renaturalisation.",
@@ -353,7 +353,6 @@ window.PORTFOLIO = {
       { "name": "Science outreach", "meta": "2024, 2025", "text": "Environmental education on herpetofauna and geological heritage, Semana de la Ciencia y la Tecnología (Asociación Iberozoa & UMU)." }
     ]},
     { "title": "Training", "items": [
-      { "name": "EUniWell Intensive Programme", "text": "University of Florence, 3 ECTS" },
       { "name": "II BAS Workshop", "text": "Biology, Water and Sustainability, 26.25 h" },
       { "name": "CONAMA 2024", "text": "National Environment Congress, Madrid" },
       { "name": "ECODAY: Circula y Emprende", "text": "CETENMA, 2025" },
