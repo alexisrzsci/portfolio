@@ -68,7 +68,7 @@ window.PORTFOLIO = {
       "status": "published",
       "weight": "standard",
       "title": "What a satellite sees of a protected area",
-      "kicker": "Course project · Google Earth Engine · 2026–27",
+      "kicker": "Coursework · Google Earth Engine · 2026–27",
       "url": "projects/earth-observation/",
       "image": "projects/earth-observation/img/culebra-severity.webp",
       "imageAlt": "Burn severity of the 2022 Sierra de la Culebra fire in orange and brown over a grey satellite image",
