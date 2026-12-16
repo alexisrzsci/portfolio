@@ -36,7 +36,7 @@
         var track = box.querySelector(".strip__track"), pauseBtn = document.querySelector("[data-strip-pause]");
         var items = MAPS.map(function (m) {
             return '<li class="strip__item"><button type="button" data-open="' + esc(m.id) + '" aria-label="' + esc(m.title) + ', enlarge">' +
-                '<img src="' + esc(u(m.image)) + '" width="' + m.width + '" height="' + m.height + '" alt="' + esc(m.alt) + '" loading="lazy" decoding="async" draggable="false" style="--w:' + m.width + ";--h:" + m.height + '">' +
+                '<img src="' + esc(u(m.image.replace(/\.(webp|png|jpe?g)$/, ".strip.webp"))) + '" width="' + m.width + '" height="' + m.height + '" alt="' + esc(m.alt) + '" loading="lazy" decoding="async" draggable="false" style="--w:' + m.width + ";--h:" + m.height + '">' +
                 '<span class="strip__title">' + esc(m.title) + "</span></button></li>";
         }).join("");
         /* the copy that closes the loop is hidden from screen readers and keyboard */
@@ -136,6 +136,8 @@
         var START = [[-10.5, 35.5], [4.5, 44.5]];
         window.WebMap.define("overview", {
             label: "Map of the study areas of the maps on this page; global work is listed without an outline",
+            startOn: "interaction",
+            alsoFrom: "[data-area-list]",
             bounds: START,
             maxBounds: [[-30, 25], [25, 55]],
             minZoom: 3, maxZoom: 12,

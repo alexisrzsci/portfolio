@@ -210,7 +210,27 @@
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } });
         }, { rootMargin: "300px 0px" });
-        figs.forEach(function (f) { io.observe(f); });
+        figs.forEach(function (f) {
+            var spec = specs[f.getAttribute("data-webmap")];
+            /* startOn "interaction": wait for a pointer, touch or focus on the figure (or its list),
+               so a map at the top of a page does not cost the first load */
+            if (spec && spec.startOn === "interaction") {
+                var go = function () { start(f); };
+                ["pointerenter", "touchstart", "focusin"].forEach(function (ev) {
+                    f.addEventListener(ev, go, { once: true, passive: true });
+                    if (spec.alsoFrom) { var o = document.querySelector(spec.alsoFrom); if (o) o.addEventListener(ev, go, { once: true, passive: true }); }
+                });
+                var stage = f.querySelector(".webmap__stage");
+                if (stage && !stage.querySelector(".webmap__start")) {
+                    var b = document.createElement("button");
+                    b.type = "button"; b.className = "webmap__start btn btn--small"; b.textContent = "Open the interactive map";
+                    b.addEventListener("click", go);
+                    stage.appendChild(b);
+                }
+                return;
+            }
+            io.observe(f);
+        });
     }
 
     window.WebMap = {

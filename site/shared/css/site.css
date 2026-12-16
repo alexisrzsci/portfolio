@@ -687,3 +687,5 @@ body.is-editing [data-kind] { cursor: pointer; outline: 1px dashed var(--accent)
 .map-dialog__text dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-4); margin: 0 0 var(--s-4); font-size: var(--fs-small); }
 .map-dialog__text dt { font-weight: 600; }
 .map-dialog__text dd { margin: 0; }
+.webmap__start { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.webmap.is-live .webmap__start, .webmap.is-loading .webmap__start { display: none; }

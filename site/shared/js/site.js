@@ -260,14 +260,14 @@
         if (m.gallery && m.gallery.length > 1) {
             return '<div class="gallery" aria-roledescription="gallery" aria-label="' + esc(m.title) + '">' +
                 m.gallery.map(function (g, i) {
-                    return "<figure" + (i ? " hidden" : "") + '><div class="map-mat"><img src="' + esc(u(g.src)) + '" alt="' + esc(g.caption) + '"' + attrSize(g) + ' loading="lazy" decoding="async" data-zoom></div>' +
+                    return "<figure" + (i ? " hidden" : "") + '><div class="map-mat"><img src="' + esc(u(thumb(g.src))) + '" data-full="' + esc(u(g.src)) + '" alt="' + esc(g.caption) + '"' + attrSize(g) + ' loading="lazy" decoding="async" data-zoom></div>' +
                         '<figcaption class="caption">' + esc(g.caption) + "</figcaption></figure>";
                 }).join("") +
                 '<div class="gallery__controls"><button type="button" data-step="-1">← Previous</button>' +
                 '<span class="gallery__count" aria-live="polite">1 / ' + m.gallery.length + "</span>" +
                 '<button type="button" data-step="1">Next →</button></div></div>';
         }
-        return '<div class="map-mat"><img src="' + esc(u(m.image)) + '" alt="' + esc(m.alt) + '"' + attrSize(m) + ' loading="lazy" decoding="async" data-zoom></div>';
+        return '<div class="map-mat"><img src="' + esc(u(thumb(m.image))) + '" data-full="' + esc(u(m.image)) + '" alt="' + esc(m.alt) + '"' + attrSize(m) + ' loading="lazy" decoding="async" data-zoom></div>';
     }
 
     function renderAtlas() {
