@@ -96,6 +96,49 @@
                             <div><dt>2012 jump</dt><dd>In Spain the step at the sensor change goes from ×5.43 in the raw data to ×0.94 after harmonisation, against ×1.04 measured by Aqua alone (mean 2012–14 ÷ 2009–11).</dd></div>
                             <div><dt>Web app</dt><dd>A fire calendar for any area, anomalies against the historical median, a ranking of years, area comparison, CSV downloads and updates every six hours.</dd></div>
                         </dl>
+                        <figure class="webmap" data-webmap="ctrlfire" aria-labelledby="cf-title">
+                            <div class="webmap__stage">
+                                <img class="webmap__poster" src="img/ctrlfire-map-poster.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                                     alt="Grid of fire hotspots per cell over the Iberian Peninsula in 2025, darker red where there were more">
+                            </div>
+                            <div class="webmap__panel">
+                                <div class="webmap__controls">
+                                    <div class="webmap__range">
+                                        <label for="cf-year" class="webmap__label">Year</label>
+                                        <input type="range" id="cf-year" min="2002" max="2025" step="1" value="2025">
+                                        <output for="cf-year">2025</output>
+                                    </div>
+                                    <p class="webmap__label" style="margin:0">
+                                        <button type="button" class="btn btn--small" data-cf-play aria-pressed="false">Play</button>
+                                        Total in the box: <span class="mono" data-cf-total>40,311</span> hotspots
+                                    </p>
+                                </div>
+                                <div class="webmap__legend">
+                                    <p>Harmonised hotspots per 0.25° cell and year</p>
+                                    <ul class="webmap__keys">
+                                        <li><i style="background:#ffffcc"></i>1–8</li>
+                                        <li><i style="background:#fed976"></i>8–24</li>
+                                        <li><i style="background:#feb24c"></i>24–65</li>
+                                        <li><i style="background:#fd8d3c"></i>65–120</li>
+                                        <li><i style="background:#f03b20"></i>120–350</li>
+                                        <li><i style="background:#bd0026"></i>350 or more</li>
+                                    </ul>
+                                </div>
+                                <p class="webmap__readout" aria-live="polite">Point at a cell, tap it, or focus the map and use the arrow keys to read its hotspots.</p>
+                            </div>
+                            <figcaption>
+                                <strong id="cf-title">How did fire activity change across Iberia, year by year?</strong>
+                                The same harmonised record the app serves: MODIS counts before 2012 scaled to VIIRS, so
+                                values are not whole numbers. The box (9.6° W–3.5° E, 35.8–44° N) also takes in parts of
+                                North Africa and southern France.
+                                <dl>
+                                    <dt>Data</dt><dd>NASA FIRMS active fires, MODIS and VIIRS; snapshot of the Ctrl + Fire API taken on 16 December 2026</dd>
+                                    <dt>Grid</dt><dd>0.25° cells, WGS 84 (EPSG:4326); shown in Web Mercator</dd>
+                                    <dt>Live app</dt><dd><a href="https://paparajotelunar.com/" rel="noopener">paparajotelunar.com</a>, updated every six hours</dd>
+                                    <dt>Basemap</dt><dd>OpenFreeMap, © OpenStreetMap contributors</dd>
+                                </dl>
+                            </figcaption>
+                        </figure>
                         <figure class="figure">
                             <div class="embed">
                                 <iframe src="https://www.youtube-nocookie.com/embed/RCGzMXal8-M" title="Ctrl + Fire — NASA Space Apps Challenge 2026 (video)"
@@ -137,6 +180,8 @@
 
     <script src="../../content/portfolio.js?v=10"></script>
     <script src="../../shared/js/site.js?v=10"></script>
+    <script src="../../shared/js/webmap.js?v=10"></script>
+    <script src="map.js?v=10"></script>
     <script src="../../shared/js/editor.js?v=10"></script>
 </body>
 </html>

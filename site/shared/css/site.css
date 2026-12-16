@@ -640,3 +640,4 @@ body.is-editing [data-kind] { cursor: pointer; outline: 1px dashed var(--accent)
 
 .webmap.figure--wide { margin-right: calc(-1 * (100% / 7 * 1)); }
 @media (max-width: 1023px) { .webmap.figure--wide { margin-right: 0; } }
+.btn--small { min-height: 36px; padding: 4px 14px; font-size: var(--fs-small); margin-right: var(--s-2); }
