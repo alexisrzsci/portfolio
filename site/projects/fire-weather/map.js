@@ -54,6 +54,7 @@
         maxBounds: [[-180, -75], [180, 85]],
         minZoom: 0, maxZoom: 5,
         worldCopies: false,
+        globe: true,
         attribution: "Contains modified Copernicus Climate Change Service information (ERA5)",
         setup: function (map, ctx) {
             var fig = ctx.fig, slider = fig.querySelector("#fwi-season"), out = fig.querySelector('output[for="fwi-season"]');
@@ -83,6 +84,8 @@
                     if (mode !== "days") { mode = "days"; fig.querySelector('input[name="fwi-mode"][value="days"]').checked = true; }
                     redraw();
                 });
+                /* Play runs the seasons one by one, 1979–80 to 2024–25 */
+                ctx.addPlay(slider, { interval: 1000 });
                 redraw();
             });
         },
@@ -95,7 +98,7 @@
             var t = trendAt(c), d = daysAt(c, season);
             if (t == null && d == null) return where + "Ocean or no data.";
             var s = where;
-            if (mode === "days") s += "<b>" + d + "</b> days above the local 95th percentile in " + season + "–" + String(season + 1).slice(2);
+            if (mode === "days") s += "<b>" + d + "</b> " + (d === 1 ? "day" : "days") + " above the local 95th percentile in " + season + "–" + String(season + 1).slice(2);
             else s += t == null ? "Too few valid seasons for a trend" : "Trend <b>" + W.fmt(t, 1) + "</b> days per decade" + (signif.at(c[0], c[1]) === 1 ? ", significant" : ", not significant");
             return s;
         },

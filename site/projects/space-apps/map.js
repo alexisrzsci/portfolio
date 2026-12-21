@@ -46,7 +46,7 @@
         },
         setup: function (map, ctx) {
             var fig = ctx.fig, slider = fig.querySelector("#cf-year"), out = fig.querySelector('output[for="cf-year"]');
-            var total = fig.querySelector("[data-cf-total]"), play = fig.querySelector("[data-cf-play]"), timer = null;
+            var total = fig.querySelector("[data-cf-total]"), play = fig.querySelector("[data-cf-play]");
             return fetch("data/iberia-hotspots-yearly.json").then(function (r) { return r.json(); }).then(function (d) {
                 data = d;
                 map.addSource("cells", { type: "geojson", data: geojson(d) });
@@ -75,17 +75,7 @@
                     ctx.refresh();
                 }
                 slider.addEventListener("input", function () { set(slider.value); });
-                function stop() { clearInterval(timer); timer = null; play.textContent = "Play"; play.setAttribute("aria-pressed", "false"); }
-                play.addEventListener("click", function () {
-                    if (timer) return stop();
-                    if (year >= d.years[d.years.length - 1]) set(d.years[0]);
-                    play.textContent = "Pause"; play.setAttribute("aria-pressed", "true");
-                    timer = setInterval(function () {
-                        if (year >= d.years[d.years.length - 1]) return stop();
-                        set(year + 1);
-                    }, 900);
-                });
-                slider.addEventListener("pointerdown", function () { if (timer) stop(); });
+                ctx.addPlay(slider, { button: play, interval: 900 });
                 set(year);
             });
         },

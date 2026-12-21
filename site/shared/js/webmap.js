@@ -39,6 +39,7 @@
      readoutEmpty  text shown when readout returns null
      explore3d     { pitch, bearing, note, toggle(on, map, ctx) }: adds an "Explore in 3D" button that
                    tilts the map and lets the reader turn and tilt it; toggle switches the project's layers
+     globe         true: adds a "View as a globe" button (MapLibre globe projection)
 
    ctx (given to setup and readout)
      map, fig, root, loadGrid, beforeLabels (overlays go under this layer id)
@@ -46,6 +47,7 @@
      reducedMotion                 true if the reader asked for less motion
      point, is3d                   screen point of the last readout; whether 3D is on (explore3d)
      addCompare(options)           before/after curtain, see addCompare below
+     addPlay(slider, options)      Play/Pause for a year or season slider, see addPlay below
    ========================================================= */
 
 (function () {
@@ -323,8 +325,9 @@
         canvas.setAttribute("aria-label", spec.label + ". Arrow keys move the map, plus and minus zoom; the value at the centre is read out below.");
 
         var ctx = {
-            map: map, fig: fig, root: ROOT, loadGrid: loadGrid, reducedMotion: REDUCED,
+            map: map, fig: fig, root: ROOT, loadGrid: loadGrid, reducedMotion: REDUCED, bounds: spec.bounds,
             addCompare: function (o) { return addCompare(map, ctx, o); },
+            addPlay: function (slider, o) { return addPlay(slider, o); },
             /* first symbol (label) layer of the basemap: overlays go below it */
             beforeLabels: null,
             setReadout: function (html) { if (readout) readout.innerHTML = html; },
@@ -348,6 +351,7 @@
             for (var i = 0; i < layers.length; i++) if (layers[i].type === "symbol") { ctx.beforeLabels = layers[i].id; break; }
             Promise.resolve(spec.setup(map, ctx)).then(function () {
                 if (spec.explore3d) add3d(map, ctx, spec.explore3d);
+                if (spec.globe) addGlobe(map, ctx);
                 fig.classList.add("is-live");
                 if (poster) poster.setAttribute("aria-hidden", "true");
             });
@@ -400,6 +404,79 @@
             ctx.refresh();
         }
         b.addEventListener("click", function () { set(!on); });
+    }
+
+    /* ---------- Play / Pause ----------
+       ctx.addPlay(slider, { button, interval })
+         slider    an <input type="range">; each step sets its value and fires "input",
+                   so the map updates through the project's own handler
+         button    an existing button to use (default: one is added after the slider)
+         interval  ms per step (default 900)
+       Starts from the first value when the slider is at the end; stops at the end, and as soon
+       as the reader moves the slider. Never starts by itself. Returns { stop }. */
+    function addPlay(slider, o) {
+        o = o || {};
+        var timer = null, b = o.button;
+        if (!b) {
+            b = document.createElement("button");
+            b.type = "button";
+            b.className = "btn btn--small";
+            var row = document.createElement("p");
+            row.className = "webmap__row";
+            row.appendChild(b);
+            var after = slider.closest(".webmap__range") || slider;
+            after.parentNode.insertBefore(row, after.nextSibling);
+        }
+        b.textContent = "Play";
+        b.setAttribute("aria-pressed", "false");
+        if (slider.id) b.setAttribute("aria-controls", slider.id);
+        function go(v) { slider.value = v; slider.dispatchEvent(new Event("input", { bubbles: true })); }
+        function stop() {
+            clearInterval(timer); timer = null;
+            b.textContent = "Play"; b.setAttribute("aria-pressed", "false");
+        }
+        b.addEventListener("click", function () {
+            if (timer) return stop();
+            var min = +slider.min, max = +slider.max, step = +slider.step || 1;
+            if (+slider.value >= max) go(min);
+            b.textContent = "Pause"; b.setAttribute("aria-pressed", "true");
+            timer = setInterval(function () {
+                if (+slider.value >= max) return stop();
+                go(Math.min(max, +slider.value + step));
+            }, o.interval || 900);
+        });
+        ["pointerdown", "keydown"].forEach(function (ev) { slider.addEventListener(ev, function () { if (timer) stop(); }); });
+        return { stop: stop };
+    }
+
+    /* ---------- "View as a globe" ----------
+       Switches between the flat Web Mercator map and MapLibre's globe projection; useful for
+       world maps, where Mercator exaggerates high latitudes. */
+    function addGlobe(map, ctx) {
+        var box = ctx.fig.querySelector(".webmap__controls") || ctx.fig.querySelector(".webmap__panel");
+        var row = box.querySelector(".webmap__row");   // share the row of Play, if there is one
+        if (!row) { row = document.createElement("p"); row.className = "webmap__row"; box.appendChild(row); }
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn--small";
+        b.setAttribute("aria-pressed", "false");
+        b.textContent = "View as a globe";
+        row.appendChild(b);
+        b.addEventListener("click", function () {
+            var on = b.getAttribute("aria-pressed") !== "true";
+            map.setProjection({ type: on ? "globe" : "mercator" });
+            /* the globe fills about 90% of the map height; back to flat, the initial view */
+            if (on) {
+                var el = map.getContainer();
+                var z = Math.max(map.getMinZoom(), Math.log2(0.9 * Math.min(el.clientWidth, el.clientHeight) * Math.PI / 512));
+                if (REDUCED) map.jumpTo({ zoom: z }); else map.easeTo({ zoom: z, duration: 600 });
+            } else {
+                map.fitBounds(ctx.bounds, { padding: 12, animate: !REDUCED });
+            }
+            b.setAttribute("aria-pressed", String(on));
+            b.textContent = on ? "View as a flat map" : "View as a globe";
+            ctx.refresh();
+        });
     }
 
     function resetControl(map, bounds) {
