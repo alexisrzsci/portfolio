@@ -45,13 +45,14 @@
         minZoom: 8, maxZoom: 14,
         attribution: "Contains modified Copernicus Sentinel data 2022",
         setup: function (map, ctx) {
-            addImage(map, ctx, "before", "data/culebra-before.webp", CULEBRA_COORDS, { "raster-opacity": 0 });
             addImage(map, ctx, "after", "data/culebra-after.webp", CULEBRA_COORDS);
             addImage(map, ctx, "severity", "data/culebra-severity.png", CULEBRA_COORDS, { "raster-resampling": "nearest", "raster-opacity": 0.85 });
-            radios(ctx.fig, "culebra-image", function (v) {
-                map.setPaintProperty("before", "raster-opacity", v === "before" ? 1 : 0);
-                map.setPaintProperty("after", "raster-opacity", v === "after" ? 1 : 0);
+            /* the image before the fire is drawn left of the curtain, under the severity layer */
+            var curtain = ctx.addCompare({
+                url: "data/culebra-before.webp", coords: CULEBRA_COORDS, beforeId: "severity",
+                labels: ["Before, May–June 2022", "After, July 2022"],
             });
+            radios(ctx.fig, "culebra-image", curtain.setMode);
             range(ctx.fig, "culebra-opacity", function (o) { map.setPaintProperty("severity", "raster-opacity", o); });
             return W.loadGrid(C).then(function (g) { dnbr = g; ctx.refresh(); });
         },
@@ -86,13 +87,14 @@
         minZoom: 8, maxZoom: 14,
         attribution: "Landsat 5–9: USGS/NASA",
         setup: function (map, ctx) {
-            addImage(map, ctx, "y2006", "data/marmenor-2006.webp", MM_COORDS, { "raster-opacity": 0 });
             addImage(map, ctx, "y2026", "data/marmenor-2026.webp", MM_COORDS);
             addImage(map, ctx, "change", "data/marmenor-ndvi-change.png", MM_COORDS, { "raster-resampling": "nearest", "raster-opacity": 0.8 });
-            radios(ctx.fig, "marmenor-year", function (v) {
-                map.setPaintProperty("y2006", "raster-opacity", v === "2006" ? 1 : 0);
-                map.setPaintProperty("y2026", "raster-opacity", v === "2026" ? 1 : 0);
+            /* summer 2006 left of the curtain, summer 2026 right of it, the change layer over both */
+            var curtain = ctx.addCompare({
+                url: "data/marmenor-2006.webp", coords: MM_COORDS, beforeId: "change",
+                labels: ["Summer 2006", "Summer 2026"],
             });
+            radios(ctx.fig, "marmenor-year", function (v) { curtain.setMode(v === "2006" ? "before" : v === "2026" ? "after" : "compare"); });
             range(ctx.fig, "marmenor-opacity", function (o) { map.setPaintProperty("change", "raster-opacity", o); });
             map.once("mousemove", function () { loadNdvi(ctx); });
             map.getCanvas().addEventListener("focus", function () { loadNdvi(ctx); });

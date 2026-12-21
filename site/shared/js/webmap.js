@@ -23,6 +23,26 @@
    - values under the cursor come from data grids, never from image colours;
      tap on touch screens; keyboard users focus the map and read the
      value at the centre crosshair after each move
+   - fallbacks: without WebGL the still image stays, with a note; on a slow
+     connection or a low-memory phone the map waits for "Open the interactive map"
+   - prefers-reduced-motion: no camera animation (fly-to becomes a jump, no autoplay)
+
+   Options of WebMap.define (all optional except bounds and setup)
+     bounds, maxBounds, minZoom, maxZoom   initial view and limits
+     label         accessible name of the map canvas
+     attribution   data credit added to the basemap credit
+     startOn       "interaction": load only after a pointer, touch or focus on the figure
+     alsoFrom      CSS selector of another element that also starts it (with startOn)
+     worldCopies   true to repeat the world east and west
+     setup(map, ctx)       add sources, layers and control handlers; may return a promise
+     readout(lngLat, ctx)  HTML for the value under the cursor, or null for "no data"
+     readoutEmpty  text shown when readout returns null
+
+   ctx (given to setup and readout)
+     map, fig, root, loadGrid, beforeLabels (overlays go under this layer id)
+     setReadout(html), refresh()   write the readout / redo it at the last point
+     reducedMotion                 true if the reader asked for less motion
+     addCompare(options)           before/after curtain, see addCompare below
    ========================================================= */
 
 (function () {
@@ -33,6 +53,27 @@
     var BASEMAP = "https://tiles.openfreemap.org/styles/positron";
     var specs = {};
     var lib = null;
+    var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    /* ---------- can this device draw the map? ---------- */
+    function hasWebGL() {
+        try {
+            var c = document.createElement("canvas");
+            return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+        } catch (e) { return false; }
+    }
+    /* data saver, 2G, or a phone with under 2 GB of memory: wait for a click instead of loading on scroll */
+    function slowDevice() {
+        var n = navigator.connection;
+        if (n && (n.saveData || /2g$/.test(n.effectiveType || ""))) return true;
+        return navigator.deviceMemory != null && navigator.deviceMemory < 2;
+    }
+    function fail(fig, text) {
+        fig.classList.remove("is-loading");
+        fig.classList.add("is-failed");
+        var r = fig.querySelector(".webmap__readout");
+        if (r) r.textContent = text;
+    }
 
     function loadLibrary() {
         if (lib) return lib;
@@ -92,6 +133,155 @@
         });
     }
 
+    /* ---------- before/after curtain ----------
+       ctx.addCompare({ url, coords, labels: [left, right], beforeId, start })
+         url, coords   the "before" image and its four corners (as an image source: NW, NE, SE, SW)
+         labels        tags beside the curtain line, e.g. ["Before, June 2022", "After, July 2022"]
+         beforeId      layer to draw under (default: the basemap labels)
+         start         curtain position, 0–1 from the left (default 0.5)
+       The "after" view is whatever the map already shows. The before image is drawn by a
+       WebGL custom layer cut at the curtain with gl.scissor, so it stays one map: one
+       canvas, one set of tiles, and the readout keeps working on both sides.
+       Returns { setMode("compare" | "before" | "after") }. Drag the handle, or focus it and
+       use the arrow keys (Shift for bigger steps), Home and End. */
+    function toMerc(ll) {
+        return [(ll[0] + 180) / 360, (180 - 180 / Math.PI * Math.log(Math.tan(Math.PI / 4 + ll[1] * Math.PI / 360))) / 360];
+    }
+
+    function addCompare(map, ctx, o) {
+        var split = o.start == null ? 0.5 : o.start, mode = "compare";
+        var gl = null, prog = null, buf = null, tex = null, img = new Image();
+        img.crossOrigin = "anonymous";
+
+        function shader(type, src) {
+            var s = gl.createShader(type);
+            gl.shaderSource(s, src); gl.compileShader(s);
+            return s;
+        }
+        function upload() {
+            if (!gl || !img.complete || !img.naturalWidth || tex) return;
+            tex = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+            [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE); });
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            map.triggerRepaint();
+        }
+
+        var layer = {
+            id: "compare-before",
+            type: "custom",
+            renderingMode: "2d",
+            onAdd: function (m, g) {
+                gl = g;
+                prog = gl.createProgram();
+                gl.attachShader(prog, shader(gl.VERTEX_SHADER,
+                    "attribute vec2 a_pos; attribute vec2 a_uv; uniform mat4 u_matrix; varying vec2 v_uv;" +
+                    "void main() { v_uv = a_uv; gl_Position = u_matrix * vec4(a_pos, 0.0, 1.0); }"));
+                gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
+                    "precision mediump float; uniform sampler2D u_tex; varying vec2 v_uv;" +
+                    "void main() { gl_FragColor = texture2D(u_tex, v_uv); }"));
+                gl.linkProgram(prog);
+                var c = o.coords.map(toMerc);   // NW, NE, SE, SW → strip NW, NE, SW, SE
+                buf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+                    c[0][0], c[0][1], 0, 0,  c[1][0], c[1][1], 1, 0,
+                    c[3][0], c[3][1], 0, 1,  c[2][0], c[2][1], 1, 1,
+                ]), gl.STATIC_DRAW);
+                upload();
+            },
+            render: function (g, args) {
+                if (!tex || split <= 0) return;
+                var matrix = args && args.defaultProjectionData ? args.defaultProjectionData.mainMatrix : args;
+                var w = g.drawingBufferWidth, h = g.drawingBufferHeight;
+                g.useProgram(prog);
+                g.bindBuffer(g.ARRAY_BUFFER, buf);
+                var aPos = g.getAttribLocation(prog, "a_pos"), aUv = g.getAttribLocation(prog, "a_uv");
+                g.enableVertexAttribArray(aPos); g.vertexAttribPointer(aPos, 2, g.FLOAT, false, 16, 0);
+                g.enableVertexAttribArray(aUv); g.vertexAttribPointer(aUv, 2, g.FLOAT, false, 16, 8);
+                g.uniformMatrix4fv(g.getUniformLocation(prog, "u_matrix"), false, matrix);
+                g.activeTexture(g.TEXTURE0);
+                g.bindTexture(g.TEXTURE_2D, tex);
+                g.uniform1i(g.getUniformLocation(prog, "u_tex"), 0);
+                g.disable(g.DEPTH_TEST);
+                g.disable(g.STENCIL_TEST);
+                g.enable(g.BLEND);
+                g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+                g.enable(g.SCISSOR_TEST);
+                g.scissor(0, 0, Math.round(split * w), h);
+                g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+                g.disable(g.SCISSOR_TEST);
+                g.disableVertexAttribArray(aUv);
+            },
+        };
+        img.onload = upload;
+        img.src = new URL(o.url, document.baseURI).href;
+        map.addLayer(layer, o.beforeId || ctx.beforeLabels || undefined);
+
+        /* the handle: a vertical line with a grip, keyboard-operable as a slider */
+        var stage = ctx.fig.querySelector(".webmap__stage");
+        var bar = document.createElement("div");
+        bar.className = "webmap__curtain";
+        bar.innerHTML =
+            '<span class="webmap__curtain-tag is-left"></span><span class="webmap__curtain-tag is-right"></span>' +
+            '<span class="webmap__curtain-grip" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100"></span>';
+        var tags = bar.querySelectorAll(".webmap__curtain-tag"), grip = bar.querySelector(".webmap__curtain-grip");
+        var labels = o.labels || ["Before", "After"];
+        tags[0].textContent = labels[0]; tags[1].textContent = labels[1];
+        grip.setAttribute("aria-label", "Curtain: " + labels[0] + " on the left, " + labels[1] + " on the right");
+        stage.appendChild(bar);
+
+        function place(v) {
+            split = Math.max(0, Math.min(1, v));
+            bar.style.left = (split * 100) + "%";
+            grip.setAttribute("aria-valuenow", Math.round(split * 100));
+            grip.setAttribute("aria-valuetext", Math.round(split * 100) + "% " + labels[0]);
+            /* a tag only shows when it fits on its side of the line */
+            var w = stage.clientWidth;
+            tags[0].style.visibility = split * w > tags[0].offsetWidth + 16 ? "" : "hidden";
+            tags[1].style.visibility = (1 - split) * w > tags[1].offsetWidth + 16 ? "" : "hidden";
+            map.triggerRepaint();
+        }
+        function fromPointer(e) {
+            var r = stage.getBoundingClientRect();
+            place((e.clientX - r.left) / r.width);
+        }
+        grip.addEventListener("pointerdown", function (e) {
+            e.preventDefault();
+            grip.setPointerCapture(e.pointerId);
+            bar.classList.add("is-dragging");
+        });
+        grip.addEventListener("pointermove", function (e) { if (grip.hasPointerCapture(e.pointerId)) fromPointer(e); });
+        grip.addEventListener("pointerup", function () { bar.classList.remove("is-dragging"); });
+        grip.addEventListener("keydown", function (e) {
+            var step = e.shiftKey ? 0.1 : 0.02, k = e.key;
+            if (k === "ArrowLeft" || k === "ArrowDown") place(split - step);
+            else if (k === "ArrowRight" || k === "ArrowUp") place(split + step);
+            else if (k === "PageDown") place(split - 0.1);
+            else if (k === "PageUp") place(split + 0.1);
+            else if (k === "Home") place(0);
+            else if (k === "End") place(1);
+            else return;
+            e.preventDefault();
+        });
+        var kept = split;
+        place(split);
+        map.on("resize", function () { place(split); });   // full screen, rotation of the phone
+
+        return {
+            setMode: function (m) {
+                if (mode === "compare") kept = split;
+                mode = m;
+                bar.hidden = m !== "compare";
+                place(m === "compare" ? kept : m === "before" ? 1 : 0);
+            },
+        };
+    }
+
     /* ---------- one map ---------- */
     function mount(fig, spec, maplibregl) {
         var stage = fig.querySelector(".webmap__stage");
@@ -115,6 +305,7 @@
             pitchWithRotate: false,
             touchPitch: false,
             renderWorldCopies: !!spec.worldCopies,
+            fadeDuration: REDUCED ? 0 : 300,
         });
         map.touchZoomRotate.disableRotation();
         map.keyboard.disableRotation();
@@ -128,7 +319,8 @@
         canvas.setAttribute("aria-label", spec.label + ". Arrow keys move the map, plus and minus zoom; the value at the centre is read out below.");
 
         var ctx = {
-            map: map, fig: fig, root: ROOT, loadGrid: loadGrid,
+            map: map, fig: fig, root: ROOT, loadGrid: loadGrid, reducedMotion: REDUCED,
+            addCompare: function (o) { return addCompare(map, ctx, o); },
             /* first symbol (label) layer of the basemap: overlays go below it */
             beforeLabels: null,
             setReadout: function (html) { if (readout) readout.innerHTML = html; },
@@ -177,7 +369,7 @@
                 b.title = "Back to the initial view";
                 b.setAttribute("aria-label", "Back to the initial view");
                 b.innerHTML = '<span aria-hidden="true">⤺</span>';
-                b.addEventListener("click", function () { map.fitBounds(bounds, { padding: 12 }); });
+                b.addEventListener("click", function () { map.fitBounds(bounds, { padding: 12, bearing: 0, pitch: 0, animate: !REDUCED }); });
                 box.appendChild(b);
                 return box;
             },
@@ -190,16 +382,17 @@
         var spec = specs[fig.getAttribute("data-webmap")];
         if (!spec || fig.__started) return;
         fig.__started = true;
+        if (!hasWebGL()) {
+            fail(fig, "This browser cannot draw the interactive map (WebGL is off or not supported); the still image shows the same data.");
+            return;
+        }
         fig.classList.add("is-loading");
         loadLibrary().then(function (m) {
             var maplibregl = m.default || m;
             spec.ctx = mount(fig, spec, maplibregl);
             fig.classList.remove("is-loading");
         }).catch(function (err) {
-            fig.classList.remove("is-loading");
-            fig.classList.add("is-failed");
-            var r = fig.querySelector(".webmap__readout");
-            if (r) r.textContent = "The interactive map could not load here; the still image shows the same data.";
+            fail(fig, "The interactive map could not load here; the still image shows the same data.");
             if (window.console) console.error(err);
         });
     }
@@ -214,7 +407,7 @@
             var spec = specs[f.getAttribute("data-webmap")];
             /* startOn "interaction": wait for a pointer, touch or focus on the figure (or its list),
                so a map at the top of a page does not cost the first load */
-            if (spec && spec.startOn === "interaction") {
+            if (spec && (spec.startOn === "interaction" || slowDevice())) {
                 var go = function () { start(f); };
                 ["pointerenter", "touchstart", "focusin"].forEach(function (ev) {
                     f.addEventListener(ev, go, { once: true, passive: true });
