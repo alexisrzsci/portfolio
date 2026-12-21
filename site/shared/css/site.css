@@ -414,6 +414,16 @@ figcaption.caption .mono { color: var(--text); margin-right: var(--s-2); }
     border: 1px solid rgba(247, 244, 237, .5); font-family: var(--font-mono); font-size: var(--fs-mono); cursor: pointer;
 }
 
+.lightbox__size { position: absolute; top: var(--s-4); left: var(--s-4); padding: var(--s-2) var(--s-3); background: transparent; color: #F7F4ED; border: 1px solid rgba(247, 244, 237, .5); font-family: var(--font-mono); font-size: var(--fs-mono); cursor: pointer; }
+.lightbox__size[hidden] { display: none; }
+.lightbox:not(.is-actual) img { cursor: zoom-in; }
+/* actual size: the box scrolls, the image keeps its own pixels, the buttons stay in place */
+.lightbox.is-actual { display: block; overflow: auto; padding: 0; }
+.lightbox.is-actual figure { max-width: none; margin: 0; width: max-content; }
+.lightbox.is-actual img { max-height: none; max-width: none; cursor: zoom-out; }
+.lightbox.is-actual figcaption { display: none; }
+.lightbox.is-actual .lightbox__close, .lightbox.is-actual .lightbox__size { position: fixed; background: rgba(17, 29, 28, .85); z-index: 1; }
+
 .gallery figure[hidden] { display: none; }
 .gallery__controls { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-3); }
 .gallery__controls button {

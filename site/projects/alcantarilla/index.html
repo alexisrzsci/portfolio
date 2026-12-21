@@ -16,8 +16,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D3938'/%3E%3Cpath d='M5 22c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23F7F4ED' stroke-width='2'/%3E%3Cpath d='M5 14c5-7 9-7 11-3s6 3 11-4' fill='none' stroke='%23718479' stroke-width='2'/%3E%3Ccircle cx='22' cy='9' r='2.6' fill='%23A14F35'/%3E%3C/svg%3E">
     <link rel="preload" href="../../shared/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../shared/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../shared/css/tokens.css?v=15">
-    <link rel="stylesheet" href="../../shared/css/site.css?v=15">
+    <link rel="stylesheet" href="../../shared/css/tokens.css?v=16">
+    <link rel="stylesheet" href="../../shared/css/site.css?v=16">
 </head>
 
 <body data-root="../../" data-page="case">
@@ -37,9 +37,9 @@
         </header>
 
         <figure class="container case-hero">
-            <img src="img/return-periods.webp" srcset="img/return-periods.thumb.webp 1100w, img/return-periods.webp 2400w" sizes="(max-width: 1200px) 100vw, 1200px" width="2400" height="1349"
+            <img src="img/return-periods.webp" srcset="img/return-periods.thumb.webp 1100w, img/return-periods.webp 2400w" sizes="(max-width: 1200px) 100vw, 1200px" width="2400" height="1349" data-full="img/return-periods.webp"
                  alt="Map of Alcantarilla with flood zones for the 10-, 100- and 500-year floods in three shades of blue and the urban core outlined in red, with legend, scale bar, north arrow and sources" fetchpriority="high" decoding="async" data-zoom>
-            <figcaption class="caption">Flood zones by return period (10, 100 and 500 years) over the urban core. SNCZI (MITECO), IGN, INE; ETRS89 / UTM 30N.</figcaption>
+            <figcaption class="caption">Flood zones by return period (10, 100 and 500 years) over the urban core. Sources: SNCZI (MITECO), IGN, INE. QGIS, ETRS89 / UTM 30N. Select the map to enlarge it.</figcaption>
         </figure>
 
         <div class="container">
@@ -101,21 +101,21 @@
                         </dl>
 
                         <figure class="figure figure--wide">
-                            <img src="img/buildings-channel.webp" width="2400" height="1349" loading="lazy" decoding="async" data-zoom
+                            <img src="img/buildings-channel.webp" srcset="img/buildings-channel.thumb.webp 1100w, img/buildings-channel.webp 2400w" sizes="(max-width: 1023px) 100vw, 1100px" width="2400" height="1349" loading="lazy" decoding="async" data-full="img/buildings-channel.webp" data-zoom
                                  alt="Map of buildings by use within the channel, 5 m easement and 100 m control zone of the Rambla de las Zorreras and the Segura, with two buildings in the easement circled in red">
-                            <figcaption class="caption">Buildings by use along the public channel, with close-ups of the Rambla de las Zorreras and the Segura. Red circles: the two buildings inside the 5 m easement. Catastro, SNCZI.</figcaption>
+                            <figcaption class="caption">Buildings by use along the public channel, with close-ups of the Rambla de las Zorreras and the Segura. Red circles: the two buildings inside the 5 m easement. Sources: Catastro, SNCZI (MITECO). QGIS.</figcaption>
                         </figure>
 
                         <figure class="figure figure--wide">
-                            <img src="img/preferential-flow.webp" width="2400" height="1349" loading="lazy" decoding="async" data-zoom
+                            <img src="img/preferential-flow.webp" srcset="img/preferential-flow.thumb.webp 1100w, img/preferential-flow.webp 2400w" sizes="(max-width: 1023px) 100vw, 1100px" width="2400" height="1349" loading="lazy" decoding="async" data-full="img/preferential-flow.webp" data-zoom
                                  alt="Map of the preferential-flow zone in blue with urban land inside it in red and industrial streets in grey, with close-ups of the river confluence and the south of the town">
-                            <figcaption class="caption">Preferential-flow zone (depth over 1 m or speed over 1 m/s in the 100-year flood) and the urban land inside it. SNCZI, IGN, INE, Catastro.</figcaption>
+                            <figcaption class="caption">Preferential-flow zone (depth over 1 m or speed over 1 m/s in the 100-year flood) and the urban land inside it. Sources: SNCZI (MITECO), IGN, INE, Catastro. QGIS.</figcaption>
                         </figure>
 
                         <figure class="figure figure--wide">
-                            <img src="img/land-use-t100.webp" width="2400" height="1349" loading="lazy" decoding="async" data-zoom
+                            <img src="img/land-use-t100.webp" srcset="img/land-use-t100.thumb.webp 1100w, img/land-use-t100.webp 2400w" sizes="(max-width: 1023px) 100vw, 1100px" width="2400" height="1349" loading="lazy" decoding="async" data-full="img/land-use-t100.webp" data-zoom
                                  alt="Map of Corine land-use classes within the 100-year flood zone of Alcantarilla on a UTM grid: crop mosaics and orchards near the river, industrial areas in the south">
-                            <figcaption class="caption">Land use in the 100-year flood zone, Corine Land Cover 2018, with a UTM grid. IGN, SNCZI.</figcaption>
+                            <figcaption class="caption">Land use in the 100-year flood zone, Corine Land Cover 2018, with a UTM grid. Sources: IGN, SNCZI (MITECO). QGIS.</figcaption>
                         </figure>
 
                         <figure class="figure figure--chart" style="max-width:44rem">
@@ -177,8 +177,8 @@
 
     <div data-render="footer"></div>
 
-    <script src="../../content/portfolio.js?v=15"></script>
-    <script src="../../shared/js/site.js?v=15"></script>
-    <script src="../../shared/js/editor.js?v=15"></script>
+    <script src="../../content/portfolio.js?v=16"></script>
+    <script src="../../shared/js/site.js?v=16"></script>
+    <script src="../../shared/js/editor.js?v=16"></script>
 </body>
 </html>

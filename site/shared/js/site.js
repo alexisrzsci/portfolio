@@ -361,18 +361,34 @@
         var box = document.createElement("div");
         box.className = "lightbox"; box.hidden = true; box.setAttribute("data-ui", "");
         box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Enlarged image");
-        box.innerHTML = '<button class="lightbox__close" type="button">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure>';
+        box.innerHTML = '<button class="lightbox__close" type="button">Close ✕</button>' +
+            '<button class="lightbox__size" type="button" aria-pressed="false" hidden>Actual size</button><figure><img alt=""><figcaption></figcaption></figure>';
         document.body.appendChild(box);
-        var img = $("img", box), cap = $("figcaption", box), closeBtn = $(".lightbox__close", box), opener = null;
+        var img = $("img", box), cap = $("figcaption", box), closeBtn = $(".lightbox__close", box), sizeBtn = $(".lightbox__size", box), opener = null;
+
+        /* "Actual size": the image at its own pixels, scrolled with the mouse, the fingers or the arrow keys;
+           only offered when the image is clearly larger than the screen. Selecting the image does the same. */
+        function actual(on, at) {
+            var fx = 0.5, fy = 0.5;
+            if (at) { var r = img.getBoundingClientRect(); fx = (at.clientX - r.left) / r.width; fy = (at.clientY - r.top) / r.height; }
+            box.classList.toggle("is-actual", on);
+            sizeBtn.setAttribute("aria-pressed", String(on));
+            sizeBtn.textContent = on ? "Fit to screen" : "Actual size";
+            if (on) { box.scrollLeft = img.offsetWidth * fx - box.clientWidth / 2; box.scrollTop = img.offsetHeight * fy - box.clientHeight / 2; }
+        }
+        sizeBtn.addEventListener("click", function () { actual(!box.classList.contains("is-actual")); });
+        img.addEventListener("click", function (e) { if (!sizeBtn.hidden) actual(!box.classList.contains("is-actual"), e); });
+        img.addEventListener("load", function () { sizeBtn.hidden = !(img.naturalWidth > img.clientWidth * 1.3); });
 
         function open(t) {
             opener = t;
+            actual(false); sizeBtn.hidden = true;
             img.src = t.getAttribute("data-full") || t.currentSrc || t.src; img.alt = t.alt;
             var fig = t.closest("figure"), fc = fig && $("figcaption", fig);
             cap.textContent = fc ? fc.textContent.replace(/\s+/g, " ").trim() : t.alt;
             box.hidden = false; closeBtn.focus();
         }
-        function close() { box.hidden = true; img.removeAttribute("src"); if (opener) opener.focus(); }
+        function close() { box.hidden = true; actual(false); img.removeAttribute("src"); if (opener) opener.focus(); }
 
         box.addEventListener("click", function (e) { if (e.target === box || e.target === closeBtn) close(); });
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
