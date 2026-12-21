@@ -37,11 +37,14 @@
      setup(map, ctx)       add sources, layers and control handlers; may return a promise
      readout(lngLat, ctx)  HTML for the value under the cursor, or null for "no data"
      readoutEmpty  text shown when readout returns null
+     explore3d     { pitch, bearing, note, toggle(on, map, ctx) }: adds an "Explore in 3D" button that
+                   tilts the map and lets the reader turn and tilt it; toggle switches the project's layers
 
    ctx (given to setup and readout)
      map, fig, root, loadGrid, beforeLabels (overlays go under this layer id)
      setReadout(html), refresh()   write the readout / redo it at the last point
      reducedMotion                 true if the reader asked for less motion
+     point, is3d                   screen point of the last readout; whether 3D is on (explore3d)
      addCompare(options)           before/after curtain, see addCompare below
    ========================================================= */
 
@@ -302,7 +305,7 @@
             cooperativeGestures: true,
             attributionControl: { compact: true, customAttribution: spec.attribution || "" },
             dragRotate: false,
-            pitchWithRotate: false,
+            pitchWithRotate: !!spec.explore3d,
             touchPitch: false,
             renderWorldCopies: !!spec.worldCopies,
             fadeDuration: REDUCED ? 0 : 300,
@@ -310,7 +313,8 @@
         map.touchZoomRotate.disableRotation();
         map.keyboard.disableRotation();
 
-        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+        /* the compass only shows in 3D (CSS), where it puts north up and the map flat again */
+        map.addControl(new maplibregl.NavigationControl({ showCompass: !!spec.explore3d, visualizePitch: true }), "top-right");
         map.addControl(new maplibregl.FullscreenControl({ container: fig }), "top-right");
         map.addControl(resetControl(map, spec.bounds), "top-right");
         map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 120 }), "bottom-left");
@@ -328,8 +332,9 @@
         };
         var last = null;
 
-        function show(lngLat) {
+        function show(lngLat, point) {
             last = lngLat;
+            ctx.point = point || map.project(lngLat);
             if (!spec.readout) return;
             var html = spec.readout(lngLat, ctx);
             ctx.setReadout(html == null ? (spec.readoutEmpty || "No data here.") : html);
@@ -342,20 +347,59 @@
             var layers = map.getStyle().layers;
             for (var i = 0; i < layers.length; i++) if (layers[i].type === "symbol") { ctx.beforeLabels = layers[i].id; break; }
             Promise.resolve(spec.setup(map, ctx)).then(function () {
+                if (spec.explore3d) add3d(map, ctx, spec.explore3d);
                 fig.classList.add("is-live");
                 if (poster) poster.setAttribute("aria-hidden", "true");
             });
         });
 
         /* pointer, tap and keyboard all go through show() */
-        map.on("mousemove", function (e) { show(e.lngLat); });
-        map.on("click", function (e) { show(e.lngLat); });
+        map.on("mousemove", function (e) { show(e.lngLat, e.point); });
+        map.on("click", function (e) { show(e.lngLat, e.point); });
         map.on("moveend", function () {
             if (document.activeElement === canvas) show(map.getCenter());
         });
         canvas.addEventListener("focus", function () { fig.classList.add("is-keyboard"); show(map.getCenter()); });
         canvas.addEventListener("blur", function () { fig.classList.remove("is-keyboard"); });
         return ctx;
+    }
+
+    /* ---------- "Explore in 3D" ----------
+       2D by default. The button tilts the map and turns on rotation and pitch (right-drag or
+       Ctrl + drag, two fingers, Shift + arrow keys); "Back to 2D" puts it flat and north up. */
+    function add3d(map, ctx, o) {
+        var fig = ctx.fig, on = false;
+        var box = fig.querySelector(".webmap__controls") || fig.querySelector(".webmap__panel");
+        var row = document.createElement("p");
+        row.className = "webmap__row";
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn--small";
+        b.setAttribute("aria-pressed", "false");
+        b.textContent = "Explore in 3D";
+        row.appendChild(b);
+        var hint = document.createElement("p");
+        hint.className = "webmap__hint";
+        hint.hidden = true;
+        hint.textContent = (o.note ? o.note + " " : "") +
+            "To turn and tilt the map: right-drag or Ctrl + drag with a mouse, two fingers on a touch screen, Shift + arrow keys on a keyboard.";
+        box.appendChild(row);
+        box.appendChild(hint);
+
+        function set(v) {
+            on = v; ctx.is3d = v;
+            fig.classList.toggle("is-3d", v);
+            b.setAttribute("aria-pressed", String(v));
+            b.textContent = v ? "Back to 2D" : "Explore in 3D";
+            hint.hidden = !v;
+            if (v) { map.dragRotate.enable(); map.touchPitch.enable(); map.touchZoomRotate.enableRotation(); map.keyboard.enableRotation(); }
+            else { map.dragRotate.disable(); map.touchPitch.disable(); map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation(); }
+            if (o.toggle) o.toggle(v, map, ctx);
+            var cam = { pitch: v ? (o.pitch || 50) : 0, bearing: v ? (o.bearing || 0) : 0 };
+            if (REDUCED) map.jumpTo(cam); else map.easeTo(Object.assign(cam, { duration: 900 }));
+            ctx.refresh();
+        }
+        b.addEventListener("click", function () { set(!on); });
     }
 
     function resetControl(map, bounds) {

@@ -641,6 +641,11 @@ body.is-editing [data-kind] { cursor: pointer; outline: 1px dashed var(--accent)
 .webmap:fullscreen .webmap__stage { flex: 1; height: auto; }
 .webmap__reset span { font-size: 18px; line-height: 29px; }
 
+/* Explore in 3D (WebMap explore3d): the compass only in 3D, a short how-to under the controls */
+.webmap:not(.is-3d) .maplibregl-ctrl-compass { display: none; }
+.webmap__row { margin: 0; }
+.webmap__hint { margin: 0; font-size: var(--fs-small); color: var(--muted); max-width: 60ch; }
+
 /* before/after curtain (WebMap addCompare): a line across the map, a grip to drag, a tag on each side */
 .webmap__curtain { position: absolute; z-index: 2; top: 0; bottom: 0; width: 0; pointer-events: none; }
 .webmap__curtain[hidden] { display: none; }
