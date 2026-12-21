@@ -188,7 +188,7 @@
                 var k = ctx.areaAt(ctx.map.project(ll));
                 if (!k) return null;
                 var f = ctx.byArea[k], ms = groups[k] || [];
-                return "<b>" + esc(f.properties.name) + "</b> (" + esc(f.properties.kind.toLowerCase()) + "): " + ms.map(function (m) { return esc(m.title); }).join(" · ");
+                return "<b>" + esc(f.properties.name) + "</b> (" + esc(f.properties.kind.toLowerCase()) + "): " + ms.map(function (m) { return esc(m.title); }).join("; ");
             },
         });
     }

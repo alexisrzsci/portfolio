@@ -130,7 +130,7 @@
                     var ext = /^https?:/.test(r[1]) ? ' target="_blank" rel="noopener noreferrer"' : "";
                     return '<a href="' + esc(u(r[1])) + '"' + ext + "><span>" + r[0] + "</span><strong>" + esc(r[2]) + "</strong></a>";
                 }).join("") + "</div></div>" +
-                '<div class="footer-base"><span>' + esc(s.name) + " · " + esc(s.location) + "</span>" +
+                '<div class="footer-base"><span>' + esc(s.name) + ", " + esc(s.location) + "</span>" +
                 "<span>Updated " + esc(s.updated) + "</span></div>" +
                 "</div></footer>";
         });
@@ -213,7 +213,7 @@
                     return '<li data-kind="maps" data-id="' + esc(m.id) + '"><a href="' + ROOT + 'maps/#' + esc(m.id) + '">' +
                         '<img src="' + esc(u(mini(m.image))) + '" alt="" loading="lazy" decoding="async" width="88" height="68">' +
                         "<div><h3>" + esc(m.title) + "</h3><p>" + esc(m.summary) + "</p></div>" +
-                        '<span class="meta">' + esc(m.context.split(" · ")[0]) + "</span></a></li>";
+                        '<span class="meta">' + esc(m.label || m.context) + "</span></a></li>";
                 }).join("") + "</ol></div>";
         });
     }

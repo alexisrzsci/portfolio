@@ -5,11 +5,11 @@
    3  Layout          9  Case-study pages
    4  Header & menu  10  Map atlas
    5  Footer         11  Lightbox, gallery, tabs
-   6  Links, buttons 12  Editor · 13 Responsive · 14 Print
+   6  Links, buttons 12  Editor, 13 Responsive, 14 Print
    ========================================================= */
 
 
-/* ---------- 1 · BASE ---------- */
+/* ---------- 1. BASE ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
@@ -53,7 +53,7 @@ button { font: inherit; color: inherit; }
 }
 
 
-/* ---------- 2 · TYPOGRAPHY ---------- */
+/* ---------- 2. TYPOGRAPHY ---------- */
 
 /* Anybody is for titles only: never set it on running text */
 h1, h2, h3, .display {
@@ -108,7 +108,7 @@ strong { font-weight: 600; color: var(--primary); }
 }
 
 
-/* ---------- 3 · LAYOUT ---------- */
+/* ---------- 3. LAYOUT ---------- */
 
 .container { width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 
@@ -126,7 +126,7 @@ strong { font-weight: 600; color: var(--primary); }
 .section-intro h2 + p { margin-top: var(--s-3); }
 
 
-/* ---------- 4 · HEADER & MENU ---------- */
+/* ---------- 4. HEADER & MENU ---------- */
 
 /* The placeholder div is what sticks: a sticky element only sticks inside its parent. */
 [data-render="header"] { position: sticky; top: 0; z-index: 900; }
@@ -170,7 +170,7 @@ strong { font-weight: 600; color: var(--primary); }
 .menu-panel .kicker { display: block; margin: var(--s-5) 0 var(--s-1); }
 
 
-/* ---------- 5 · FOOTER / CONTACT ---------- */
+/* ---------- 5. FOOTER / CONTACT ---------- */
 
 .site-footer { background: var(--primary); color: var(--primary-ink); padding-block: var(--s-8) var(--s-6); }
 .site-footer h2 { color: var(--primary-ink); font-size: var(--fs-h2); max-width: 24ch; }
@@ -193,7 +193,7 @@ strong { font-weight: 600; color: var(--primary); }
 }
 
 
-/* ---------- 6 · LINKS & BUTTONS ---------- */
+/* ---------- 6. LINKS & BUTTONS ---------- */
 
 a { color: inherit; }
 
@@ -220,7 +220,7 @@ a { color: inherit; }
 .tags li { font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--muted); letter-spacing: var(--track-mono); }
 
 
-/* ---------- 7 · HOME: HERO ---------- */
+/* ---------- 7. HOME: HERO ---------- */
 
 .hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) var(--s-7); }
 .hero .grid { align-items: end; row-gap: var(--s-6); }
@@ -245,7 +245,7 @@ a { color: inherit; }
 .facts dd strong { display: block; font-weight: 600; color: var(--primary); font-size: var(--fs-base); }
 
 
-/* ---------- 7 · HOME: SELECTED WORK ---------- */
+/* ---------- 7. HOME: SELECTED WORK ---------- */
 
 .work { display: grid; gap: var(--s-8); }
 
@@ -280,7 +280,7 @@ a { color: inherit; }
 .case--compact h3 { font-size: var(--fs-h3); }
 
 
-/* ---------- 8 · HOME: GIS PREVIEW ---------- */
+/* ---------- 8. HOME: GIS PREVIEW ---------- */
 
 .plate-feature { align-items: start; row-gap: var(--s-5); }
 .plate-feature figure { grid-column: 1 / 8; }
@@ -305,7 +305,7 @@ figcaption.caption .mono { color: var(--text); margin-right: var(--s-2); }
 .map-index .meta { text-align: right; white-space: nowrap; }
 
 
-/* ---------- 8 · HOME: EXPERIENCE ---------- */
+/* ---------- 8. HOME: EXPERIENCE ---------- */
 
 .experience { row-gap: var(--s-7); }
 .experience__main { grid-column: 1 / 8; }
@@ -326,7 +326,7 @@ figcaption.caption .mono { color: var(--text); margin-right: var(--s-2); }
 .side-block li .meta { display: block; }
 
 
-/* ---------- 9 · CASE-STUDY PAGES ---------- */
+/* ---------- 9. CASE-STUDY PAGES ---------- */
 
 .case-head { padding-block: clamp(2rem, 1.2rem + 3vw, 4rem) var(--s-6); }
 .case-head .back { display: inline-block; margin-bottom: var(--s-6); color: var(--muted); text-decoration: none; }
@@ -380,7 +380,7 @@ figcaption.caption .mono { color: var(--text); margin-right: var(--s-2); }
 .pager a:hover strong { color: var(--accent); }
 
 
-/* ---------- 10 · MAP ATLAS ---------- */
+/* ---------- 10. MAP ATLAS ---------- */
 
 .atlas-note { margin-top: var(--s-5); }
 .plate { padding-block: var(--s-8); border-top: var(--rule); }
@@ -397,7 +397,7 @@ figcaption.caption .mono { color: var(--text); margin-right: var(--s-2); }
 .plate__text p { font-size: var(--fs-small); }
 
 
-/* ---------- 11 · LIGHTBOX · GALLERY · TABS ---------- */
+/* ---------- 11. LIGHTBOX, GALLERY, TABS ---------- */
 
 [data-zoom] { cursor: zoom-in; }
 .lightbox {
@@ -435,7 +435,7 @@ figcaption.caption .mono { color: var(--text); margin-right: var(--s-2); }
 .tabs__panel p { margin-top: var(--s-3); font-size: var(--fs-small); max-width: var(--measure); }
 
 
-/* ---------- 12 · EDITOR (only in edit mode) ---------- */
+/* ---------- 12. EDITOR (only in edit mode) ---------- */
 
 .edit-toggle {
     position: fixed; left: var(--s-4); bottom: var(--s-4); z-index: 1500;
@@ -470,7 +470,7 @@ body.is-editing [data-kind] { cursor: pointer; outline: 1px dashed var(--accent)
 .btn--danger { background: #8C2F22; border-color: #8C2F22; }
 
 
-/* ---------- 13 · RESPONSIVE ---------- */
+/* ---------- 13. RESPONSIVE ---------- */
 
 @media (max-width: 1100px) {
     .case-aside { grid-column: 1 / 5; }
@@ -531,7 +531,7 @@ body.is-editing [data-kind] { cursor: pointer; outline: 1px dashed var(--accent)
 }
 
 
-/* ---------- 14 · PRINT ---------- */
+/* ---------- 14. PRINT ---------- */
 
 @media print {
     .site-header, .menu-panel, .edit-toggle, .editbar, .contents, .pager, .lightbox { display: none !important; }
@@ -542,7 +542,7 @@ body.is-editing [data-kind] { cursor: pointer; outline: 1px dashed var(--accent)
 }
 
 
-/* ---------- 15 · BEFORE / AFTER COMPARE (and video) ---------- */
+/* ---------- 15. BEFORE / AFTER COMPARE (and video) ---------- */
 
 .compare { position: relative; overflow: hidden; --pos: 50%; background: #0b0f14; border: var(--rule); user-select: none; }
 .compare img { display: block; width: 100%; height: auto; }
@@ -568,7 +568,7 @@ body.is-editing [data-kind] { cursor: pointer; outline: 1px dashed var(--accent)
 .legend i { display: inline-block; width: 0.9rem; height: 0.9rem; border: 1px solid rgba(0, 0, 0, .15); }
 
 
-/* ---------- 16 · INTERACTIVE MAPS (shared/js/webmap.js) ---------- */
+/* ---------- 16. INTERACTIVE MAPS (shared/js/webmap.js) ---------- */
 
 .webmap { margin: var(--s-6) 0; }
 .webmap__stage {
@@ -646,7 +646,7 @@ body.is-editing [data-kind] { cursor: pointer; outline: 1px dashed var(--accent)
 .btn--small { min-height: 36px; padding: 4px 14px; font-size: var(--fs-small); margin-right: var(--s-2); }
 
 
-/* ---------- 17 · MAPS PAGE: overview, strip, detail view ---------- */
+/* ---------- 17. MAPS PAGE: overview, strip, detail view ---------- */
 
 .maps-section { margin-top: var(--s-8); }
 .maps-section h2 { font-size: var(--fs-h2); margin-bottom: var(--s-4); }

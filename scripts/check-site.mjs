@@ -214,8 +214,8 @@ for (const [fg, bg] of pairs) {
 }
 
 /* ---------- report ---------- */
-console.log(`Pages: ${pages.length} · redirects: ${Object.keys(REDIRECTS).length} · local references: ${refs} · map data files: ${dataFiles} · projects: ${data.projects.length} · maps: ${data.maps.length}`);
-console.log("Contrast: " + contrast.join(" · "));
+console.log(`Pages: ${pages.length}, redirects: ${Object.keys(REDIRECTS).length}, local references: ${refs}, map data files: ${dataFiles}, projects: ${data.projects.length}, maps: ${data.maps.length}`);
+console.log("Contrast: " + contrast.join(", "));
 if (warnings.length) console.log("\nWarnings:\n" + warnings.map((w) => "  - " + w).join("\n"));
 if (errors.length) {
     console.error("\nErrors:\n" + errors.map((e) => "  - " + e).join("\n"));

@@ -115,7 +115,7 @@
             '<button type="button" class="primary" data-act="download-page">Download this page</button>' +
             '<button type="button" data-act="discard">Discard draft</button>' +
             '<button type="button" data-act="exit">Exit</button>' +
-            '<span class="editbar__hint">Type on dashed areas · click images to change them · Ctrl+click links to edit them</span>';
+            '<span class="editbar__hint">Type on dashed areas, click images to change them, Ctrl+click links to edit them</span>';
         document.body.appendChild(bar);
 
         bar.addEventListener("click", function (e) {
@@ -186,19 +186,20 @@
     var FIELDS = {
         projects: [
             ["title", "Title"],
-            ["kicker", "Small line above the title", "e.g. Experiment · Scripps College · 2026"],
+            ["kicker", "Small line above the title", "e.g. Experiment at Scripps College, 2026"],
             ["dek", "One- or two-sentence summary", "Say what you did and what came out of it. <em>italic</em> allowed.", "textarea"],
             ["facts", "Key facts", "One per line:  Role | Research assistant", "textarea"],
             ["image", "Image", "", "image"],
             ["imageAlt", "Image description (alt text)"],
             ["url", "Case-study page", "e.g. my-project.html — copy project-template.html to create it"],
-            ["weight", "Visual weight on the home page", "lead · standard · compact"],
-            ["status", "Status", "published · draft (drafts are hidden)"],
+            ["weight", "Visual weight on the home page", "lead, standard or compact"],
+            ["status", "Status", "published or draft (drafts are hidden)"],
             ["id", "Id (no spaces)", "Leave empty to create it from the title"]
         ],
         maps: [
             ["title", "Title"],
-            ["context", "Context", "e.g. GIS I coursework · Universidad de Murcia"],
+            ["context", "Context", "e.g. GIS I coursework, Universidad de Murcia"],
+            ["label", "Short label for lists", "e.g. GIS I coursework"],
             ["coursework", "Coursework?", "Write yes for class exercises, leave empty otherwise"],
             ["image", "Map image", "", "image"],
             ["alt", "Map description (alt text)"],

@@ -60,9 +60,9 @@
             var c = CULEBRA_COORDS;
             if (ll.lng < c[0][0] || ll.lng > c[1][0] || ll.lat < c[2][1] || ll.lat > c[0][1]) return null;
             var v = dnbr.sample(ll.lng, ll.lat);
-            var where = '<span class="mono">' + ll.lat.toFixed(4) + "° N, " + Math.abs(ll.lng).toFixed(4) + "° W</span> · ";
+            var where = '<span class="mono">' + ll.lat.toFixed(4) + "° N, " + Math.abs(ll.lng).toFixed(4) + "° W</span>: ";
             if (v == null) return where + "Unburned, or outside the fire perimeter (no severity class; dNBR below 0.10 inside it).";
-            for (var i = 0; i < SEV.length; i++) if (v >= SEV[i][0] - 1e-9) return where + "Severity <b>" + SEV[i][1] + "</b> · dNBR <b>" + v.toFixed(2) + "</b>";
+            for (var i = 0; i < SEV.length; i++) if (v >= SEV[i][0] - 1e-9) return where + "severity <b>" + SEV[i][1] + "</b>, dNBR <b>" + v.toFixed(2) + "</b>";
             return where + "dNBR <b>" + v.toFixed(2) + "</b>";
         },
         readoutEmpty: "Outside the analysed area.",
@@ -103,7 +103,7 @@
             if (!change) return "Loading values…";
             var v = change.sample(ll.lng, ll.lat);
             if (v == null) return null;
-            var where = '<span class="mono">' + ll.lat.toFixed(4) + "° N, " + Math.abs(ll.lng).toFixed(4) + "° W</span> · ";
+            var where = '<span class="mono">' + ll.lat.toFixed(4) + "° N, " + Math.abs(ll.lng).toFixed(4) + "° W</span>: ";
             var cls = v > 0.05 ? "gained vegetation" : v < -0.05 ? "lost vegetation" : "no detectable change (within ±0.05)";
             var s = where + "NDVI change <b>" + W.fmt(v) + "</b>, " + cls;
             if (n2006 && n2026) {

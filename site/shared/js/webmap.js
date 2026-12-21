@@ -6,7 +6,7 @@
        <div class="webmap__stage">
          <img class="webmap__poster" src="…" alt="…" width height>   still image until the map loads
        </div>
-       <div class="webmap__panel"> controls · legend · <p class="webmap__readout"> </div>
+       <div class="webmap__panel"> controls, legend, <p class="webmap__readout"> </div>
        <figcaption> question, sources, date, CRS </figcaption>
      </figure>
 

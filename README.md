@@ -1,4 +1,4 @@
-# Alexis Rodríguez · portfolio
+# Alexis Rodríguez: portfolio
 
 Static website for GitHub Pages: plain HTML, CSS and JavaScript, no framework.
 Live at <https://alexisrzsci.github.io/portfolio/>.
@@ -18,7 +18,7 @@ portfolio/
 ├── analysis/<project>/           Scripts that turn the original analysis outputs into the web layers
 ├── cv/                           CV source (HTML; the PDF is exported from it with Chrome)
 ├── scripts/                      build.mjs, redirects.mjs, check-site.mjs, make_thumbs.py
-└── .github/workflows/            ci.yml (checks) · deploy.yml (GitHub Pages)
+└── .github/workflows/            ci.yml (checks), deploy.yml (GitHub Pages)
 ```
 
 ## Commands

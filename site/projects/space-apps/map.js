@@ -69,7 +69,7 @@
             var map = ctx.map;
             if (ctx.hover != null) map.setFeatureState({ source: "cells", id: ctx.hover }, { hover: false });
             ctx.hover = best;
-            var where = '<span class="mono">' + ll.lat.toFixed(2) + "° N, " + Math.abs(ll.lng).toFixed(2) + (ll.lng < 0 ? "° W" : "° E") + "</span> · ";
+            var where = '<span class="mono">' + ll.lat.toFixed(2) + "° N, " + Math.abs(ll.lng).toFixed(2) + (ll.lng < 0 ? "° W" : "° E") + "</span>: ";
             if (best == null) {
                 if (ll.lng < BOX[0][0] || ll.lng > BOX[1][0] || ll.lat < BOX[0][1] || ll.lat > BOX[1][1]) return null;
                 return where + "No hotspots in " + year + " in this cell.";
@@ -78,7 +78,7 @@
             var c = data.cells[best], v = c[2][data.years.indexOf(year)];
             var peak = 0, py = data.years[0];
             c[2].forEach(function (x, k) { if (x > peak) { peak = x; py = data.years[k]; } });
-            return where + "<b>" + nf(v) + "</b> hotspots in " + year + " · highest year for this cell: " + py + " (<b>" + nf(peak) + "</b>)";
+            return where + "<b>" + nf(v) + "</b> hotspots in " + year + "; highest year for this cell: " + py + " (<b>" + nf(peak) + "</b>)";
         },
         readoutEmpty: "Outside the area of the snapshot.",
     });

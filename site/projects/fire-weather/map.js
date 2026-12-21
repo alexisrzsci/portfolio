@@ -91,7 +91,7 @@
             if (ll.lat < S || ll.lat > N) return null;
             var c = cellOf(ll.lng, ll.lat);
             if (!c) return null;
-            var where = '<span class="mono">' + Math.abs(ll.lat).toFixed(1) + (ll.lat >= 0 ? "° N, " : "° S, ") + Math.abs(ll.lng).toFixed(1) + (ll.lng < 0 ? "° W" : "° E") + "</span> · ";
+            var where = '<span class="mono">' + Math.abs(ll.lat).toFixed(1) + (ll.lat >= 0 ? "° N, " : "° S, ") + Math.abs(ll.lng).toFixed(1) + (ll.lng < 0 ? "° W" : "° E") + "</span>: ";
             var t = trendAt(c), d = daysAt(c, season);
             if (t == null && d == null) return where + "Ocean or no data.";
             var s = where;
