@@ -193,7 +193,7 @@ for (const f of files) {
     for (const m of html.matchAll(/<img\b[^>]*src="([^"]+)"/gi)) imgs.push(m[1]);
     for (const p of imgs) { const t = target(index, p); if (t && existsSync(t)) used.add(t); }
     const total = [...used].reduce((s, f) => s + statSync(f).size, 0);
-    console.log(`Home page weight (HTML, CSS, JS, images; no fonts, no maps): ${(total / KB).toFixed(0)} KB`);
+    console.log(`Home page weight (HTML, CSS, JS, preloaded fonts, images; no maps): ${(total / KB).toFixed(0)} KB`);
     if (total > BUDGET.home) errors.push(`home page is ${(total / MB).toFixed(2)} MB, over the 1.5 MB budget`);
 }
 

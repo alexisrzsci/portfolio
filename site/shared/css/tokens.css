@@ -5,6 +5,41 @@
    geographic atlas meets independent magazine.
    ========================================================= */
 
+/* ---------- fonts ----------
+   Self-hosted, latin subset only, OFL (licences in shared/fonts/).
+   Anybody   titles only (h1–h3, brand, pager); never running text
+   Literata  body text and UI
+   Azeret Mono  dates, coordinates, values
+   Each family has a local fallback with matched metrics, so text keeps
+   its size and line breaks while the web font loads (no layout shift). */
+@font-face {
+    font-family: "Anybody"; font-style: normal; font-weight: 800; font-stretch: 50% 150%; font-display: swap;
+    src: url("../fonts/anybody-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Literata"; font-style: normal; font-weight: 400 600; font-display: swap;
+    src: url("../fonts/literata-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Literata"; font-style: italic; font-weight: 400; font-display: swap;
+    src: url("../fonts/literata-italic-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Azeret Mono"; font-style: normal; font-weight: 400 500; font-display: swap;
+    src: url("../fonts/azeret-mono-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* fallbacks sized to the web fonts (measured on a sample sentence) */
+@font-face { font-family: "Anybody fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+    size-adjust: 73.5%; ascent-override: 108.2%; descent-override: 32.7%; line-gap-override: 0%; }
+@font-face { font-family: "Literata fallback"; src: local("Georgia");
+    size-adjust: 105.5%; ascent-override: 111.5%; descent-override: 29.2%; line-gap-override: 0%; }
+@font-face { font-family: "Azeret Mono fallback"; src: local("Courier New");
+    size-adjust: 108.3%; ascent-override: 86.5%; descent-override: 21.2%; line-gap-override: 0%; }
+
 :root {
     /* ---------- colour ----------
        Petrol and ivory dominate; terracotta is an accent only.
@@ -26,23 +61,24 @@
     --focus:       #A14F35;
 
     /* ---------- type ---------- */
-    --font-display: "Alegreya", Georgia, "Times New Roman", serif;
-    --font-body:    "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    --font-mono:    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --font-display: "Anybody", "Anybody fallback", "Arial Narrow", sans-serif;
+    --font-body:    "Literata", "Literata fallback", Georgia, "Times New Roman", serif;
+    --font-mono:    "Azeret Mono", "Azeret Mono fallback", ui-monospace, Menlo, Consolas, monospace;
+    --display-stretch: 62%;   /* Anybody width axis: condensed titles */
 
     /* modular scale ≈ 1.25, fluid between 375 px and 1440 px */
-    --fs-mono:  0.8125rem;                               /* 13 px  metadata, dates, tools */
+    --fs-mono:  0.78rem;                                 /* 12.5 px  metadata, dates, tools (Azeret is wide) */
     --fs-small: 0.9375rem;                               /* 15 px  captions, notes */
     --fs-base:  1.0625rem;                               /* 17 px  body */
     --fs-lead:  clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
     --fs-h3:    clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
-    --fs-h2:    clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
-    --fs-h1:    clamp(2.25rem, 1.65rem + 2.6vw, 3.75rem);
+    --fs-h2:    clamp(1.9rem, 1.55rem + 1.45vw, 2.75rem);    /* condensed titles run larger */
+    --fs-h1:    clamp(2.6rem, 1.9rem + 3vw, 4.3rem);
 
-    --lh-tight: 1.1;
-    --lh-head:  1.2;
+    --lh-tight: 1.06;   /* room for descenders over the next line's ascenders */
+    --lh-head:  1.1;
     --lh-body:  1.62;
-    --track-mono: 0.04em;
+    --track-mono: 0.01em;
 
     /* ---------- space (4 px base) ---------- */
     --s-1: 0.25rem;  --s-2: 0.5rem;  --s-3: 0.75rem; --s-4: 1rem;
