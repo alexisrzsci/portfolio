@@ -34,19 +34,4 @@ feats = [
 fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "id": i, "properties": {"area": a, "name": n, "kind": k}, "geometry": g} for i, (a, n, k, g) in enumerate(feats)]}
 json.dump(fc, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(sorted(c for c in comarcas if c), os.path.getsize(OUT))
-
-# Still image for the page before MapLibre loads: the same outlines, Web Mercator, no basemap.
-import math
-from PIL import Image, ImageDraw
-W_, H_ = 1200, 900
-x0, x1, y0, y1 = -10.5, 4.5, 35.5, 44.5
-my = lambda lat: math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
-s_ = min(W_ / (x1 - x0), H_ / (my(y1) - my(y0))) * 0.98
-ox = (W_ - (x1 - x0) * s_) / 2; oy = (H_ - (my(y1) - my(y0)) * s_) / 2
-P = lambda c: (ox + (c[0] - x0) * s_, oy + (my(y1) - my(c[1])) * s_)
-im = Image.new("RGB", (W_, H_), "#EEE9DF"); g_ = ImageDraw.Draw(im)
-for f in fc["features"]:
-    geom = f["geometry"]; polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
-    for poly in polys:
-        g_.polygon([P(c) for c in poly[0]], fill="#DCE0D8", outline="#1D3938", width=3)
-im.save(os.path.join(os.path.dirname(OUT), "..", "img", "overview-poster.tmp.png"))  # QGIS Pillow has no WebP: convert with finish_webp.py
+# The still image of the map is made from this file by make_poster.py (plain Python, no QGIS).

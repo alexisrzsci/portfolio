@@ -48,6 +48,7 @@
      point, is3d                   screen point of the last readout; whether 3D is on (explore3d)
      addCompare(options)           before/after curtain, see addCompare below
      addPlay(slider, options)      Play/Pause for a year or season slider, see addPlay below
+     addTour(stops, options)       Previous/Next guided tour of places, see addTour below
    ========================================================= */
 
 (function () {
@@ -328,6 +329,7 @@
             map: map, fig: fig, root: ROOT, loadGrid: loadGrid, reducedMotion: REDUCED, bounds: spec.bounds,
             addCompare: function (o) { return addCompare(map, ctx, o); },
             addPlay: function (slider, o) { return addPlay(slider, o); },
+            addTour: function (stops, o) { return addTour(map, ctx, stops, o); },
             /* first symbol (label) layer of the basemap: overlays go below it */
             beforeLabels: null,
             setReadout: function (html) { if (readout) readout.innerHTML = html; },
@@ -447,6 +449,37 @@
         });
         ["pointerdown", "keydown"].forEach(function (ev) { slider.addEventListener(ev, function () { if (timer) stop(); }); });
         return { stop: stop };
+    }
+
+    /* ---------- guided tour ----------
+       ctx.addTour(stops, { title })
+         stops   [{ label, bounds: [[W,S],[E,N]], enter() }]: the camera goes to each stop in turn;
+                 enter() runs on arrival (highlight, readout text)
+       Adds "Tour: Previous / Next" with "2 of 5: label" between them (read out to screen readers).
+       The reader moves through it at their own pace; with reduced motion the camera jumps. */
+    function addTour(map, ctx, stops, o) {
+        o = o || {};
+        var box = ctx.fig.querySelector(".webmap__controls") || ctx.fig.querySelector(".webmap__panel");
+        var row = document.createElement("p");
+        row.className = "webmap__row webmap__tour";
+        row.innerHTML = '<span class="webmap__label">' + (o.title || "Tour") + '</span>' +
+            '<button type="button" class="btn btn--small" data-step="-1">Previous</button>' +
+            '<button type="button" class="btn btn--small" data-step="1">Next</button>' +
+            '<span class="webmap__tour-at mono" aria-live="polite"></span>';
+        box.insertBefore(row, box.firstChild);
+        var at = row.querySelector(".webmap__tour-at"), i = -1;
+        function go(k) {
+            i = (k + stops.length) % stops.length;
+            var s = stops[i];
+            at.textContent = (i + 1) + " of " + stops.length + ": " + s.label;
+            map.fitBounds(s.bounds, { padding: 40, maxZoom: s.maxZoom || 10, duration: REDUCED ? 0 : 1600, essential: false });
+            if (s.enter) s.enter();
+        }
+        row.addEventListener("click", function (e) {
+            var b = e.target.closest("[data-step]");
+            if (b) go(i < 0 && +b.getAttribute("data-step") > 0 ? 0 : i + +b.getAttribute("data-step"));
+        });
+        return { go: go };
     }
 
     /* ---------- "View as a globe" ----------

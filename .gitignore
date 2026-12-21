@@ -5,3 +5,4 @@ node_modules/
 .DS_Store
 Thumbs.db
 analysis/_shared/fonts/
+analysis/maps/.cache/

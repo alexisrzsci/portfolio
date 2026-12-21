@@ -645,6 +645,9 @@ body.is-editing [data-kind] { cursor: pointer; outline: 1px dashed var(--accent)
 .webmap:not(.is-3d) .maplibregl-ctrl-compass { display: none; }
 .webmap__row { margin: 0; }
 .webmap__hint { margin: 0; font-size: var(--fs-small); color: var(--muted); max-width: 60ch; }
+.webmap__tour { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-bottom: var(--s-2); }
+.webmap__tour .btn--small { margin-right: 0; }
+.webmap__tour-at { font-size: var(--fs-mono); }
 
 /* before/after curtain (WebMap addCompare): a line across the map, a grip to drag, a tag on each side */
 .webmap__curtain { position: absolute; z-index: 2; top: 0; bottom: 0; width: 0; pointer-events: none; }

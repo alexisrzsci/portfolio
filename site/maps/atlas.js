@@ -133,7 +133,12 @@
             li.addEventListener("mouseleave", function () { highlight(null); });
         });
 
-        var START = [[-10.5, 35.5], [4.5, 44.5]];
+        var START = [[-10.5, 35.5], [4.5, 44.5]], byArea = {};
+        /* name, kind and maps of one area, for the readout */
+        function describe(k) {
+            var f = byArea[k], ms = groups[k] || [];
+            return "<b>" + esc(f.properties.name) + "</b> (" + esc(f.properties.kind.toLowerCase()) + "): " + ms.map(function (m) { return esc(m.title); }).join("; ");
+        }
         window.WebMap.define("overview", {
             label: "Map of the study areas of the maps on this page; global work is listed without an outline",
             startOn: "interaction",
@@ -144,7 +149,6 @@
             readoutEmpty: "Point at an outline to see its maps.",
             setup: function (map, ctx) {
                 return fetch("data/areas.geojson").then(function (r) { return r.json(); }).then(function (fc) {
-                    var byArea = {};
                     fc.features.forEach(function (f) { byArea[f.properties.area] = f; });
                     map.addSource("areas", { type: "geojson", data: fc });
                     map.addLayer({ id: "areas-fill", type: "fill", source: "areas", paint: {
@@ -157,12 +161,19 @@
                         hot = k && byArea[k] ? byArea[k].id : null;
                         if (hot != null) map.setFeatureState({ source: "areas", id: hot }, { hot: true });
                     };
-                    api.fly = function (k, keepList) {
-                        var f = byArea[k]; if (!f) return;
-                        var c = f.geometry.coordinates.flat(Infinity), w = 180, s = 90, e = -180, n = -90;
+                    function boundsOf(k) {
+                        var c = byArea[k].geometry.coordinates.flat(Infinity), w = 180, s = 90, e = -180, n = -90;
                         for (var i = 0; i < c.length; i += 2) { w = Math.min(w, c[i]); e = Math.max(e, c[i]); s = Math.min(s, c[i + 1]); n = Math.max(n, c[i + 1]); }
-                        map.fitBounds([[w, s], [e, n]], { padding: 40, duration: reduced ? 0 : 900, maxZoom: 10 });
+                        return [[w, s], [e, n]];
+                    }
+                    api.fly = function (k) {
+                        if (!byArea[k]) return;
+                        map.fitBounds(boundsOf(k), { padding: 40, duration: reduced ? 0 : 900, maxZoom: 10 });
                     };
+                    /* tour: every outlined area, in the order of the list beside the map */
+                    ctx.addTour(order.filter(function (k) { return byArea[k]; }).map(function (k) {
+                        return { label: byArea[k].properties.name, bounds: boundsOf(k), enter: function () { highlight(k); ctx.setReadout(describe(k)); } };
+                    }), { title: "Tour of the study areas" });
                     /* smaller areas first so a click inside the region picks the inner outline */
                     function areaAt(pt) {
                         var fs = map.queryRenderedFeatures(pt, { layers: ["areas-fill"] });
@@ -170,7 +181,7 @@
                         return fs[0] ? fs[0].properties.area : null;
                     }
                     function size(f) { var g = byArea[f.properties.area].geometry.coordinates.flat(Infinity), w = 1e9, e = -1e9, s = 1e9, n = -1e9; for (var i = 0; i < g.length; i += 2) { w = Math.min(w, g[i]); e = Math.max(e, g[i]); s = Math.min(s, g[i + 1]); n = Math.max(n, g[i + 1]); } return (e - w) * (n - s); }
-                    ctx.areaAt = areaAt; ctx.byArea = byArea;
+                    ctx.areaAt = areaAt; ctx.byArea = byArea; ctx.describe = describe;
                     map.on("mousemove", function (e) { var k = areaAt(e.point); highlight(k); map.getCanvas().style.cursor = k ? "pointer" : ""; });
                     map.on("mouseout", function () { highlight(null); });
                     map.on("click", function (e) {
@@ -187,8 +198,7 @@
                 if (!ctx.areaAt) return "Loading outlines…";
                 var k = ctx.areaAt(ctx.map.project(ll));
                 if (!k) return null;
-                var f = ctx.byArea[k], ms = groups[k] || [];
-                return "<b>" + esc(f.properties.name) + "</b> (" + esc(f.properties.kind.toLowerCase()) + "): " + ms.map(function (m) { return esc(m.title); }).join("; ");
+                return ctx.describe(k);
             },
         });
     }

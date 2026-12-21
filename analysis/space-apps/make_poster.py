@@ -7,11 +7,13 @@ SITE = os.path.join(HERE, "..", "..", "site", "projects", "space-apps")
 d = json.load(open(os.path.join(SITE, "data", "iberia-hotspots-yearly.json"), encoding="utf-8"))
 W, H = 1600, 1000
 x0, x1, y0, y1 = -9.6, 3.5, 35.8, 44.0
+# Web Mercator in radians on both axes (x = longitude in radians, y = ln tan(π/4 + φ/2))
+mx = lambda lon: math.radians(lon)
 my = lambda lat: math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
 # fit the box, centred
-sx = W / (x1 - x0); sy = H / (my(y1) - my(y0)); s = min(sx, sy)
-ox = (W - (x1 - x0) * s) / 2; oy = (H - (my(y1) - my(y0)) * s) / 2
-px = lambda lon: ox + (lon - x0) * s
+sx = W / (mx(x1) - mx(x0)); sy = H / (my(y1) - my(y0)); s = min(sx, sy)
+ox = (W - (mx(x1) - mx(x0)) * s) / 2; oy = (H - (my(y1) - my(y0)) * s) / 2
+px = lambda lon: ox + (mx(lon) - mx(x0)) * s
 py = lambda lat: oy + (my(y1) - my(lat)) * s
 steps = [(350, "#bd0026"), (120, "#f03b20"), (65, "#fd8d3c"), (24, "#feb24c"), (8, "#fed976"), (1, "#ffffcc")]
 im = Image.new("RGB", (W, H), "#EEE9DF"); g = ImageDraw.Draw(im)
